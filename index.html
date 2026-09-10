@@ -23,9 +23,18 @@
     --gold: #ffd700;
     --teal: #25f4ee;
     --violet: #7a54ff;
+    /* Bottom stop of the raised-card gradient. Tokenised because the light
+       palette has to override it — a hardcoded dark value here faded the
+       stats card from white to near-black in light mode and swallowed the
+       labels sitting on it. */
+    --surface-sink: #0f0f15;
     --radius: 16px;
   }
   * { box-sizing: border-box; }
+  /* Any author rule that sets `display` outranks the UA stylesheet's
+     `[hidden] { display: none }`, so an element with a display of its own
+     stays on screen despite the attribute. Make the attribute win. */
+  [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
@@ -166,7 +175,7 @@
   .trust-bar {
     display: flex; justify-content: center; gap: 0;
     max-width: 740px; margin: 56px auto 0;
-    background: linear-gradient(180deg, var(--surface), #0f0f15);
+    background: linear-gradient(180deg, var(--surface), var(--surface-sink));
     border: 1px solid var(--border); border-radius: 18px;
     padding: 24px 10px;
     box-shadow: 0 20px 50px rgba(0,0,0,.35);
@@ -182,14 +191,35 @@
     font-variant-numeric: tabular-nums;
   }
   .trust-label { font-size: 11.5px; color: var(--text-dim); margin-top: 4px; }
+  /* Second line under a stat — the "+2 this week" / "updated 3m ago" detail
+     that turns a bare number into something you can judge. */
+  .trust-sub {
+    font-size: 10.5px; font-weight: 700; color: var(--text-dim);
+    margin-top: 5px; opacity: .85; font-variant-numeric: tabular-nums;
+  }
+  .trust-sub.up { color: #2ecc71; }
   .live-pulse {
     width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; flex-shrink: 0;
     box-shadow: 0 0 0 rgba(46,204,113,.6); animation: trustPulse 1.8s infinite;
   }
+  /* Nobody is streaming right now. A green dot pulsing next to a zero claims
+     activity that isn't there, so go quiet and grey instead. */
+  .live-pulse.idle { background: var(--border2); animation: none; box-shadow: none; }
   @keyframes trustPulse {
     0%   { box-shadow: 0 0 0 0 rgba(46,204,113,.55); }
     70%  { box-shadow: 0 0 0 8px rgba(46,204,113,0); }
     100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
+  }
+  .trust-foot {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin: 12px auto 0; font-size: 11px; color: var(--text-dim); opacity: .75;
+  }
+  .trust-foot-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0;
+  }
+  .trust-foot-sep { opacity: .5; }
+  @media (prefers-reduced-motion: reduce) {
+    .live-pulse { animation: none; }
   }
   @media (max-width: 560px) {
     .trust-bar { flex-direction: column; gap: 16px; }
@@ -316,6 +346,7 @@
     :root {
       --bg: #f5f5f8; --surface: #ffffff; --surface2: #eef0f4; --border: #e2e2ea; --border2: #d3d4de;
       --text: #16161d; --text-dim: #6b6b76;
+      --surface-sink: #eceef4;
     }
     .tab-btn.active { color: #fff; }
     .sc-shot { background: radial-gradient(ellipse at center, rgba(254,44,85,.05), transparent 70%), repeating-conic-gradient(#eef0f4 0% 25%, #e4e6ec 0% 50%) 50% / 20px 20px; }
@@ -370,17 +401,29 @@
 <div class="wrap">
   <div class="trust-bar" id="trust-bar">
     <div class="trust-stat">
-      <div class="trust-num"><span class="live-pulse"></span><span id="stat-online">—</span></div>
+      <div class="trust-num"><span class="live-pulse" id="live-dot"></span><span id="stat-online">—</span></div>
       <div class="trust-label" data-i18n="trust_online">streamers live right now</div>
+    </div>
+    <div class="trust-stat" id="trust-active" hidden>
+      <div class="trust-num" id="stat-active">—</div>
+      <div class="trust-label" data-i18n="trust_active">streamed this week</div>
     </div>
     <div class="trust-stat">
       <div class="trust-num" id="stat-registered">—</div>
       <div class="trust-label" data-i18n="trust_registered">creators registered</div>
+      <div class="trust-sub" id="stat-new" hidden></div>
     </div>
     <div class="trust-stat">
       <div class="trust-num" id="stat-events">—</div>
       <div class="trust-label" data-i18n="trust_events">events processed</div>
+      <div class="trust-sub" id="stat-fresh" hidden></div>
     </div>
+  </div>
+  <div class="trust-foot" id="trust-foot" hidden>
+    <span class="trust-foot-dot"></span>
+    <span data-i18n="trust_foot">Live from the Alerty backend</span>
+    <span class="trust-foot-sep">·</span>
+    <span id="trust-ago"></span>
   </div>
 </div>
 
@@ -477,6 +520,9 @@ const I18N = {
     btn_mac: '✨ Try Alerty Free — Mac', btn_win: '🪟 Try Alerty Free — Windows',
     hero_note_loading: 'Loading latest version…',
     trust_online: 'streamers live right now', trust_registered: 'creators registered', trust_events: 'events processed',
+    trust_active: 'streamed this week', trust_new: '+{n} this week',
+    trust_foot: 'Live from the Alerty backend',
+    ago_now: 'just now', ago_min: '{n}m ago', ago_hour: '{n}h ago', ago_day: '{n}d ago',
     eyebrow_showcase: 'Live Widgets',
     showcase_h2: 'See every widget in action',
     showcase_sub: 'Real screenshots straight from the app — not mockups. This is exactly what shows up in OBS.',
@@ -530,6 +576,9 @@ const I18N = {
     btn_mac: '✨ جرّب Alerty مجانًا — Mac', btn_win: '🪟 جرّب Alerty مجانًا — Windows',
     hero_note_loading: 'جارٍ تحميل أحدث إصدار…',
     trust_online: 'مذيع يبث الآن مباشرة', trust_registered: 'منشئ محتوى مسجّل', trust_events: 'حدث تمت معالجته',
+    trust_active: 'بثّوا هذا الأسبوع', trust_new: '+{n} هذا الأسبوع',
+    trust_foot: 'مباشر من خوادم Alerty',
+    ago_now: 'الآن', ago_min: 'قبل {n} د', ago_hour: 'قبل {n} س', ago_day: 'قبل {n} ي',
     eyebrow_showcase: 'أدوات مباشرة',
     showcase_h2: 'شاهد كل أداة أثناء العمل',
     showcase_sub: 'لقطات شاشة حقيقية من داخل التطبيق نفسه — وليست تصاميم وهمية. هذا بالضبط ما سيظهر في OBS.',
@@ -590,7 +639,16 @@ function applyLang(lang) {
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   localStorage.setItem('alertyLang', lang);
-  renderReleaseDependentText();
+  // Live stats render relative text ("3m ago", "+2 this week") that data-i18n
+  // can't reach, so they re-render themselves off this.
+  window.dispatchEvent(new CustomEvent('alerty:langchange'));
+  // Defined further down, inside the release IIFE — which has not run yet on
+  // the very first applyLang() call at startup. Calling it unguarded threw a
+  // ReferenceError that escaped applyLang and aborted the remainder of this
+  // script, taking the release lookup, the checksums and the live stats with
+  // it. There is nothing release-dependent on screen that early anyway, and
+  // the release IIFE calls this itself once it has data.
+  window.renderReleaseDependentText?.();
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -721,6 +779,50 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
     return String(n);
   }
 
+  const $ = id => document.getElementById(id);
+
+  // Counts up to the new value instead of snapping, and only when the value
+  // actually moved — a refresh that changes nothing should look like nothing
+  // happened, not re-animate every number on a 60s drumbeat.
+  const shown = Object.create(null);
+  function setNum(id, value, suffix) {
+    const el = $(id);
+    if (!el) return;
+    const to = Number(value) || 0;
+    const from = shown[id];
+    shown[id] = to;
+    if (from === to) return;
+    if (from === undefined || Math.abs(to - from) > 5000 || prefersReducedMotion()) {
+      el.textContent = fmt(to) + (suffix || '');
+      return;
+    }
+    const t0 = performance.now(), dur = 700;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * eased)) + (suffix || '');
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function prefersReducedMotion() {
+    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function agoText(iso, nowIso) {
+    if (!iso) return '';
+    const then = Date.parse(iso);
+    if (!isFinite(then)) return '';
+    const now = Date.parse(nowIso || '') || Date.now();
+    const s = Math.max(0, Math.round((now - then) / 1000));
+    const d = I18N[currentLang] || I18N.en;
+    if (s < 60)    return d.ago_now || 'just now';
+    if (s < 3600)  return (d.ago_min  || '{n}m ago').replace('{n}', Math.round(s / 60));
+    if (s < 86400) return (d.ago_hour || '{n}h ago').replace('{n}', Math.round(s / 3600));
+    return (d.ago_day || '{n}d ago').replace('{n}', Math.round(s / 86400));
+  }
+
+  let lastStats = null;
+
   async function loadTrustStats() {
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/public-stats`, {
@@ -730,19 +832,70 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
       });
       if (!res.ok) throw new Error('bad response');
       const data = await res.json();
-      document.getElementById('stat-online').textContent = fmt(data.online_now);
-      document.getElementById('stat-registered').textContent = fmt(data.registered_users);
-      document.getElementById('stat-events').textContent = fmt(data.total_events_recorded) + '+';
-      document.querySelectorAll('.trust-num').forEach(el => {
-        el.animate([{ transform: 'scale(.85)', opacity: .3 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
-      });
+      lastStats = data;
+      renderTrustStats(data);
     } catch (_) {
-      const bar = document.getElementById('trust-bar');
-      if (bar) bar.style.display = 'none';
+      // Only hide if we never got a reading at all. Once real numbers are on
+      // screen, a single failed refresh (a dropped connection, a cold start)
+      // should leave them standing rather than making the whole section
+      // vanish mid-visit.
+      if (!lastStats) {
+        const bar = $('trust-bar');
+        if (bar) bar.style.display = 'none';
+      }
     }
   }
+
+  function renderTrustStats(data) {
+    const online = Number(data.online_now) || 0;
+    setNum('stat-online', online);
+    setNum('stat-registered', data.registered_users);
+    setNum('stat-events', data.total_events_recorded, '+');
+
+    // Green pulse only when somebody is actually live.
+    const dot = $('live-dot');
+    if (dot) dot.classList.toggle('idle', online === 0);
+
+    // Fields below arrive from the newer public-stats function. The page is
+    // deployed independently of the backend, so each one stays hidden until
+    // its value is actually present rather than rendering an empty slot.
+    const d = I18N[currentLang] || I18N.en;
+
+    if (Number.isFinite(Number(data.active_7d))) {
+      $('trust-active').hidden = false;
+      setNum('stat-active', data.active_7d);
+    }
+
+    const nw = Number(data.new_users_7d);
+    const newEl = $('stat-new');
+    if (newEl && Number.isFinite(nw) && nw > 0) {
+      newEl.hidden = false;
+      newEl.classList.add('up');
+      newEl.textContent = (d.trust_new || '+{n} this week').replace('{n}', fmt(nw));
+    } else if (newEl) {
+      newEl.hidden = true;
+    }
+
+    const freshEl = $('stat-fresh');
+    const ago = agoText(data.last_event_at, data.server_time);
+    if (freshEl && ago) { freshEl.hidden = false; freshEl.textContent = ago; }
+    else if (freshEl)   { freshEl.hidden = true; }
+
+    const foot = $('trust-foot');
+    if (foot && ago) { foot.hidden = false; $('trust-ago').textContent = ago; }
+  }
+
+  // Re-render on language switch so "3m ago" / "+2 this week" follow the page.
+  window.addEventListener('alerty:langchange', () => { if (lastStats) renderTrustStats(lastStats); });
+
   loadTrustStats();
-  setInterval(loadTrustStats, 60000);
+  // Refresh only while the tab is actually being looked at — a backgrounded
+  // tab polling a backend every minute forever is pure waste.
+  let statsTimer = setInterval(loadTrustStats, 60000);
+  document.addEventListener('visibilitychange', () => {
+    clearInterval(statsTimer);
+    if (!document.hidden) { loadTrustStats(); statsTimer = setInterval(loadTrustStats, 60000); }
+  });
 })();
 
 // ── Visual polish: sticky-nav blur on scroll ────────────────────────────────
