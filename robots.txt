@@ -1,0 +1,6 @@
+# Alerty — https://alerty.pages.dev
+# Everything here is public marketing content; crawl all of it.
+User-agent: *
+Allow: /
+
+Sitemap: https://alerty.pages.dev/sitemap.xml
