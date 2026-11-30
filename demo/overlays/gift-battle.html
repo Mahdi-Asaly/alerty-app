@@ -1,0 +1,72 @@
+<meta charset="utf-8">
+<script src="_demo-ws.js"></script>
+<style>
+  :root { --a: #fe2c55; --b: #25f4ee; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: transparent; overflow: hidden;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  #wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .battle { width: 92%; max-width: 720px; opacity: 0; transform: translateY(12px) scale(.98);
+    transition: opacity .4s ease, transform .4s ease; }
+  .battle.show { opacity: 1; transform: none; }
+
+  .timer { text-align: center; font-weight: 900; font-size: 30px; color: #fff;
+    text-shadow: 0 3px 10px rgba(0,0,0,.7); letter-spacing: 1px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .timer.low { color: #ffd21f; }
+
+  .names { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; gap: 12px; }
+  .side { flex: 1; min-width: 0; }
+  .side .nm { font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.8);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side.r { text-align: right; }
+  .side .sc { font-weight: 900; font-size: 26px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    font-variant-numeric: tabular-nums; line-height: 1; }
+  .side.a .sc { color: var(--a); } .side.b .sc { color: var(--b); }
+  .vs { flex: 0 0 auto; align-self: center; font-weight: 900; font-size: 22px; color: #fff;
+    background: rgba(0,0,0,.55); border-radius: 50%; width: 44px; height: 44px; display: flex;
+    align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+
+  .bar { position: relative; height: 30px; border-radius: 16px; overflow: hidden;
+    background: #222; box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.4); display: flex; }
+  .fill { height: 100%; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .fill.a { background: linear-gradient(90deg, #ff2d6e, #ff5e8a); }
+  .fill.b { background: linear-gradient(90deg, #1ad1cb, #4ff7f0); }
+  .seam { position: absolute; top: -4px; bottom: -4px; width: 4px; background: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,.9); transform: translateX(-50%); transition: left .5s cubic-bezier(.2,.8,.2,1); }
+
+  .winner { text-align: center; margin-top: 12px; font-weight: 900; font-size: 26px; color: #fff;
+    text-shadow: 0 3px 12px rgba(0,0,0,.8); opacity: 0; transform: scale(.8); transition: opacity .4s, transform .4s; }
+  .winner.show { opacity: 1; transform: scale(1); }
+  .winner .crown { font-size: 30px; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+
+  
+  [dir=rtl] .side.r { text-align: left; }
+  
+  [dir=rtl] .fill.a { background: linear-gradient(270deg, #ff2d6e, #ff5e8a); }
+  [dir=rtl] .fill.b { background: linear-gradient(270deg, #1ad1cb, #4ff7f0); }
+</style>
+
+<div id="wrap">
+  <div class="battle" id="battle">
+    <div class="timer" id="timer">0:00</div>
+    <div class="names">
+      <div class="side a"><div class="nm" id="nameA">Team A</div><div class="sc" id="scoreA">0</div></div>
+      <div class="vs">VS</div>
+      <div class="side b r"><div class="nm" id="nameB">Team B</div><div class="sc" id="scoreB">0</div></div>
+    </div>
+    <div class="bar">
+      <div class="fill a" id="fillA" style="width:50%"></div>
+      <div class="fill b" id="fillB" style="width:50%"></div>
+      <div class="seam" id="seam" style="left:50%"></div>
+    </div>
+    <div class="winner" id="winner"></div>
+  </div>
+</div>
+
+<script>const x97_0_0x3612f6=x97_0_0x4d1d,$=_0x224a63=>document[x97_0_0x3612f6(0x1c3)](_0x224a63),battleEl=$(x97_0_0x3612f6(0x1e0)),winnerEl=$(x97_0_0x3612f6(0x1d8));let endsAt=0x0,timerTick=null;function x97_0_0x73a6(){const _0x295dc8=['documentElement','remove','getElementById','type','show','active','fillB','Team\x20A','port','floor','toggle','seam','0:00','overlay-lang','ceil','gift-battle','ws://localhost:','score','winnerIdx','tie','ltr','now','toLocaleString','winner','round','rtl','refresh','width','\x20wins!','max','timer','battle','textContent','classList','dir','innerHTML','fillA','endsAt','name','data','scoreA','🤝\x20It\x27s\x20a\x20tie!','nameB','parse','style','teams','scoreB','low','onmessage','add'];x97_0_0x73a6=function(){return _0x295dc8;};return x97_0_0x73a6();}function fmt(_0x3c254b){const _0xfcd5da=x97_0_0x3612f6,_0x4a48eb=Math[_0xfcd5da(0x1de)](0x0,Math[_0xfcd5da(0x1cf)](_0x3c254b/0x3e8));return Math[_0xfcd5da(0x1ca)](_0x4a48eb/0x3c)+':'+String(_0x4a48eb%0x3c)['padStart'](0x2,'0');}function runTimer(){clearInterval(timerTick),timerTick=setInterval(()=>{const _0x54045e=x97_0_0x4d1d,_0x143435=endsAt-Date[_0x54045e(0x1d6)]();$(_0x54045e(0x1df))['textContent']=fmt(_0x143435),$(_0x54045e(0x1df))['classList'][_0x54045e(0x1cb)](_0x54045e(0x1f0),_0x143435<=0x2710);if(_0x143435<=0x0)clearInterval(timerTick);},0xfa);}function render(_0x2c3fee){const _0x15b38f=x97_0_0x3612f6;if(!_0x2c3fee||!_0x2c3fee[_0x15b38f(0x1c6)]&&_0x2c3fee[_0x15b38f(0x1d3)]==null&&!_0x2c3fee[_0x15b38f(0x1d4)]){battleEl[_0x15b38f(0x1e2)][_0x15b38f(0x1c2)](_0x15b38f(0x1c5)),clearInterval(timerTick);return;}const _0x105759=_0x2c3fee[_0x15b38f(0x1ee)]||[{'name':_0x15b38f(0x1c8),'score':0x0},{'name':'Team\x20B','score':0x0}];$('nameA')[_0x15b38f(0x1e1)]=_0x105759[0x0][_0x15b38f(0x1e7)],$(_0x15b38f(0x1eb))[_0x15b38f(0x1e1)]=_0x105759[0x1][_0x15b38f(0x1e7)],$(_0x15b38f(0x1e9))[_0x15b38f(0x1e1)]=(_0x105759[0x0][_0x15b38f(0x1d2)]||0x0)[_0x15b38f(0x1d7)](),$(_0x15b38f(0x1ef))[_0x15b38f(0x1e1)]=(_0x105759[0x1]['score']||0x0)[_0x15b38f(0x1d7)]();const _0x3ef893=_0x105759[0x0][_0x15b38f(0x1d2)]||0x0,_0x41493d=_0x105759[0x1][_0x15b38f(0x1d2)]||0x0,_0x389523=_0x3ef893+_0x41493d,_0x3e4a40=_0x389523===0x0?0x32:Math[_0x15b38f(0x1d9)](_0x3ef893/_0x389523*0x64);$(_0x15b38f(0x1e5))['style'][_0x15b38f(0x1dc)]=_0x3e4a40+'%',$(_0x15b38f(0x1c7))[_0x15b38f(0x1ed)][_0x15b38f(0x1dc)]=0x64-_0x3e4a40+'%',$(_0x15b38f(0x1cc))[_0x15b38f(0x1ed)]['left']=_0x3e4a40+'%',battleEl['classList'][_0x15b38f(0x1f2)](_0x15b38f(0x1c5));if(_0x2c3fee['active'])endsAt=_0x2c3fee[_0x15b38f(0x1e6)]||Date[_0x15b38f(0x1d6)](),runTimer(),winnerEl['classList'][_0x15b38f(0x1c2)](_0x15b38f(0x1c5));else(_0x2c3fee[_0x15b38f(0x1d3)]!=null||_0x2c3fee[_0x15b38f(0x1d4)])&&(clearInterval(timerTick),$(_0x15b38f(0x1df))['textContent']=_0x15b38f(0x1cd),$(_0x15b38f(0x1df))[_0x15b38f(0x1e2)][_0x15b38f(0x1c2)](_0x15b38f(0x1f0)),winnerEl[_0x15b38f(0x1e4)]=_0x2c3fee['tie']?_0x15b38f(0x1ea):'<span\x20class=\x22crown\x22>👑</span>\x20'+_0x105759[_0x2c3fee[_0x15b38f(0x1d3)]][_0x15b38f(0x1e7)]+_0x15b38f(0x1dd),winnerEl[_0x15b38f(0x1e2)][_0x15b38f(0x1f2)](_0x15b38f(0x1c5)));}function x97_0_0x4d1d(_0x417933,_0x73a64c){const _0x4d1dac=x97_0_0x73a6();return x97_0_0x4d1d=function(_0x2cfb6d,_0x53d689){_0x2cfb6d=_0x2cfb6d-0x1c1;let _0x58cd2b=_0x4d1dac[_0x2cfb6d];return _0x58cd2b;},x97_0_0x4d1d(_0x417933,_0x73a64c);}let ws;function connect(){const _0x557603=x97_0_0x3612f6;function _0x3adec1(_0x4a9494){const _0x2fd6bb=x97_0_0x4d1d;document[_0x2fd6bb(0x1c1)]['setAttribute'](_0x2fd6bb(0x1e3),(_0x4a9494||'en')==='ar'?_0x2fd6bb(0x1da):_0x2fd6bb(0x1d5));}ws=new WebSocket(_0x557603(0x1d1)+(location[_0x557603(0x1c9)]||0xd80)),ws[_0x557603(0x1f1)]=_0xbfc7f7=>{const _0x4b618f=_0x557603;let _0x3110bc;try{_0x3110bc=JSON[_0x4b618f(0x1ec)](_0xbfc7f7[_0x4b618f(0x1e8)]);}catch(_0x30cbf6){return;}if(_0x3110bc[_0x4b618f(0x1c4)]===_0x4b618f(0x1d0))render(_0x3110bc[_0x4b618f(0x1e8)]);else{if(_0x3110bc['type']===_0x4b618f(0x1ce))_0x3adec1(_0x3110bc['lang']);else{if(_0x3110bc[_0x4b618f(0x1c4)]===_0x4b618f(0x1db))location['reload']();}}},ws['onclose']=()=>setTimeout(connect,0x5dc);}connect();</script>

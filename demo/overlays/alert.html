@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Gift Alert</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    width: 560px;
+    height: 160px;
+    overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  #wrap {
+    padding: 12px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    border-radius: 18px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transform: translateX(-120%) scale(0.85);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+  }
+  .card.in  { transform: translateX(0) scale(1); opacity: 1; }
+  .card.out { transform: translateX(120%) scale(0.85); opacity: 0; transition: transform 0.35s ease-in, opacity 0.3s ease; }
+
+  
+  .tier-1 { background: linear-gradient(135deg, rgba(15,40,15,0.95), rgba(10,30,10,0.95)); border: 1.5px solid #2d8a2d; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .tier-2 { background: linear-gradient(135deg, rgba(40,25,5,0.95), rgba(30,20,5,0.95));  border: 1.5px solid #d4820a; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .tier-3 { background: linear-gradient(135deg, rgba(40,5,12,0.95), rgba(28,5,10,0.95));  border: 1.5px solid #fe2c55; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .tier-4 { background: linear-gradient(135deg, rgba(35,30,5,0.96), rgba(25,20,2,0.96));  border: 1.5px solid #ffd700; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+
+  
+  .tier-4::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,215,0,0.07) 50%, transparent 100%);
+    animation: shimmer 1.8s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  
+  .avatar-wrap { position: relative; flex-shrink: 0; }
+  .avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #1a1a1a;
+  }
+  .tier-1 .avatar { width: calc(62px * var(--sz,1.35)); height: calc(62px * var(--sz,1.35)); border: 2.5px solid #2d8a2d; box-shadow: 0 0 14px rgba(45,138,45,0.4); }
+  .tier-2 .avatar { width: calc(62px * var(--sz,1.35)); height: calc(62px * var(--sz,1.35)); border: 2.5px solid #d4820a; box-shadow: 0 0 14px rgba(212,130,10,0.5); }
+  .tier-3 .avatar { width: calc(66px * var(--sz,1.35)); height: calc(66px * var(--sz,1.35)); border: 2.5px solid #fe2c55; box-shadow: 0 0 18px rgba(254,44,85,0.6); }
+  .tier-4 .avatar { width: calc(70px * var(--sz,1.35)); height: calc(70px * var(--sz,1.35)); border: 3px solid #ffd700;   box-shadow: 0 0 22px rgba(255,215,0,0.7); }
+
+  .placeholder {
+    border-radius: 50%;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(24px * var(--sz,1.35));
+    color: #555;
+  }
+
+  
+  .gift-icon {
+    font-size: calc(38px * var(--sz,1.35));
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    transition: transform 0.3s ease;
+  }
+  .gift-icon img { width: calc(44px * var(--sz,1.35)); height: calc(44px * var(--sz,1.35)); object-fit: contain; }
+  .card.in .gift-icon { animation: bounce 0.6s ease 0.4s; }
+  @keyframes bounce { 0%,100% { transform:scale(1); } 40% { transform:scale(1.3) rotate(-10deg); } 70% { transform:scale(0.95) rotate(5deg); } }
+
+  
+  .body { flex: 1; min-width: 0; }
+  .nickname {
+    font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+    font-size: calc(19px * var(--sz,1.35));
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-text-stroke: .6px rgba(0,0,0,.4); paint-order: stroke fill;
+    text-shadow: 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.7), 0 6px 12px rgba(0,0,0,.5);
+  }
+  .tier-1 .nickname { color: #7fe08a; }
+  .tier-2 .nickname { color: #ffc36b; }
+  .tier-3 .nickname { color: #ff7d95; }
+  .tier-4 .nickname { color: #ffe566; text-shadow: 0 1px 0 rgba(255,255,255,.2), 0 2px 4px rgba(0,0,0,.7), 0 0 14px rgba(255,229,102,0.55); }
+
+  .action {
+    font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+    font-size: calc(14px * var(--sz,1.35));
+    color: rgba(255,255,255,0.75);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  }
+  .gift-name { font-weight: 800; color: rgba(255,255,255,0.96); }
+
+  
+  .coins-block { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; gap: 2px; }
+  .coins-val {
+    font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  }
+  .tier-1 .coins-val { font-size: calc(23px * var(--sz,1.35)); color: #7fe08a; }
+  .tier-2 .coins-val { font-size: calc(23px * var(--sz,1.35)); color: #ffc36b; }
+  .tier-3 .coins-val { font-size: calc(25px * var(--sz,1.35)); color: #ff5d7c; }
+  .tier-4 .coins-val { font-size: calc(27px * var(--sz,1.35)); color: #ffd700; text-shadow: 0 0 16px rgba(255,215,0,0.7); }
+  .tt-coin { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+  .coins-label { font-size: calc(10px * var(--sz,1.35)); color: rgba(255,255,255,0.5); text-align: right; }
+
+  
+  .progress {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 0 0 18px 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 0 0 18px 18px;
+  }
+  .tier-1 .progress-fill { background: #2d8a2d; }
+  .tier-2 .progress-fill { background: #d4820a; }
+  .tier-3 .progress-fill { background: #fe2c55; }
+  .tier-4 .progress-fill { background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700); }
+
+  
+  
+  body.style-minimal .card { background: #101018; border: none; box-shadow: inset 3px 0 0 #fe2c55, 0 4px 18px rgba(0,0,0,.4); }
+  body.style-minimal .card::before { display: none; }
+  body.style-minimal .avatar, body.style-minimal .placeholder, body.style-minimal .tier-1 .avatar, body.style-minimal .tier-2 .avatar, body.style-minimal .tier-3 .avatar, body.style-minimal .tier-4 .avatar { border-color: #fe2c55; box-shadow: none; }
+  body.style-minimal .gift-icon { filter: none; }
+  body.style-minimal .nickname, body.style-minimal .tier-1 .nickname, body.style-minimal .tier-2 .nickname, body.style-minimal .tier-3 .nickname, body.style-minimal .tier-4 .nickname { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  body.style-minimal .coins-val, body.style-minimal .tier-1 .coins-val, body.style-minimal .tier-2 .coins-val, body.style-minimal .tier-3 .coins-val, body.style-minimal .tier-4 .coins-val { color: #fff; text-shadow: none; }
+  body.style-minimal .progress-fill { background: #fe2c55; }
+
+  
+  @keyframes holoShift {
+    0%, 100% { background-position: 0 0, 0% 50%; }
+    50%      { background-position: 0 0, 100% 50%; }
+  }
+  body.style-holo .card {
+    background: transparent;
+    background-image:
+      linear-gradient(rgba(16,10,10,0.65), rgba(16,10,10,0.65)),
+      linear-gradient(120deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 300% 300%;
+    border: 1.5px solid transparent;
+    animation: holoShift 6s ease infinite;
+  }
+  body.style-holo .card::before { display: none; }
+  body.style-holo .avatar, body.style-holo .placeholder, body.style-holo .tier-1 .avatar, body.style-holo .tier-2 .avatar, body.style-holo .tier-3 .avatar, body.style-holo .tier-4 .avatar {
+    border-color: #cfe8ff; box-shadow: 0 0 14px rgba(200,220,255,.5);
+  }
+  body.style-holo .gift-icon { filter: drop-shadow(0 2px 8px rgba(200,220,255,0.6)); }
+  body.style-holo .nickname, body.style-holo .tier-1 .nickname, body.style-holo .tier-2 .nickname, body.style-holo .tier-3 .nickname, body.style-holo .tier-4 .nickname {
+    color: #fff; text-shadow: 0 1px 0 rgba(255,255,255,.2), 0 2px 4px rgba(0,0,0,.7), 0 0 16px rgba(255,255,255,.4);
+  }
+  body.style-holo .coins-val, body.style-holo .tier-1 .coins-val, body.style-holo .tier-2 .coins-val, body.style-holo .tier-3 .coins-val, body.style-holo .tier-4 .coins-val {
+    color: #cfe8ff; text-shadow: 0 0 12px rgba(200,220,255,.6);
+  }
+  body.style-holo .progress-fill { background: linear-gradient(90deg, #ff9a9e, #a1c4fd, #c2e9fb, #fecfef); }
+
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+  [dir=rtl] .body { text-align: right; }
+  [dir=rtl] .coins-label { text-align: left; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="card" class="card tier-1">
+    <div class="avatar-wrap">
+      <div id="avatar-slot"></div>
+    </div>
+    <div id="gift-icon" class="gift-icon">🎁</div>
+    <div class="body">
+      <div id="nickname" class="nickname">Username</div>
+      <div id="action" class="action">sent a gift</div>
+    </div>
+    <div class="coins-block">
+      <div id="coins-val" class="coins-val">0</div>
+      <div class="coins-label"><img class="tt-coin" src="/assets/tt-coin.svg" alt=""> coins</div>
+    </div>
+    <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+  </div>
+</div>
+
+<script>const x26_0_0x275589=x26_0_0x9662,WS_URL=x26_0_0x275589(0xd0)+(location[x26_0_0x275589(0x9b)]||0xbb8),DURATION=0x1388,params=new URLSearchParams(location[x26_0_0x275589(0xa6)]),T2=parseInt(params[x26_0_0x275589(0x93)]('t2')||x26_0_0x275589(0xbb)),T3=parseInt(params[x26_0_0x275589(0x93)]('t3')||x26_0_0x275589(0x91)),T4=parseInt(params['get']('t4')||x26_0_0x275589(0xa3));let queue=[],busy=![],ws,timer,_lastMsg=Date[x26_0_0x275589(0x94)](),isAr=![];document['body']['className']=x26_0_0x275589(0x87)+(localStorage[x26_0_0x275589(0xab)](x26_0_0x275589(0xac))||'classic');function fmt(_0x58d4f9){const _0xd48d04=x26_0_0x275589;if(_0x58d4f9>=0xf4240)return(_0x58d4f9/0xf4240)[_0xd48d04(0x92)](0x1)+'M';if(_0x58d4f9>=0x3e8)return(_0x58d4f9/0x3e8)[_0xd48d04(0x92)](0x1)+'K';return String(_0x58d4f9);}function tier(_0x19d390){if(_0x19d390>=T4)return 0x4;if(_0x19d390>=T3)return 0x3;if(_0x19d390>=T2)return 0x2;return 0x1;}function x26_0_0x166e(){const _0x20d576=['Someone','style-','coins','data','replaceWith','\x22\x20onerror=\x22this.parentElement.textContent=\x27','remove','alert','card','div','createElement','1000','toFixed','get','now','.coins-label','width','transition','Gift','type','avatar\x20placeholder','port','giftPictureUrl','className','add','rtl','querySelector','innerHTML','width\x20','5000','documentElement','repeatCount','search','onerror','ltr','push','nickname','getItem','giftAlertStyle','onopen','<img\x20src=\x22','profilePictureUrl','هدية','card\x20tier-','أرسل\x20<span\x20class=\x22gift-name\x22>','style','length','onmessage','عملات','appendChild','<img\x20class=\x22tt-coin\x22\x20src=\x22/assets/tt-coin.svg\x22\x20alt=\x22\x22>\x20','none','src','100','setAttribute','out','parse','totalCoins','gift-icon','body','gift','close','giftName','getElementById','action','onclose','\x27\x22\x20/>','textContent','lang','progress-fill','dir','classList','ms\x20linear','avatar','ws://localhost:','refresh'];x26_0_0x166e=function(){return _0x20d576;};return x26_0_0x166e();}const ICONS={0x1:'🎁',0x2:'🎀',0x3:'💎',0x4:'👑'};function showNext(){const _0x16a3f3=x26_0_0x275589;if(busy||queue[_0x16a3f3(0xb4)]===0x0)return;busy=!![];const _0x2ce03a=queue['shift'](),_0x3b4f19=tier(_0x2ce03a[_0x16a3f3(0xbf)]),_0x3a7c16=document[_0x16a3f3(0xc5)](_0x16a3f3(0x8e));_0x3a7c16[_0x16a3f3(0x9d)]=_0x16a3f3(0xb1)+_0x3b4f19;const _0x133c0c=document[_0x16a3f3(0xc5)]('avatar-slot');_0x133c0c[_0x16a3f3(0xa1)]='';if(_0x2ce03a[_0x16a3f3(0xaf)]){const _0x1c8f97=document[_0x16a3f3(0x90)]('img');_0x1c8f97[_0x16a3f3(0x9d)]=_0x16a3f3(0xcf),_0x1c8f97[_0x16a3f3(0xba)]=_0x2ce03a[_0x16a3f3(0xaf)],_0x1c8f97['onerror']=()=>{const _0x5765a2=_0x16a3f3;_0x1c8f97[_0x5765a2(0x8a)](makePh(_0x3b4f19));},_0x133c0c[_0x16a3f3(0xb7)](_0x1c8f97);}else _0x133c0c[_0x16a3f3(0xb7)](makePh(_0x3b4f19));const _0x1c0535=document[_0x16a3f3(0xc5)](_0x16a3f3(0xc0));_0x2ce03a[_0x16a3f3(0x9c)]?_0x1c0535[_0x16a3f3(0xa1)]=_0x16a3f3(0xae)+_0x2ce03a['giftPictureUrl']+_0x16a3f3(0x8b)+ICONS[_0x3b4f19]+_0x16a3f3(0xc8):_0x1c0535[_0x16a3f3(0xc9)]=ICONS[_0x3b4f19];document[_0x16a3f3(0xc5)](_0x16a3f3(0xaa))[_0x16a3f3(0xc9)]=_0x2ce03a[_0x16a3f3(0xaa)]||(isAr?'شخص\x20ما':_0x16a3f3(0x86));const _0x1432aa=_0x2ce03a[_0x16a3f3(0xc4)]||(isAr?_0x16a3f3(0xb0):_0x16a3f3(0x98));document['getElementById'](_0x16a3f3(0xc6))[_0x16a3f3(0xa1)]=isAr?_0x16a3f3(0xb2)+_0x1432aa+'</span>'+(_0x2ce03a[_0x16a3f3(0xa5)]>0x1?'\x20×'+_0x2ce03a[_0x16a3f3(0xa5)]:''):'sent\x20<span\x20class=\x22gift-name\x22>'+_0x1432aa+'</span>'+(_0x2ce03a['repeatCount']>0x1?'\x20×'+_0x2ce03a[_0x16a3f3(0xa5)]:''),document[_0x16a3f3(0xc5)]('coins-val')['textContent']=fmt(_0x2ce03a['totalCoins']),document[_0x16a3f3(0xa0)](_0x16a3f3(0x95))[_0x16a3f3(0xa1)]=_0x16a3f3(0xb8)+(isAr?'عملات':_0x16a3f3(0x88));const _0x2c9d01=document['getElementById'](_0x16a3f3(0xcb));_0x2c9d01['style'][_0x16a3f3(0x97)]=_0x16a3f3(0xb9),_0x2c9d01[_0x16a3f3(0xb3)][_0x16a3f3(0x96)]='100%',requestAnimationFrame(()=>{_0x3a7c16['classList']['add']('in'),requestAnimationFrame(()=>{const _0x361d5d=x26_0_0x9662;_0x2c9d01[_0x361d5d(0xb3)][_0x361d5d(0x97)]=_0x361d5d(0xa2)+DURATION+_0x361d5d(0xce),_0x2c9d01[_0x361d5d(0xb3)][_0x361d5d(0x96)]='0%';});}),timer=setTimeout(()=>{const _0x363fbe=_0x16a3f3;_0x3a7c16[_0x363fbe(0xcd)][_0x363fbe(0x8c)]('in'),_0x3a7c16['classList'][_0x363fbe(0x9e)]('out'),setTimeout(()=>{const _0x53ea39=_0x363fbe;_0x3a7c16[_0x53ea39(0xcd)][_0x53ea39(0x8c)](_0x53ea39(0xbd)),busy=![],showNext();},0x190);},DURATION);}function makePh(_0x505bf6){const _0x23ef1c=x26_0_0x275589,_0x5cbcbe=document['createElement'](_0x23ef1c(0x8f));_0x5cbcbe[_0x23ef1c(0x9d)]=_0x23ef1c(0x9a);const _0x551b75={0x1:0x3e,0x2:0x3e,0x3:0x42,0x4:0x46};return _0x5cbcbe[_0x23ef1c(0xb3)][_0x23ef1c(0x96)]=_0x5cbcbe[_0x23ef1c(0xb3)]['height']=_0x551b75[_0x505bf6]+'px',_0x5cbcbe['textContent']='👤',_0x5cbcbe;}function connect(){const _0x1e8b82=x26_0_0x275589;ws=new WebSocket(WS_URL),ws[_0x1e8b82(0xad)]=()=>{_lastMsg=Date['now']();},ws[_0x1e8b82(0xb5)]=_0x33fc32=>{const _0x448400=_0x1e8b82;_lastMsg=Date[_0x448400(0x94)]();try{const _0xb4bdec=JSON[_0x448400(0xbe)](_0x33fc32[_0x448400(0x89)]);if(_0xb4bdec[_0x448400(0x99)]===_0x448400(0xd1)){location['reload']();return;}_0xb4bdec['type']===_0x448400(0x8d)&&(queue[_0x448400(0xa9)](_0xb4bdec['data']),showNext());if(_0xb4bdec['type']==='overlay-lang'){const _0x53274d=_0xb4bdec[_0x448400(0xca)]||'en';isAr=_0x53274d==='ar',document[_0x448400(0xa4)][_0x448400(0xbc)](_0x448400(0xcc),isAr?_0x448400(0x9f):_0x448400(0xa8)),document[_0x448400(0xa0)]('.coins-label')[_0x448400(0xa1)]=_0x448400(0xb8)+(isAr?_0x448400(0xb6):_0x448400(0x88));}_0xb4bdec[_0x448400(0x99)]==='alert-style'&&_0xb4bdec['data']?.[_0x448400(0xc2)]&&(localStorage['setItem'](_0x448400(0xac),_0xb4bdec['data']['gift']),document[_0x448400(0xc1)]['className']='style-'+_0xb4bdec[_0x448400(0x89)][_0x448400(0xc2)]);}catch(_0x4a5857){}},ws[_0x1e8b82(0xc7)]=()=>setTimeout(connect,0x7d0),ws[_0x1e8b82(0xa7)]=()=>ws[_0x1e8b82(0xc3)]();}function x26_0_0x9662(_0x2908d5,_0x166e38){const _0x9662c9=x26_0_0x166e();return x26_0_0x9662=function(_0x1f4264,_0x171c17){_0x1f4264=_0x1f4264-0x86;let _0x2840bb=_0x9662c9[_0x1f4264];return _0x2840bb;},x26_0_0x9662(_0x2908d5,_0x166e38);}connect(),setInterval(()=>{const _0x1f62ab=x26_0_0x275589;if(ws&&ws['readyState']===WebSocket['OPEN']&&Date[_0x1f62ab(0x94)]()-_lastMsg>0x9c40)ws[_0x1f62ab(0xc3)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

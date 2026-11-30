@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Like Video Alert</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  
+  #vid {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  #vid.show { opacity: var(--bg-opacity, 1); }
+
+  
+  #card {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-40px) scale(var(--cs, 1));
+    transform-origin: 50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.34,1.3,.64,1);
+    pointer-events: none;
+  }
+  #card.show {
+    opacity: var(--card-final-opacity, 1);
+    transform: translateX(-50%) translateY(0) scale(var(--cs, 1));
+  }
+
+  
+  .avatar-wrap {
+    position: relative;
+    width: 52px; height: 52px;
+    flex-shrink: 0;
+  }
+
+  
+  .heart-ring {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+      #ff1744, #ff4fc8, #ff6b6b, #ff1744, #ff69b4,
+      #ff4fc8, #ff1744
+    );
+    padding: 3px;
+    box-shadow:
+      0 0 8px rgba(255,51,102,.9),
+      0 0 18px rgba(255,30,80,.55),
+      0 0 32px rgba(255,10,60,.25);
+  }
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+
+  .heart-ring-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #111;
+  }
+  .heart-ring-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .heart-ring-inner .ph {
+    width: 100%; height: 100%;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 20px;
+  }
+
+  
+  .glow-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,51,102,.45);
+    box-shadow: 0 0 16px rgba(255,51,102,.6), inset 0 0 16px rgba(255,30,80,.2);
+    animation: pulseRing 1.2s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes pulseRing {
+    from { opacity: .5; transform: scale(1);   }
+    to   { opacity: 1;  transform: scale(1.07); }
+  }
+
+  
+  #particles {
+    position: absolute;
+    inset: -30px;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .spark {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatSpark linear forwards;
+  }
+  @keyframes floatSpark {
+    0%   { opacity: 1;   transform: translateY(0)      scale(1);   }
+    100% { opacity: 0;   transform: translateY(-110px) scale(.15); }
+  }
+
+  
+  #hearts-overlay {
+    position: fixed; inset: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .fheart {
+    position: absolute; bottom: 0;
+    animation: heartFloat 2s ease-out forwards;
+  }
+  @keyframes heartFloat {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.4); }
+  }
+
+  
+  .card-name {
+    font-size: 18px; font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255,51,102,.85), 0 2px 8px rgba(0,0,0,.9);
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: .3px;
+  }
+  .card-coins {
+    font-size: 15px; font-weight: 900;
+    color: #ff6b8a;
+    text-shadow: 0 0 14px rgba(255,51,102,.8), 0 2px 6px rgba(0,0,0,.7);
+    letter-spacing: .5px;
+  }
+
+  #queue-badge { display: none !important; }
+
+  
+  body.style-holo .heart-ring {
+    background: conic-gradient(from 0deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e, #fecfef, #ff9a9e);
+    box-shadow: 0 0 8px rgba(200,220,255,.9), 0 0 18px rgba(200,220,255,.55), 0 0 32px rgba(200,220,255,.25);
+  }
+  body.style-holo .glow-ring { border-color: rgba(200,220,255,.45); box-shadow: 0 0 16px rgba(200,220,255,.6), inset 0 0 16px rgba(200,220,255,.2); }
+  body.style-holo .card-name { text-shadow: 0 0 12px rgba(255,255,255,.85), 0 2px 8px rgba(0,0,0,.9); }
+  body.style-holo .card-coins { color: #cfe8ff; text-shadow: 0 0 14px rgba(200,220,255,.8), 0 2px 6px rgba(0,0,0,.7); }
+
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+<script src="_audio.js"></script>
+</head>
+<body>
+<div id="hearts-overlay"></div>
+<video id="vid" playsinline></video>
+<div id="preview-label" style="display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.5);font-size:11px;padding:3px 10px;border-radius:20px;pointer-events:none;font-family:system-ui,sans-serif;letter-spacing:.5px;">PREVIEW</div>
+
+<div id="card">
+  <div class="avatar-wrap">
+    <div id="particles"></div>
+    <div class="glow-ring"></div>
+    <div class="heart-ring">
+      <div class="heart-ring-inner">
+        <img id="b-avatar" src="" />
+      </div>
+    </div>
+  </div>
+  <div class="card-name"  id="b-name"></div>
+  <div class="card-coins" id="b-label"></div>
+</div>
+
+<div id="queue-badge"></div>
+
+<script>const x106_0_0x57f782=x106_0_0x11ba,_params=new URLSearchParams(location[x106_0_0x57f782(0x1f7)]),_screen=_params[x106_0_0x57f782(0x1db)]('screen')||'1',_preview=_params['get'](x106_0_0x57f782(0x1ec))==='1',WS_URL='ws://localhost:'+(location[x106_0_0x57f782(0x196)]||0xbb8)+x106_0_0x57f782(0x1ad)+encodeURIComponent(_screen),HEARTS=['❤️','🩷','💖','💗','💝','💕','💛','🧡','💚','💙','💜','🩵','🤍','💓','💞','❤️‍🔥'];_preview&&(document[x106_0_0x57f782(0x193)][x106_0_0x57f782(0x1c4)]['background']=x106_0_0x57f782(0x1de),document[x106_0_0x57f782(0x191)](x106_0_0x57f782(0x1b0))[x106_0_0x57f782(0x1c4)][x106_0_0x57f782(0x199)]=x106_0_0x57f782(0x1ac));let ws,_lastMsg=Date[x106_0_0x57f782(0x181)](),isAr=![];const queue=[];let playing=![];document['body']['className']=x106_0_0x57f782(0x190)+(localStorage['getItem']('likeVideoAlertStyle')||x106_0_0x57f782(0x1c2));let sparkTimer=null,heartInterval=null,delayTimer=null,durationTimer=null,currentFinish=null;const vid=document['getElementById'](x106_0_0x57f782(0x1ea)),card=document['getElementById'](x106_0_0x57f782(0x1d0)),bAvatar=document['getElementById']('b-avatar'),bName=document[x106_0_0x57f782(0x191)](x106_0_0x57f782(0x1bf)),bLabel=document[x106_0_0x57f782(0x191)](x106_0_0x57f782(0x1d8)),qBadge=document['getElementById']('queue-badge'),particlesEl=document[x106_0_0x57f782(0x191)](x106_0_0x57f782(0x1e9)),heartsOverlay=document[x106_0_0x57f782(0x191)](x106_0_0x57f782(0x18c));bAvatar[x106_0_0x57f782(0x1a5)]=()=>{const _0x50df69=x106_0_0x57f782;bAvatar[_0x50df69(0x1c4)]['display']=_0x50df69(0x1b9);const _0x29b726=document[_0x50df69(0x1c3)](_0x50df69(0x1ab));_0x29b726['className']='ph',_0x29b726['textContent']='👤',bAvatar[_0x50df69(0x1d4)][_0x50df69(0x1cf)](_0x29b726);};function fmt(_0x34c73b){const _0x4c551d=x106_0_0x57f782;if(_0x34c73b>=0xf4240)return(_0x34c73b/0xf4240)[_0x4c551d(0x1f1)](0x1)[_0x4c551d(0x1bc)](/\.0$/,'')+'M';if(_0x34c73b>=0x3e8)return(_0x34c73b/0x3e8)[_0x4c551d(0x1f1)](0x1)[_0x4c551d(0x1bc)](/\.0$/,'')+'k';return String(_0x34c73b);}function updateQueueBadge(){const _0x227fd7=x106_0_0x57f782;qBadge[_0x227fd7(0x1c4)][_0x227fd7(0x199)]=queue[_0x227fd7(0x1e3)]>0x0?_0x227fd7(0x1ac):_0x227fd7(0x1b9),qBadge[_0x227fd7(0x19b)]='+'+queue['length']+_0x227fd7(0x1a2);}const SPARK_COLORS=[x106_0_0x57f782(0x1c7),'#ff4fc8',x106_0_0x57f782(0x1e5),x106_0_0x57f782(0x185),'#ff8fab','#ffb3c6'];function spawnSpark(){const _0x371035=x106_0_0x57f782,_0x2a24e1=document['createElement'](_0x371035(0x1ab));_0x2a24e1['className']=_0x371035(0x188);const _0x2a42b9=0x3+Math[_0x371035(0x1b7)]()*0x7,_0x4185c8=SPARK_COLORS[Math[_0x371035(0x1a8)](Math['random']()*SPARK_COLORS[_0x371035(0x1e3)])],_0x2ae793=0.6+Math[_0x371035(0x1b7)]()*0.7,_0x3cc650=0x14+Math[_0x371035(0x1b7)]()*0x8c,_0x1d84cf=0x50+Math[_0x371035(0x1b7)]()*0x28;_0x2a24e1[_0x371035(0x1c4)][_0x371035(0x1e8)]='\x0a\x20\x20\x20\x20width:'+_0x2a42b9+_0x371035(0x184)+_0x2a42b9+'px;\x0a\x20\x20\x20\x20left:'+_0x3cc650+'px;\x20top:'+_0x1d84cf+'px;\x0a\x20\x20\x20\x20background:'+_0x4185c8+_0x371035(0x1a0)+(_0x2a42b9+0x2)+_0x371035(0x1d6)+_0x4185c8+_0x371035(0x1ca)+_0x2ae793+_0x371035(0x1ce),particlesEl[_0x371035(0x1cf)](_0x2a24e1),_0x2a24e1['addEventListener'](_0x371035(0x1da),()=>_0x2a24e1['remove'](),{'once':!![]}),setTimeout(()=>_0x2a24e1['remove'](),(_0x2ae793+0.5)*0x3e8);}function startSparks(){stopSparks();}function stopSparks(){const _0x180445=x106_0_0x57f782;sparkTimer&&(clearInterval(sparkTimer),sparkTimer=null),particlesEl[_0x180445(0x1a3)]='';}function startHearts(){stopHearts(),heartInterval=setInterval(()=>{const _0x2b388b=x106_0_0x11ba,_0x21e778=document[_0x2b388b(0x1c3)](_0x2b388b(0x1ab));_0x21e778['className']=_0x2b388b(0x1a1),_0x21e778[_0x2b388b(0x19b)]=HEARTS[Math[_0x2b388b(0x1a8)](Math[_0x2b388b(0x1b7)]()*HEARTS[_0x2b388b(0x1e3)])],_0x21e778['style']['left']=0x5+Math[_0x2b388b(0x1b7)]()*0x5a+'%',_0x21e778[_0x2b388b(0x1c4)][_0x2b388b(0x19d)]=0x10+Math[_0x2b388b(0x1b7)]()*0x12+'px',_0x21e778[_0x2b388b(0x1c4)][_0x2b388b(0x1e2)]=1.4+Math[_0x2b388b(0x1b7)]()*0.8+'s',heartsOverlay[_0x2b388b(0x1cf)](_0x21e778),_0x21e778[_0x2b388b(0x1e7)](_0x2b388b(0x1da),()=>_0x21e778['remove'](),{'once':!![]}),setTimeout(()=>_0x21e778['remove'](),(parseFloat(_0x21e778[_0x2b388b(0x1c4)]['animationDuration'])+0.5)*0x3e8);},0x78);}function stopHearts(){heartInterval&&(clearInterval(heartInterval),heartInterval=null);}function signalGift(_0x4d47af){const _0xf684c=x106_0_0x57f782;if(ws&&ws[_0xf684c(0x194)]===0x1)ws[_0xf684c(0x1a4)](JSON[_0xf684c(0x1b3)]({'type':_0x4d47af}));}function cardScale(_0x165d53){const _0x5d27a1=x106_0_0x57f782;if(_0x165d53===_0x5d27a1(0x1be))return 0.75;if(_0x165d53===_0x5d27a1(0x180))return 1.3;if(_0x165d53===_0x5d27a1(0x1f4))return Math[_0x5d27a1(0x18a)](0.6,Math[_0x5d27a1(0x1b4)](1.5,Math['min'](innerWidth,innerHeight)/0x438));return 0x1;}function applyVisualSettings(_0x3ae183){const _0x34d331=x106_0_0x57f782;card['style'][_0x34d331(0x1af)](_0x34d331(0x1f6),String(cardScale(_0x3ae183[_0x34d331(0x182)])));const _0x5b73d2=(_0x3ae183['cardOpacity']!=null?_0x3ae183['cardOpacity']:0x64)/0x64,_0x51f1fa=_0x3ae183['avatarSize']||0x64,_0x430486=_0x3ae183[_0x34d331(0x1f5)]||0x0,_0x1f4bb6=_0x3ae183[_0x34d331(0x18f)]||0x0,_0x371fb4=_0x3ae183[_0x34d331(0x1d5)]||0x12,_0x1da67c=_0x3ae183[_0x34d331(0x1e6)]||0xf;document[_0x34d331(0x1cc)][_0x34d331(0x1c4)][_0x34d331(0x1af)](_0x34d331(0x187),_0x5b73d2),card[_0x34d331(0x1c4)][_0x34d331(0x1af)](_0x34d331(0x1b8),0x1),card[_0x34d331(0x1c4)][_0x34d331(0x1b2)]=0x1e+_0x1f4bb6+'px',card[_0x34d331(0x1c4)][_0x34d331(0x1bb)]=_0x34d331(0x1df)+_0x430486+_0x34d331(0x17f);const _0x101eb3=document['querySelector'](_0x34d331(0x1d3)),_0x3180d1=document['querySelector'](_0x34d331(0x1f3));_0x101eb3&&(_0x101eb3['style']['width']=_0x51f1fa+'px',_0x101eb3[_0x34d331(0x1c4)][_0x34d331(0x183)]=_0x51f1fa+'px'),_0x3180d1&&(_0x3180d1[_0x34d331(0x1c4)][_0x34d331(0x1c6)]=_0x51f1fa+'px',_0x3180d1[_0x34d331(0x1c4)]['height']=_0x51f1fa+'px'),bName[_0x34d331(0x1c4)]['fontSize']=_0x371fb4+'px',bLabel[_0x34d331(0x1c4)][_0x34d331(0x19d)]=_0x1da67c+'px';}function x106_0_0x2960(){const _0x329b58=['gift-done','px)','large','now','cardSize','height','px;\x20height:','#ff69b4','setAttribute','--bg-opacity','spark','dir','max','videoUrl','hearts-overlay','gift-playing','queue-clear','cardOffsetY','style-','getElementById','remove','body','readyState','nickname','port','queue-skip','warmup','display','likeVideo','textContent','parse','fontSize','video-trigger','pause',';\x0a\x20\x20\x20\x20box-shadow:0\x200\x20','fheart','\x20queued','innerHTML','send','onerror','onopen','Someone','floor','classList','show','div','block','?screen=','catch','setProperty','preview-label','oncanplay','top','stringify','min','play','_targetScreen','random','--card-final-opacity','none','data','left','replace','duration','small','b-name','rtl','soundUrl','classic','createElement','style','_audio','width','#ff1744','shift','reload',';\x0a\x20\x20\x20\x20animation-duration:','شخص\x20ما','documentElement','close','s;\x0a\x20\x20','appendChild','card','className','type','.avatar-wrap','parentNode','nameSize','px\x20','ltr','b-label','profilePictureUrl','animationend','get','ontimeupdate','onended','#0a0a14','calc(50%\x20+\x20','onmessage','triggerType','animationDuration','length','likeVideoAlertStyle','#ff6b6b','labelSize','addEventListener','cssText','particles','vid','alert-style','preview','lang','onclose','soundVolume','add','toFixed','src','.heart-ring','auto','cardOffsetX','--cs','search'];x106_0_0x2960=function(){return _0x329b58;};return x106_0_0x2960();}function playNext(){const _0x423f36=x106_0_0x57f782;if(playing||queue[_0x423f36(0x1e3)]===0x0)return;playing=!![];const _0x2eef42=queue[_0x423f36(0x1c8)]();updateQueueBadge(),signalGift(_0x423f36(0x18d)),applyVisualSettings(_0x2eef42),bAvatar['style'][_0x423f36(0x199)]='',bAvatar[_0x423f36(0x1f2)]=_0x2eef42[_0x423f36(0x1d9)]||'';const _0x98c2f3=isAr?_0x423f36(0x1cb):_0x423f36(0x1a7);bName[_0x423f36(0x19b)]=_0x2eef42[_0x423f36(0x195)]||_0x98c2f3;const _0xb27106=_0x2eef42['label']||'';bLabel[_0x423f36(0x19b)]=_0xb27106['replace'](/\{name\}/gi,_0x2eef42['nickname']||_0x98c2f3)['replace'](/\{coins\}/gi,fmt(_0x2eef42['totalCoins']));let _0x2fb601=![];function _0x1f8bfd(){const _0x392cbd=_0x423f36;if(_0x2fb601)return;_0x2fb601=!![],currentFinish=null,clearTimeout(_0x1c3454),clearTimeout(delayTimer),clearTimeout(durationTimer),durationTimer=null,delayTimer=null,vid[_0x392cbd(0x1b1)]=null,vid[_0x392cbd(0x1dd)]=null,vid[_0x392cbd(0x1a5)]=null,vid[_0x392cbd(0x1dc)]=null,vid[_0x392cbd(0x19f)](),vid[_0x392cbd(0x1a9)][_0x392cbd(0x192)](_0x392cbd(0x1aa)),card[_0x392cbd(0x1a9)]['remove'](_0x392cbd(0x1aa)),stopSparks(),stopHearts(),setTimeout(()=>{const _0x10d7f0=_0x392cbd;vid[_0x10d7f0(0x1f2)]='',vid['load'](),playing=![];if(queue[_0x10d7f0(0x1e3)]===0x0)signalGift(_0x10d7f0(0x17e));playNext();},0x1c2);}currentFinish=_0x1f8bfd,window[_0x423f36(0x1c5)][_0x423f36(0x1b5)](_0x2eef42[_0x423f36(0x1c1)],_0x2eef42[_0x423f36(0x1ef)]??0.8),vid[_0x423f36(0x1f2)]=_0x2eef42[_0x423f36(0x18b)],vid['load'](),vid['oncanplay']=()=>{const _0x2cd0b3=_0x423f36;vid[_0x2cd0b3(0x1b1)]=null,vid[_0x2cd0b3(0x1a9)][_0x2cd0b3(0x1f0)](_0x2cd0b3(0x1aa)),vid[_0x2cd0b3(0x1b5)]()[_0x2cd0b3(0x1ae)](()=>{});const _0x4d5192=Math[_0x2cd0b3(0x18a)](0x0,(_0x2eef42['delay']||0x0)*0x3e8);delayTimer=setTimeout(()=>{const _0x467e4f=_0x2cd0b3;card['classList'][_0x467e4f(0x1f0)](_0x467e4f(0x1aa)),startSparks(),startHearts();},_0x4d5192);if(_0x2eef42[_0x2cd0b3(0x1bd)]>0x0)durationTimer=setTimeout(_0x1f8bfd,_0x2eef42[_0x2cd0b3(0x1bd)]*0x3e8);},vid[_0x423f36(0x1dd)]=_0x1f8bfd,vid[_0x423f36(0x1a5)]=_0x1f8bfd,vid[_0x423f36(0x1dc)]=()=>{const _0x32798d=_0x423f36;if(vid[_0x32798d(0x1bd)]>0x0&&vid['currentTime']>=vid[_0x32798d(0x1bd)]-0.15)_0x1f8bfd();};const _0x3b5e8f=_0x2eef42['duration']>0x0?(_0x2eef42[_0x423f36(0x1bd)]+0x5)*0x3e8:0x88b8,_0x1c3454=setTimeout(_0x1f8bfd,_0x3b5e8f);}function x106_0_0x11ba(_0xb94d29,_0x2960de){const _0x11ba20=x106_0_0x2960();return x106_0_0x11ba=function(_0x591f66,_0x4f03c2){_0x591f66=_0x591f66-0x17e;let _0x4e9713=_0x11ba20[_0x591f66];return _0x4e9713;},x106_0_0x11ba(_0xb94d29,_0x2960de);}function connect(){const _0x476f12=x106_0_0x57f782;ws=new WebSocket(WS_URL),ws[_0x476f12(0x1a6)]=()=>{const _0x3405eb=_0x476f12;_lastMsg=Date[_0x3405eb(0x181)](),window['_audio'][_0x3405eb(0x198)]();},ws[_0x476f12(0x1e0)]=_0xec5850=>{const _0x4283d1=_0x476f12;_lastMsg=Date[_0x4283d1(0x181)]();try{const _0x1c30ca=JSON[_0x4283d1(0x19c)](_0xec5850['data']);if(_0x1c30ca[_0x4283d1(0x1d2)]==='refresh'){location[_0x4283d1(0x1c9)]();return;}if(_0x1c30ca[_0x4283d1(0x1d2)]===_0x4283d1(0x19e)&&_0x1c30ca[_0x4283d1(0x1ba)]?.[_0x4283d1(0x1e1)]==='like'){if(_0x1c30ca[_0x4283d1(0x1ba)]?.[_0x4283d1(0x1b6)]&&_0x1c30ca[_0x4283d1(0x1ba)][_0x4283d1(0x1b6)]!==_screen)return;queue['push'](_0x1c30ca[_0x4283d1(0x1ba)]),updateQueueBadge(),playNext();}if(_0x1c30ca['type']===_0x4283d1(0x197)){if(currentFinish)currentFinish();}if(_0x1c30ca[_0x4283d1(0x1d2)]===_0x4283d1(0x18e)){queue[_0x4283d1(0x1e3)]=0x0,updateQueueBadge();if(currentFinish)currentFinish();}if(_0x1c30ca[_0x4283d1(0x1d2)]==='overlay-lang'){const _0x275e17=_0x1c30ca[_0x4283d1(0x1ed)]||'en';isAr=_0x275e17==='ar',document[_0x4283d1(0x1cc)][_0x4283d1(0x186)](_0x4283d1(0x189),isAr?_0x4283d1(0x1c0):_0x4283d1(0x1d7));}_0x1c30ca[_0x4283d1(0x1d2)]===_0x4283d1(0x1eb)&&_0x1c30ca[_0x4283d1(0x1ba)]?.['likeVideo']&&(localStorage['setItem'](_0x4283d1(0x1e4),_0x1c30ca[_0x4283d1(0x1ba)][_0x4283d1(0x19a)]),document['body'][_0x4283d1(0x1d1)]=_0x4283d1(0x190)+_0x1c30ca['data'][_0x4283d1(0x19a)]);}catch(_0x3ac074){}},ws[_0x476f12(0x1ee)]=()=>setTimeout(connect,0x7d0),ws[_0x476f12(0x1a5)]=()=>ws['close']();}connect(),setInterval(()=>{const _0x106554=x106_0_0x57f782;if(ws&&ws[_0x106554(0x194)]===WebSocket['OPEN']&&Date[_0x106554(0x181)]()-_lastMsg>0x9c40)ws[_0x106554(0x1cd)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

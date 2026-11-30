@@ -1,6 +1,9 @@
 # Alerty — https://alerty.pages.dev
-# Everything here is public marketing content; crawl all of it.
+# Public marketing content. The live demo's own page is welcome; the app files
+# it runs on (its dashboard and widget pages) are not pages anyone searches for.
 User-agent: *
 Allow: /
+Disallow: /demo/src/
+Disallow: /demo/overlays/
 
 Sitemap: https://alerty.pages.dev/sitemap.xml

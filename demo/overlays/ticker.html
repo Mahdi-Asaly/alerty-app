@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Recent Gifters</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:transparent; width:420px; height:260px; overflow:hidden; font-family:'Inter','SF Pro Display','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision; }
+
+  #list { display:flex; flex-direction:column; gap:5px; padding:6px; }
+
+  .item {
+    display:flex; align-items:center; gap:9px;
+    padding:7px 12px;
+    background:linear-gradient(100deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,.28) 100%);
+    border-left:3px solid var(--tier-color,rgba(255,215,0,.5));
+    border-radius:0 10px 10px 0;
+    animation:slideIn .25s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)} }
+  .item-av { width:30px; height:30px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1.5px solid rgba(255,255,255,.15); }
+  .item-ph { width:30px; height:30px; border-radius:50%; background:#222; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .item-info { flex:1; min-width:0; }
+  .item-name { font-size:13px; font-weight:800; color:#fff; text-shadow:0 0 6px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item-gift { font-size:11px; color:rgba(255,255,255,.6); text-shadow:0 1px 4px #000; margin-top:1px; }
+  .item-coins { font-size:13px; font-weight:900; color:#ffd700; text-shadow:0 0 8px rgba(255,215,0,.5),0 1px 6px #000; flex-shrink:0; }
+
+  
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+  [dir=rtl] .item {
+    border-left: none; border-right: 3px solid var(--tier-color,rgba(255,215,0,.5));
+    border-radius: 10px 0 0 10px;
+  }
+  [dir=rtl] .item-info { text-align: right; }
+  [dir=rtl] .item { animation: slideInRtl .25s ease; }
+  @keyframes slideInRtl { from{opacity:0;transform:translateX(14px)} to{opacity:1;transform:translateX(0)} }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+  .tt-coin { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+</style>
+</head>
+<body>
+<div id="list"></div>
+<script>const x112_0_0xf491ec=x112_0_0xed88,WS_URL=x112_0_0xf491ec(0x103)+(location['port']||0xbb8);function x112_0_0x164e(){const _0x516c90=['length','now','documentElement','giftName','onmessage','innerHTML','toFixed','#fe2c55','remove','readyState','#ffd700','repeatCount','profilePictureUrl','item','parse','#ff9800','</div>','lastChild','type','#4caf50','ws://localhost:','&gt;','replace','overlay-lang','dir','setAttribute','className','prepend','style','<img\x20class=\x22item-av\x22\x20src=\x22','data','rtl','totalCoins','children','div','\x0a\x20\x20\x20\x20<div\x20class=\x22item-info\x22>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22item-name\x22>','<div\x20class=\x22item-ph\x22>👤</div>','nickname','\x22\x20onerror=\x22this.className=\x27item-ph\x27;this.textContent=\x27👤\x27\x22/>','getElementById','--tier-color','setProperty','list','lang','close'];x112_0_0x164e=function(){return _0x516c90;};return x112_0_0x164e();}let ws,_lastMsg=Date[x112_0_0xf491ec(0xf0)]();const MAX=0x8,list=document[x112_0_0xf491ec(0x116)](x112_0_0xf491ec(0x119));function fmt(_0x25ac9a){const _0xbdbe31=x112_0_0xf491ec;if(_0x25ac9a>=0xf4240)return(_0x25ac9a/0xf4240)[_0xbdbe31(0xf5)](0x1)+'M';if(_0x25ac9a>=0x3e8)return(_0x25ac9a/0x3e8)['toFixed'](0x1)+'K';return String(_0x25ac9a);}function esc(_0xbd3a83){const _0x5179bd=x112_0_0xf491ec;return String(_0xbd3a83||'')['replace'](/&/g,'&amp;')[_0x5179bd(0x105)](/</g,'&lt;')[_0x5179bd(0x105)](/>/g,_0x5179bd(0x104));}function x112_0_0xed88(_0x1cc998,_0x164e94){const _0xed88bf=x112_0_0x164e();return x112_0_0xed88=function(_0x3b8620,_0x3d5dda){_0x3b8620=_0x3b8620-0xef;let _0x37dd17=_0xed88bf[_0x3b8620];return _0x37dd17;},x112_0_0xed88(_0x1cc998,_0x164e94);}function tierColor(_0x16102d){const _0x434092=x112_0_0xf491ec;if(_0x16102d>=0x1388)return _0x434092(0xf9);if(_0x16102d>=0x3e8)return _0x434092(0xf6);if(_0x16102d>=0x64)return _0x434092(0xfe);return _0x434092(0x102);}function add(_0x14f325){const _0x52fc05=x112_0_0xf491ec,_0x764ff6=document['createElement'](_0x52fc05(0x111));_0x764ff6[_0x52fc05(0x109)]=_0x52fc05(0xfc),_0x764ff6[_0x52fc05(0x10b)][_0x52fc05(0x118)](_0x52fc05(0x117),tierColor(_0x14f325[_0x52fc05(0x10f)]));const _0x531993=_0x14f325[_0x52fc05(0xfb)]?_0x52fc05(0x10c)+_0x14f325[_0x52fc05(0xfb)]+_0x52fc05(0x115):_0x52fc05(0x113);_0x764ff6[_0x52fc05(0xf4)]=_0x531993+_0x52fc05(0x112)+esc(_0x14f325[_0x52fc05(0x114)])+'</div>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22item-gift\x22>'+esc(_0x14f325[_0x52fc05(0xf2)])+(_0x14f325[_0x52fc05(0xfa)]>0x1?'\x20×'+_0x14f325[_0x52fc05(0xfa)]:'')+'</div>\x0a\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20<div\x20class=\x22item-coins\x22><img\x20class=\x22tt-coin\x22\x20src=\x22/assets/tt-coin.svg\x22\x20alt=\x22\x22>\x20'+fmt(_0x14f325['totalCoins'])+_0x52fc05(0xff),list[_0x52fc05(0x10a)](_0x764ff6);while(list[_0x52fc05(0x110)][_0x52fc05(0xef)]>MAX)list[_0x52fc05(0x100)][_0x52fc05(0xf7)]();}function connect(){const _0x4845ab=x112_0_0xf491ec;ws=new WebSocket(WS_URL),ws['onopen']=()=>{const _0x3a7299=x112_0_0xed88;_lastMsg=Date[_0x3a7299(0xf0)]();},ws[_0x4845ab(0xf3)]=_0x133414=>{const _0x302933=_0x4845ab;_lastMsg=Date['now']();try{const _0x1763ee=JSON[_0x302933(0xfd)](_0x133414['data']);if(_0x1763ee[_0x302933(0x101)]==='refresh'){location['reload']();return;}if(_0x1763ee[_0x302933(0x101)]==='alert')add(_0x1763ee[_0x302933(0x10d)]);_0x1763ee['type']===_0x302933(0x106)&&document[_0x302933(0xf1)][_0x302933(0x108)](_0x302933(0x107),(_0x1763ee[_0x302933(0x11a)]||'en')==='ar'?_0x302933(0x10e):'ltr');}catch(_0x529363){}},ws['onclose']=()=>setTimeout(connect,0x7d0),ws['onerror']=()=>ws['close']();}connect(),setInterval(()=>{const _0xa0f34e=x112_0_0xf491ec;if(ws&&ws[_0xa0f34e(0xf8)]===WebSocket['OPEN']&&Date['now']()-_lastMsg>0x9c40)ws[_0xa0f34e(0x11b)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

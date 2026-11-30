@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Alerty — TikTok Live Alerts &amp; Leaderboards for OBS</title>
-<meta name="description" content="Alerty brings premium follow/like/gift alerts, leaderboards, and interactive widgets to your TikTok LIVE stream — built for OBS and Streamlabs." />
+<title>Alerty — تنبيهات وألعاب وودجتات لبث تيك توك المباشر | TikTok LIVE alerts, games &amp; widgets</title>
+<meta name="description" content="Alerty: تنبيهات الهدايا والمتابعة والإعجاب، فيديوهات الدعم، لوحات الصدارة، ألعاب يلعبها المتابعون، كتم وحظر، أصوات عربية طبيعية — لـ OBS وStreamlabs وTikTok LIVE Studio. Gift, follow &amp; like alerts, donation videos, leaderboards, viewer games and natural Arabic voices for your TikTok LIVE." />
 <link rel="icon" href="favicon.ico" />
 <link rel="canonical" href="https://alerty.pages.dev/" />
 
@@ -14,29 +14,24 @@
 <link rel="alternate" hreflang="en" href="https://alerty.pages.dev/" />
 <link rel="alternate" hreflang="x-default" href="https://alerty.pages.dev/" />
 
-<!-- Open Graph / Twitter — without these a shared link is a bare URL with no
-     title, blurb or image anywhere it gets posted. -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Alerty" />
 <meta property="og:url" content="https://alerty.pages.dev/" />
-<meta property="og:title" content="Alerty — TikTok LIVE alerts &amp; leaderboards for OBS" />
-<meta property="og:description" content="Gift, follow and like alerts, leaderboards, goals and interactive widgets for your TikTok LIVE stream. Drop them straight into OBS or Streamlabs. Free trial, Mac &amp; Windows." />
+<meta property="og:title" content="Alerty — كل ما يحتاجه بثك المباشر على تيك توك" />
+<meta property="og:description" content="Alerts, donation videos, leaderboards, viewer games and natural Arabic voices for TikTok LIVE — try the live demo in your browser. Free trial, Mac &amp; Windows." />
 <meta property="og:image" content="https://alerty.pages.dev/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Alerty — TikTok LIVE alert widgets running in OBS" />
+<meta property="og:image:alt" content="Alerty — the dashboard and alerts for a TikTok LIVE stream" />
 <meta property="og:locale" content="ar_AR" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Alerty — TikTok LIVE alerts &amp; leaderboards for OBS" />
-<meta name="twitter:description" content="Gift, follow and like alerts, leaderboards, goals and interactive widgets for your TikTok LIVE stream. Free trial, Mac &amp; Windows." />
+<meta name="twitter:title" content="Alerty — TikTok LIVE alerts, games &amp; widgets" />
+<meta name="twitter:description" content="Alerts, donation videos, leaderboards, viewer games and natural Arabic voices for TikTok LIVE. Try the live demo. Free trial, Mac &amp; Windows." />
 <meta name="twitter:image" content="https://alerty.pages.dev/images/og-cover.png" />
-
-<meta name="theme-color" content="#07070c" />
+<meta name="theme-color" content="#07070d" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 
-<!-- Tells search engines what this actually is: a downloadable desktop app,
-     not a generic page. Feeds the rich result that shows platform and price. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,636 +41,696 @@
   "operatingSystem": "macOS, Windows",
   "url": "https://alerty.pages.dev/",
   "image": "https://alerty.pages.dev/images/og-cover.png",
-  "description": "Alerty adds gift, follow and like alerts, leaderboards, goals and interactive widgets to a TikTok LIVE stream, as browser sources for OBS and Streamlabs.",
+  "description": "Alerty adds gift, follow and like alerts, donation videos, leaderboards, goals, viewer games, chat moderation and natural Arabic voices to a TikTok LIVE stream, as browser sources for OBS, Streamlabs and TikTok LIVE Studio.",
+  "featureList": ["Gift, follow, like and join alerts", "Donation video alerts (Actions)", "Top 3 and Top Gift leaderboards", "Goal bars", "One link for every widget (Combined Overlay)", "Viewer games: King of the Ring, Rose Race, Quiz", "Viewers vote for the next game", "Mute and ban viewers", "Natural Arabic text-to-speech voices", "Points and chat commands", "Prayer times and Ramadan decoration", "Arabic and English"],
   "inLanguage": ["ar", "en"],
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "description": "Free trial included"
-  },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free trial included" },
   "downloadUrl": "https://github.com/Mahdi-Asaly/alerty-app/releases",
   "softwareHelp": "https://github.com/Mahdi-Asaly/alerty-app"
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="images/hero-ar.webp" />
 <style>
   :root {
-    --bg: #07070c;
-    --surface: #131319;
-    --surface2: #1b1b24;
-    --border: #26262f;
-    --border2: #34343f;
-    --text: #f2f2f5;
-    --text-dim: #9a9aa5;
-    --red: #fe2c55;
-    --red-dark: #c21f42;
-    --red-glow: rgba(254,44,85,.45);
-    --gold: #ffd700;
-    --teal: #25f4ee;
-    --violet: #7a54ff;
-    /* Bottom stop of the raised-card gradient. Tokenised because the light
-       palette has to override it — a hardcoded dark value here faded the
-       stats card from white to near-black in light mode and swallowed the
-       labels sitting on it. */
-    --surface-sink: #0f0f15;
-    --radius: 16px;
+    --bg: #07070d;
+    --bg2: #0c0c16;
+    --card: rgba(255,255,255,.035);
+    --card2: rgba(255,255,255,.06);
+    --line: rgba(255,255,255,.08);
+    --line2: rgba(255,255,255,.14);
+    --ink: #f4f4f8;
+    --dim: #a6a6ba;
+    --dim2: #74748a;
+    --hot: #ff2d6f;
+    --hot2: #ff7a3d;
+    --cool: #25f4ee;
+    --violet: #8b5cf6;
+    --gold: #ffc542;
+    --green: #2ee59d;
+    --grad: linear-gradient(135deg, var(--hot), var(--hot2));
+    --radius: 22px;
+    --wrap: 1180px;
   }
-  * { box-sizing: border-box; }
-  /* Any author rule that sets `display` outranks the UA stylesheet's
-     `[hidden] { display: none }`, so an element with a display of its own
-     stays on screen despite the attribute. Make the attribute win. */
-  [hidden] { display: none !important; }
-  html, body { margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
-    position: relative;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    font-family: 'Inter', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
-  html[dir="rtl"] body { font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+  html[dir="rtl"] body { font-family: 'Cairo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  img, video { display: block; max-width: 100%; height: auto; }
   a { color: inherit; }
-  img { max-width: 100%; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
+  :focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; border-radius: 8px; }
 
-  /* ── Ambient animated background — a few large, slow-drifting radial
-     gradients (transform only, GPU-cheap) instead of a static glow. ── */
-  .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .aurora span {
-    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
-    will-change: transform;
-  }
-  .aurora span:nth-child(1) { width: 620px; height: 620px; top: -220px; left: 8%; background: radial-gradient(circle, var(--red-glow), transparent 70%); animation: drift1 26s ease-in-out infinite; }
-  .aurora span:nth-child(2) { width: 520px; height: 520px; top: 10%; right: 4%; background: radial-gradient(circle, rgba(37,244,238,.28), transparent 70%); animation: drift2 32s ease-in-out infinite; }
-  .aurora span:nth-child(3) { width: 560px; height: 560px; bottom: -240px; left: 30%; background: radial-gradient(circle, rgba(122,84,255,.24), transparent 70%); animation: drift3 30s ease-in-out infinite; }
-  @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(60px,40px) scale(1.08); } }
-  @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-50px,60px) scale(1.1); } }
-  @keyframes drift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-50px) scale(1.05); } }
-  .grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .035; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .aurora span, .hv-card, .float-el { animation: none !important; }
-  }
+  /* Backdrop: two soft colour fields and a faint grid, painted once. */
+  .backdrop { position: absolute; inset: 0 0 auto 0; height: 1100px; z-index: -1; pointer-events: none; overflow: hidden;
+    background:
+      radial-gradient(620px 420px at 78% 8%, rgba(255,45,111,.20), transparent 70%),
+      radial-gradient(560px 420px at 12% 18%, rgba(37,244,238,.12), transparent 70%),
+      radial-gradient(700px 500px at 50% 60%, rgba(139,92,246,.10), transparent 70%); }
+  .backdrop::after { content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: linear-gradient(180deg, #000 0%, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); }
 
   /* ── Nav ── */
-  nav.top {
-    position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 24px; gap: 16px; flex-wrap: wrap;
-    margin: 0 -24px; border-radius: 0 0 18px 18px;
-    transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
-    border-bottom: 1px solid transparent;
-  }
-  nav.top.scrolled {
-    background: rgba(10,10,15,.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35);
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-  .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 16px rgba(254,44,85,.35); }
-  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-dim); }
-  .nav-links a { position: relative; padding-bottom: 2px; transition: color .2s ease; }
-  .nav-links a::after { content:''; position:absolute; left:0; right:0; bottom:-3px; height:2px; background: linear-gradient(90deg,var(--red),var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-  html[dir="rtl"] .nav-links a::after { transform-origin: right; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-  .lang-toggle { display: flex; gap: 4px; background: var(--surface2); border: 1px solid var(--border); border-radius: 100px; padding: 3px; flex-shrink: 0; }
-  .lang-btn { background: transparent; border: none; color: var(--text-dim); font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 100px; cursor: pointer; font-family: inherit; transition: background .2s ease, color .2s ease; }
-  .lang-btn.active { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(254,44,85,.4); }
+  .nav { position: sticky; top: 0; z-index: 50; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(7,7,13,.88); border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; text-decoration: none; letter-spacing: -.2px; }
+  .logo img { width: 34px; height: 34px; border-radius: 10px; }
+  .nav-links { display: flex; gap: 22px; margin-inline-start: 10px; }
+  .nav-links a { color: var(--dim); text-decoration: none; font-weight: 700; font-size: 14.5px; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-end { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+  .lang { display: flex; padding: 3px; border-radius: 11px; background: var(--card2); border: 1px solid var(--line); }
+  .lang-btn { border: 0; background: none; color: var(--dim); font: inherit; font-weight: 800; font-size: 12.5px; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+  .lang-btn.active { background: rgba(255,255,255,.12); color: var(--ink); }
+
+  /* ── Buttons ── */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 15px;
+    font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    transition: transform .15s ease, filter .2s, background .2s; }
+  .btn:active { transform: translateY(1px) scale(.99); }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(255,45,111,.30), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { background: var(--card2); border-color: var(--line2); color: var(--ink); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-sm { height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+  .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 4px rgba(255,45,111,.18); flex-shrink: 0; }
 
   /* ── Hero ── */
-  .hero { text-align: center; padding: 76px 0 8px; }
-  .hero .badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(254,44,85,.12); border: 1px solid rgba(254,44,85,.3);
-    color: #ff6f8e; font-size: 12px; font-weight: 700;
-    padding: 7px 16px; border-radius: 100px; margin-bottom: 26px;
-    animation: badgeGlow 3s ease-in-out infinite;
-  }
-  @keyframes badgeGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(254,44,85,.0); } 50% { box-shadow: 0 0 22px 2px rgba(254,44,85,.22); } }
-  .hero h1 {
-    font-size: clamp(34px, 6.4vw, 64px);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    margin: 0 0 20px;
-    background: linear-gradient(115deg, #ffffff 10%, #ffb9c9 45%, var(--red) 65%, var(--gold) 85%, #ffffff 110%);
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: heroShine 8s ease-in-out infinite;
-  }
-  @keyframes heroShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-  html[dir="rtl"] .hero h1 { letter-spacing: 0; }
-  .hero p.sub { font-size: 18.5px; color: var(--text-dim); max-width: 640px; margin: 0 auto 36px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-  .btn {
-    position: relative; overflow: hidden;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 30px; border-radius: 12px; font-weight: 800; font-size: 15.5px;
-    text-decoration: none; border: 1px solid transparent; cursor: pointer;
-    transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, border-color .18s ease;
-    font-family: inherit;
-  }
-  .btn:hover { transform: translateY(-3px) scale(1.015); }
-  .btn:active { transform: translateY(-1px) scale(1); }
-  .btn-primary { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; box-shadow: 0 12px 34px rgba(254,44,85,.42); }
-  .btn-primary:hover { box-shadow: 0 18px 44px rgba(254,44,85,.55); }
-  .btn-primary::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit;
-    background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.35) 40%, transparent 60%);
-    transform: translateX(-120%); animation: sheen 3.4s ease-in-out infinite;
-  }
-  @keyframes sheen { 0%,60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-  .btn-secondary { background: var(--surface2); border-color: var(--border); color: var(--text); }
-  .btn-secondary:hover { border-color: var(--border2); background: #202029; }
-  .btn small { opacity: .75; font-weight: 500; }
-  .hero-note { font-size: 12.5px; color: var(--text-dim); }
-  .hero-note a { text-decoration: underline; }
+  .hero { position: relative; padding: 56px 0 30px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 46px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 13px;
+    background: rgba(255,45,111,.1); border: 1px solid rgba(255,45,111,.3); color: #ff9ab9; }
+  .hero h1 { font-weight: 900; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.12; letter-spacing: -1.2px; margin: 18px 0 16px; }
+  html[dir="rtl"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
+  .grad-text { background: linear-gradient(100deg, #ff4f8b, #ff8a4c 55%, #ffc542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { color: var(--dim); font-size: clamp(1.02rem, 1.4vw, 1.18rem); max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-note { margin-top: 16px; color: var(--dim2); font-size: 13.5px; font-weight: 600; }
+  .hero-note a { color: var(--dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--dim); font-size: 13px; font-weight: 700; }
 
-  /* ── Hero product showcase collage ── */
-  .hero-visual {
-    position: relative;
-    max-width: 900px; margin: 56px auto 0;
-    display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px;
-    padding: 0 12px;
-  }
-  .hv-card {
-    background: linear-gradient(180deg, var(--surface), #0e0e14);
-    border: 1px solid var(--border); border-radius: 16px;
-    padding: 12px; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,.5);
-    transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .3s ease;
-  }
-  .hv-card:hover { border-color: rgba(254,44,85,.4); box-shadow: 0 28px 70px rgba(254,44,85,.18); }
-  .hv-card img { width: 100%; height: auto; display: block; border-radius: 6px; }
-  .hv-1 { grid-column: 1 / 8; transform: rotate(-1.5deg); animation: floatA 7s ease-in-out infinite; }
-  .hv-2 { grid-column: 8 / 13; align-self: end; animation: floatB 8s ease-in-out infinite; }
-  .hv-3 { grid-column: 2 / 9; margin-top: -10px; animation: floatC 9s ease-in-out infinite; }
-  @keyframes floatA { 0%,100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(-1.5deg) translateY(-10px); } }
-  @keyframes floatB { 0%,100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-14px); } }
-  @keyframes floatC { 0%,100% { transform: rotate(1deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-8px); } }
-  @media (max-width: 720px) {
-    .hero-visual { grid-template-columns: 1fr; }
-    .hv-1, .hv-2, .hv-3 { grid-column: 1 / -1; transform: none; margin-top: 0; animation: none; }
-  }
+  .stage { position: relative; }
+  .window { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line2); background: var(--bg2);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03); }
+  .window .bar { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; background: #11111b; border-bottom: 1px solid var(--line); direction: ltr; }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a48; }
+  .window .bar i:nth-child(1) { background: #ff5f57; } .window .bar i:nth-child(2) { background: #febc2e; } .window .bar i:nth-child(3) { background: #28c840; }
+  .window .bar span { margin-inline-start: 10px; color: var(--dim2); font-size: 12px; font-weight: 700; }
+  .float { position: absolute; border-radius: 14px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); animation: bob 7s ease-in-out infinite; }
+  .float.f1 { width: 56%; inset-inline-end: -5%; bottom: 8%; }
+  .float.f2 { width: 48%; inset-inline-start: -7%; top: 16%; animation-delay: -3.5s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .phone { position: absolute; width: 25%; inset-inline-start: -3%; bottom: -5%; border-radius: 26px; padding: 6px; background: #0b0b12;
+    border: 1px solid var(--line2); box-shadow: 0 30px 60px -10px rgba(0,0,0,.75); }
+  .phone video, .phone img { border-radius: 21px; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
 
-  /* ── Live trust stats ── */
-  .trust-bar {
-    display: flex; justify-content: center; gap: 0;
-    max-width: 740px; margin: 56px auto 0;
-    background: linear-gradient(180deg, var(--surface), var(--surface-sink));
-    border: 1px solid var(--border); border-radius: 18px;
-    padding: 24px 10px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.35);
-  }
-  .trust-stat { flex: 1; text-align: center; padding: 0 12px; border-left: 1px solid var(--border); transition: transform .2s ease; }
-  .trust-stat:hover { transform: translateY(-2px); }
-  html[dir="rtl"] .trust-stat { border-left: none; border-right: 1px solid var(--border); }
-  .trust-stat:first-child { border-left: none; }
-  html[dir="rtl"] .trust-stat:first-child { border-right: none; }
-  .trust-num {
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-    font-size: clamp(23px, 3.2vw, 32px); font-weight: 900; letter-spacing: -.5px; color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-  .trust-label { font-size: 11.5px; color: var(--text-dim); margin-top: 4px; }
-  /* Second line under a stat — the "+2 this week" / "updated 3m ago" detail
-     that turns a bare number into something you can judge. */
-  .trust-sub {
-    font-size: 10.5px; font-weight: 700; color: var(--text-dim);
-    margin-top: 5px; opacity: .85; font-variant-numeric: tabular-nums;
-  }
-  .trust-sub.up { color: #2ecc71; }
-  .live-pulse {
-    width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; flex-shrink: 0;
-    box-shadow: 0 0 0 rgba(46,204,113,.6); animation: trustPulse 1.8s infinite;
-  }
-  /* Nobody is streaming right now. A green dot pulsing next to a zero claims
-     activity that isn't there, so go quiet and grey instead. */
-  .live-pulse.idle { background: var(--border2); animation: none; box-shadow: none; }
-  @keyframes trustPulse {
-    0%   { box-shadow: 0 0 0 0 rgba(46,204,113,.55); }
-    70%  { box-shadow: 0 0 0 8px rgba(46,204,113,0); }
-    100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
-  }
-  .trust-foot {
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-    margin: 12px auto 0; font-size: 11px; color: var(--text-dim); opacity: .75;
-  }
-  .trust-foot-dot {
-    width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0;
-  }
-  .trust-foot-sep { opacity: .5; }
+  /* ── Trust ── */
+  .trust { margin-top: 84px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+  .trust-stat { padding: 22px 24px; border-inline-start: 1px solid var(--line); }
+  .trust-stat:first-child { border-inline-start: 0; }
+  .trust-num { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 900; letter-spacing: -.5px; }
+  .trust-label { color: var(--dim); font-size: 13.5px; font-weight: 700; }
+  .trust-meta { color: var(--dim2); font-size: 12px; font-weight: 700; }
+  .trust-meta.up { color: var(--green); }
+  #live-dot.idle { background: var(--dim2); box-shadow: none; }
+  .trust-foot { margin-top: 10px; color: var(--dim2); font-size: 12.5px; font-weight: 600; text-align: center; }
+
+  /* ── Sections ── */
+  section { padding: 96px 0 0; }
+  .head { max-width: 720px; margin-bottom: 40px; }
+  .head.center { margin-inline: auto; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cool); margin-bottom: 10px; }
+  html[dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 14px; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); line-height: 1.2; font-weight: 900; letter-spacing: -.8px; }
+  html[dir="rtl"] h2 { letter-spacing: 0; line-height: 1.35; }
+  .section-sub { margin-top: 12px; color: var(--dim); font-size: 1.06rem; }
+
+  /* Live demo */
+  .demo-card { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; border-radius: 28px; overflow: hidden; border: 1px solid var(--line2);
+    background: linear-gradient(135deg, rgba(255,45,111,.14), rgba(139,92,246,.10) 45%, rgba(37,244,238,.08)); }
+  .demo-card .txt { padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .demo-card h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+  .demo-card ul { list-style: none; display: grid; gap: 9px; color: var(--dim); font-weight: 600; }
+  .demo-card li::before { content: '✓'; color: var(--green); font-weight: 900; margin-inline-end: 9px; }
+  .demo-card .shot { position: relative; min-height: 340px; border-inline-start: 1px solid var(--line); background: #0d0d16; }
+  .demo-card .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .95; }
+  .demo-card .play { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; background: linear-gradient(180deg, transparent 40%, rgba(7,7,13,.6)); }
+  .demo-card .play span { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 16px; background: rgba(10,10,18,.86); border: 1px solid var(--line2); font-weight: 800; }
+  .demo-card .play span i { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
+  html[dir="rtl"] .demo-card .play span i { transform: scaleX(-1); }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile { position: relative; grid-column: span 2; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); overflow: hidden;
+    display: flex; flex-direction: column; min-height: 300px; transition: border-color .25s, transform .25s; }
+  .tile:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .tile.w3 { grid-column: span 3; } .tile.w4 { grid-column: span 4; } .tile.w6 { grid-column: span 6; }
+  .tile .body { padding: 24px 24px 0; }
+  .tile h3 { font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .tile p { color: var(--dim); font-size: .98rem; margin-top: 8px; }
+  .ico { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--card2); border: 1px solid var(--line); font-size: 18px; flex-shrink: 0; }
+  .tag { display: inline-block; margin-inline-start: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: rgba(255,197,66,.14); color: var(--gold); border: 1px solid rgba(255,197,66,.3); vertical-align: middle; }
+  .tile .art { margin-top: auto; padding: 20px 24px 24px; display: flex; gap: 12px; align-items: flex-end; justify-content: center; }
+  .stack { display: grid; gap: 10px; width: 100%; }
+  .stack img { width: 100%; border-radius: 12px; }
+  .art.center { align-items: center; }
+  .art .tall { max-height: 290px; width: auto; border-radius: 16px; border: 1px solid var(--line); }
+  .shots3 { display: grid; grid-template-columns: 1.6fr 1.6fr 1fr; gap: 12px; padding: 20px 24px 24px; margin-top: auto; }
+  .shots3 img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 16 / 10; }
+  .shots3 img.portrait { aspect-ratio: auto; height: 100%; }
+  .voices { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 24px; margin-top: auto; }
+  .voice { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); font-weight: 700; font-size: 13.5px; }
+  .voice b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; background: rgba(37,244,238,.12); }
+  .wave { display: inline-flex; gap: 2px; align-items: center; height: 14px; }
+  .wave i { width: 3px; border-radius: 2px; background: var(--cool); opacity: .8; }
+  .swatches { display: flex; gap: 10px; padding: 0 24px 24px; margin-top: auto; }
+  .sw { flex: 1; height: 74px; border-radius: 14px; border: 1px solid var(--line2); display: flex; align-items: flex-end; padding: 8px 10px; font-size: 12px; font-weight: 800; }
+  .sw.dark { background: linear-gradient(160deg, #1b1b28, #0d0d16); }
+  .sw.midnight { background: linear-gradient(160deg, #0f1b3d, #070b1c); }
+  .sw.light { background: linear-gradient(160deg, #ffffff, #e9eaf3); color: #23232f; }
+  .sw.glacier { background: linear-gradient(160deg, #dff4ff, #b9d8ff 60%, #e8e3ff); color: #1d2a44; }
+  .combined { position: relative; margin: 18px 24px 24px; margin-top: auto; height: 190px; border-radius: 16px; border: 1px dashed var(--line2);
+    background: repeating-conic-gradient(rgba(255,255,255,.035) 0 25%, transparent 0 50%) 0 0 / 22px 22px; }
+  .combined .bx { position: absolute; border-radius: 10px; border: 1px solid rgba(37,244,238,.5); background: rgba(37,244,238,.08); display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #9ff7f4; }
+  .link-pill { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 10px; background: #12121c; border: 1px solid var(--line2); font: 700 12px/1 ui-monospace, Menlo, monospace; color: var(--dim); direction: ltr; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { position: relative; padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--grad); font-weight: 900; margin-bottom: 14px; }
+  .step h3 { font-size: 1.12rem; font-weight: 900; }
+  .step p { color: var(--dim); margin-top: 6px; font-size: .98rem; }
+  .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* Video */
+  .video-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 50px; align-items: center; }
+  .video-phone { justify-self: center; width: min(320px, 80vw); border-radius: 36px; padding: 9px; background: #0b0b12; border: 1px solid var(--line2); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 60px rgba(255,45,111,.12); }
+  .video-phone video { border-radius: 28px; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+
+  /* Download */
+  .download { text-align: center; padding: 54px 30px; border-radius: 30px; border: 1px solid var(--line2);
+    background: radial-gradient(520px 260px at 50% 0%, rgba(255,45,111,.2), transparent 70%), var(--card); }
+  .download .cta { justify-content: center; }
+  .install { margin-top: 26px; text-align: start; }
+  .tabs { display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line); }
+  .tab-btn { border: 0; background: none; color: var(--dim); font: inherit; font-weight: 800; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .tab-btn.active { background: rgba(255,255,255,.12); color: var(--ink); }
+  .tab-panel { display: none; margin-top: 16px; gap: 10px; }
+  .tab-panel.active { display: grid; }
+  .istep { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .istep .n { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 900; background: var(--card2); border: 1px solid var(--line2); }
+  .istep p { color: var(--dim); }
+  .istep b { color: var(--ink); }
+  .warn-box { padding: 14px 18px; border-radius: 16px; background: rgba(255,197,66,.07); border: 1px solid rgba(255,197,66,.25); color: #ffdc8a; font-size: .95rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; padding: 2px 7px; border-radius: 7px; background: rgba(255,255,255,.08); direction: ltr; unicode-bidi: embed; }
+  details.verify { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  details.verify summary { cursor: pointer; padding: 14px 18px; font-weight: 800; color: var(--dim); }
+  .checksum-box { padding: 0 18px 16px; font: 600 12px/1.6 ui-monospace, Menlo, monospace; color: var(--dim2); word-break: break-all; direction: ltr; text-align: left; }
+  .checksum-box .row { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .checksum-box .plat { color: var(--ink); min-width: 70px; font-weight: 800; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; }
+  .faq details { border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 20px; font-weight: 800; display: flex; justify-content: space-between; gap: 14px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--dim); font-weight: 900; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 20px 18px; color: var(--dim); }
+
+  footer { margin-top: 110px; padding: 34px 0 44px; border-top: 1px solid var(--line); color: var(--dim2); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--dim); }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .live-pulse { animation: none; }
-  }
-  @media (max-width: 560px) {
-    .trust-bar { flex-direction: column; gap: 16px; }
-    .trust-stat { border-left: none; border-top: 1px solid var(--border); padding-top: 14px; }
-    html[dir="rtl"] .trust-stat { border-right: none; border-top: 1px solid var(--border); }
-    .trust-stat:first-child { border-top: none; padding-top: 0; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .float { animation: none; }
   }
 
-  /* ── Section shell ── */
-  section { padding: 84px 0; position: relative; }
-  .eyebrow {
-    display: block; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--red); margin-bottom: 12px; opacity: .9;
+  /* ── Narrower screens ── */
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .stage { max-width: 760px; margin: 20px auto 40px; width: 100%; }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .tile, .tile.w3, .tile.w4 { grid-column: span 1; }
+    .tile.w6, .tile.wide-m { grid-column: span 2; }
+    .demo-card { grid-template-columns: 1fr; }
+    .demo-card .shot { min-height: 260px; border-inline-start: 0; border-top: 1px solid var(--line); }
+    .video-row { grid-template-columns: 1fr; }
   }
-  section h2 {
-    font-size: clamp(26px, 3.8vw, 38px); font-weight: 900; letter-spacing: -.5px;
-    text-align: center; margin: 0 0 10px;
-  }
-  html[dir="rtl"] section h2 { letter-spacing: 0; }
-  section p.section-sub { text-align: center; color: var(--text-dim); max-width: 580px; margin: 0 auto 46px; font-size: 15.5px; }
-
-  /* ── Widget showcase grid (real screenshots) ── */
-  .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-  .sc-card {
-    position: relative;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    overflow: hidden;
-    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease;
-  }
-  .sc-card:hover { transform: translateY(-7px); box-shadow: 0 26px 56px rgba(0,0,0,.45); border-color: rgba(254,44,85,.35); }
-  .sc-shot {
-    position: relative; overflow: hidden;
-    height: 172px; display: flex; align-items: center; justify-content: center;
-    padding: 18px;
-    background:
-      radial-gradient(ellipse at center, rgba(254,44,85,.10), transparent 70%),
-      repeating-conic-gradient(#15151c 0% 25%, #101016 0% 50%) 50% / 20px 20px;
-  }
-  .sc-shot::after {
-    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255,255,255,.10), transparent);
-    transform: skewX(-18deg); transition: left .6s ease;
-  }
-  .sc-card:hover .sc-shot::after { left: 130%; }
-  .sc-shot img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5)); transition: transform .35s cubic-bezier(.22,1,.36,1); }
-  .sc-card:hover .sc-shot img { transform: scale(1.06); }
-  .sc-body { padding: 17px 18px 21px; }
-  .sc-body h3 { font-size: 15px; margin: 0 0 5px; font-weight: 800; }
-  .sc-body p { font-size: 12.5px; color: var(--text-dim); margin: 0; line-height: 1.5; }
-
-  /* ── Secondary "plus more" strip ── */
-  .more-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
-  .more-item {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 22px; transition: transform .25s ease, border-color .25s ease, background .25s ease;
-  }
-  .more-item:hover { transform: translateY(-4px); border-color: rgba(37,244,238,.3); background: #17171f; }
-  .more-item .ico { font-size: 26px; margin-bottom: 12px; display: inline-block; transition: transform .3s ease; }
-  .more-item:hover .ico { transform: scale(1.18) rotate(-4deg); }
-  .more-item h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 700; }
-  .more-item p { font-size: 12.5px; color: var(--text-dim); margin: 0; }
-
-  /* ── Install walkthrough ── */
-  .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; }
-  .tab-btn {
-    background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
-    padding: 10px 22px; border-radius: 100px; font-size: 13px; font-weight: 700; cursor: pointer;
-    font-family: inherit; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
-  }
-  .tab-btn:hover { transform: translateY(-1px); }
-  .tab-btn.active { background: var(--text); color: #0a0a0f; border-color: var(--text); }
-  .tab-panel { display: none; max-width: 640px; margin: 0 auto; }
-  .tab-panel.active { display: block; animation: fadeUp .4s cubic-bezier(.22,1,.36,1) both; }
-  .step {
-    display: flex; gap: 14px; align-items: flex-start;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 17px 19px; margin-bottom: 10px; transition: border-color .2s ease, transform .2s ease;
-  }
-  .step:hover { border-color: var(--border2); transform: translateX(2px); }
-  html[dir="rtl"] .step:hover { transform: translateX(-2px); }
-  .step .n {
-    flex-shrink: 0; width: 25px; height: 25px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; font-size: 12px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 12px rgba(254,44,85,.35);
-  }
-  .step p { margin: 0; font-size: 13.5px; color: var(--text); }
-  .step p b { color: #ff8fa8; }
-  .warn-box {
-    background: rgba(255,215,0,.08); border: 1px solid rgba(255,215,0,.25);
-    border-radius: 12px; padding: 15px 19px; font-size: 13px; color: #ffe8a3; margin-top: 18px;
-  }
-
-  /* ── Checksum ── */
-  .checksum-box {
-    background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
-    padding: 17px 19px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px; color: var(--text-dim); word-break: break-all; max-width: 640px; margin: 0 auto;
-  }
-  .checksum-box .row { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
-  .checksum-box .row:last-child { margin-bottom: 0; }
-  .checksum-box .plat { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--teal); width: 66px; }
-
-  /* ── Final CTA ── */
-  .final-cta {
-    position: relative; overflow: hidden;
-    text-align: center;
-    background: linear-gradient(135deg, rgba(254,44,85,.16), rgba(122,84,255,.06));
-    border: 1px solid rgba(254,44,85,.28); border-radius: 26px;
-    padding: 60px 24px;
-  }
-  .final-cta::before {
-    content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(254,44,85,.35), transparent 70%);
-    top: -140px; right: -80px; filter: blur(10px); animation: drift1 20s ease-in-out infinite;
-  }
-  .final-cta h2 { margin-bottom: 14px; }
-  .final-cta p.section-sub { margin-bottom: 32px; }
-
-  footer { padding: 44px 0 64px; text-align: center; color: var(--text-dim); font-size: 12.5px; }
-  footer a { text-decoration: underline; }
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eef0f4; --border: #e2e2ea; --border2: #d3d4de;
-      --text: #16161d; --text-dim: #6b6b76;
-      --surface-sink: #eceef4;
-    }
-    .tab-btn.active { color: #fff; }
-    .sc-shot { background: radial-gradient(ellipse at center, rgba(254,44,85,.05), transparent 70%), repeating-conic-gradient(#eef0f4 0% 25%, #e4e6ec 0% 50%) 50% / 20px 20px; }
-    .hero h1 { background: linear-gradient(115deg, #16161d 10%, #b3184a 45%, var(--red) 65%, #d99400 85%, #16161d 110%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
-    nav.top.scrolled { background: rgba(255,255,255,.75); }
-    .aurora { opacity: .5; }
-    .grain { opacity: .02; }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .trust { grid-template-columns: repeat(2, 1fr); }
+    .trust-stat:nth-child(3) { border-inline-start: 0; }
+    .trust-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .bento { grid-template-columns: 1fr; }
+    .tile, .tile.w3, .tile.w4, .tile.w6, .tile.wide-m { grid-column: span 1; }
+    .steps { grid-template-columns: 1fr; }
+    .demo-card .txt { padding: 28px; }
+    section { padding-top: 76px; }
+    .btn { width: 100%; }
+    .nav .btn { width: auto; }
+    .phone { width: 30%; bottom: -16%; }
+    .shots3 { grid-template-columns: 1fr 1fr; }
+    .shots3 img.portrait { display: none; }
   }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 
-<div class="aurora"><span></span><span></span><span></span></div>
-<div class="grain"></div>
-
-<div class="wrap">
-  <nav class="top" id="nav">
-    <div class="brand"><img src="logo.png" alt="" /> Alerty</div>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.png" alt="" /><span>Alerty</span></a>
     <div class="nav-links">
-      <a href="#showcase" data-i18n="nav_features">Features</a>
-      <a href="#download" data-i18n="nav_download">Download</a>
-      <a href="#install" data-i18n="nav_install">Install Guide</a>
+      <a href="#features" data-i18n="nav_features">الميزات</a>
+      <a href="#demo" data-i18n="nav_demo">العرض المباشر</a>
+      <a href="#how" data-i18n="nav_how">كيف يعمل</a>
+      <a href="#download" data-i18n="nav_download">تحميل</a>
     </div>
-    <div class="lang-toggle" id="lang-toggle">
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="lang-btn active" data-lang="ar">AR</button>
-    </div>
-  </nav>
-</div>
-
-<div class="hero wrap">
-  <span class="badge" data-i18n="hero_badge">⚡ Built for TikTok LIVE</span>
-  <h1 data-i18n-html="hero_title">Premium alerts for your<br/>TikTok LIVE stream</h1>
-  <p class="sub" data-i18n="hero_sub">Follow, like, gift &amp; join alerts, real-time leaderboards, and interactive widgets — straight into OBS or Streamlabs as browser sources. Free trial, no credit card.</p>
-  <div class="cta-row" id="cta-row">
-    <a class="btn btn-primary" id="btn-mac" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.3/Alerty-1.0.3-arm64.dmg" target="_blank" rel="noopener">
-      <span data-i18n="btn_mac">✨ Try Alerty Free — Mac</span>
-    </a>
-    <a class="btn btn-secondary" id="btn-win" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.3/Alerty-Setup-1.0.3.exe" target="_blank" rel="noopener">
-      <span data-i18n="btn_win">🪟 Try Alerty Free — Windows</span>
-    </a>
-  </div>
-  <div class="hero-note" id="version-note" data-i18n="hero_note_loading">Loading latest version…</div>
-
-  <div class="hero-visual">
-    <div class="hv-card hv-1"><img src="images/gift-alert.png" alt="Gift alert widget" loading="eager" /></div>
-    <div class="hv-card hv-2"><img src="images/like-goal.png" alt="Like goal widget" loading="eager" /></div>
-    <div class="hv-card hv-3"><img src="images/top3-leaderboard.png" alt="Top 3 leaderboard widget" loading="eager" /></div>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="trust-bar" id="trust-bar">
-    <div class="trust-stat">
-      <div class="trust-num"><span class="live-pulse" id="live-dot"></span><span id="stat-online">—</span></div>
-      <div class="trust-label" data-i18n="trust_online">streamers live right now</div>
-    </div>
-    <div class="trust-stat" id="trust-active" hidden>
-      <div class="trust-num" id="stat-active">—</div>
-      <div class="trust-label" data-i18n="trust_active">streamed this week</div>
-    </div>
-    <div class="trust-stat">
-      <div class="trust-num" id="stat-registered">—</div>
-      <div class="trust-label" data-i18n="trust_registered">creators registered</div>
-      <div class="trust-sub" id="stat-new" hidden></div>
-    </div>
-    <div class="trust-stat">
-      <div class="trust-num" id="stat-events">—</div>
-      <div class="trust-label" data-i18n="trust_events">events processed</div>
-      <div class="trust-sub" id="stat-fresh" hidden></div>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ar" type="button">ع</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav_cta">تحميل مجاني</a>
     </div>
   </div>
-  <div class="trust-foot" id="trust-foot" hidden>
-    <span class="trust-foot-dot"></span>
-    <span data-i18n="trust_foot">Live from the Alerty backend</span>
-    <span class="trust-foot-sep">·</span>
-    <span id="trust-ago"></span>
-  </div>
-</div>
+</nav>
 
-<section id="showcase">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="live-dot"></span><span data-i18n="hero_badge">مصمم لبث تيك توك المباشر</span></span>
+      <h1 data-i18n-html="hero_title">كل ما يحتاجه <span class="grad-text">بثك المباشر</span> في برنامج واحد</h1>
+      <p class="sub" data-i18n="hero_sub">تنبيهات الهدايا والمتابعة، فيديوهات شكر للداعمين، لوحات الصدارة، ألعاب يلعبها المتابعون، وأصوات عربية طبيعية — تظهر في OBS وStreamlabs وTikTok LIVE Studio.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="btn-mac" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.22/Alerty-1.0.22-arm64.dmg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.2zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z"/></svg>
+          <span data-i18n="btn_mac">تحميل للماك</span>
+        </a>
+        <a class="btn btn-ghost" id="btn-win" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.22/Alerty-Setup-1.0.22.exe" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7H3zm8.3 1.1L21 21v-8.4h-9.7zm0-15.2v7.1H21V3z"/></svg>
+          <span data-i18n="btn_win">تحميل للويندوز</span>
+        </a>
+        <a class="btn btn-ghost" href="demo/">
+          <span class="live-dot"></span><span data-i18n="btn_demo">جرّب العرض المباشر</span>
+        </a>
+      </div>
+      <div class="hero-note" id="version-note" data-i18n="hero_note_loading">جارٍ تحميل أحدث إصدار…</div>
+      <div class="chips">
+        <span class="chip">OBS</span><span class="chip">Streamlabs</span><span class="chip">TikTok LIVE Studio</span>
+        <span class="chip" data-i18n="chip_ar">عربي بالكامل</span><span class="chip" data-i18n="chip_trial">تجربة مجانية</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="window">
+        <div class="bar"><i></i><i></i><i></i><span>Alerty</span></div>
+        <img id="hero-shot" src="images/hero-ar.webp" width="1440" height="900" alt="لوحة Alerty أثناء البث" data-src-ar="images/hero-ar.webp" data-src-en="images/hero-en.webp" />
+      </div>
+      <img class="float f1" src="images/alert-gift.webp" width="760" height="197" alt="" />
+      <img class="float f2" src="images/alert-follow.webp" width="760" height="200" alt="" />
+      <div class="phone"><video src="images/alerty-ad.mp4" poster="images/alerty-ad-poster.webp" muted loop playsinline preload="none" id="hero-video" aria-label="Alerty — 30 second tour"></video></div>
+    </div>
+  </div>
   <div class="wrap">
-    <span class="eyebrow" data-i18n="eyebrow_showcase">Live Widgets</span>
-    <h2  data-i18n="showcase_h2">See every widget in action</h2>
-    <p class="section-sub" data-i18n="showcase_sub">Real screenshots straight from the app — not mockups. This is exactly what shows up in OBS.</p>
-    <div class="showcase-grid">
-      <div class="sc-card"><div class="sc-shot"><img src="images/gift-alert.png" alt="Gift alert" /></div><div class="sc-body"><h3 data-i18n="sc1_h">Gift Alert</h3><p data-i18n="sc1_p">Animated card for every gift, fully skinnable.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/follow-alert.png" alt="Follow alert" /></div><div class="sc-body"><h3 data-i18n="sc2_h">Follow Alert</h3><p data-i18n="sc2_p">Celebrate every new follower live on-stream.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/like-alert.png" alt="Like alert" /></div><div class="sc-body"><h3 data-i18n="sc3_h">Like Alert</h3><p data-i18n="sc3_p">Shows off like bursts as they roll in.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/admin-alert.png" alt="Admin join alert" /></div><div class="sc-body"><h3 data-i18n="sc4_h">Admin Join Alert</h3><p data-i18n="sc4_p">A gold-crown welcome for your moderators.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/special-gift-alert.png" alt="Special gift alert" /></div><div class="sc-body"><h3 data-i18n="sc5_h">Special Gift Alert</h3><p data-i18n="sc5_p">A bigger spotlight for your chosen signature gift.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/top3-leaderboard.png" alt="Top 3 leaderboard" /></div><div class="sc-body"><h3 data-i18n="sc6_h">Top 3 Leaderboard</h3><p data-i18n="sc6_p">Live, ranked leaderboard with multiple visual styles.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/last-like.png" alt="Last like by widget" /></div><div class="sc-body"><h3 data-i18n="sc7_h">Last Like By</h3><p data-i18n="sc7_p">Shows off whoever just liked your stream.</p></div></div>
-      <div class="sc-card"><div class="sc-shot"><img src="images/like-goal.png" alt="Like goal widget" /></div><div class="sc-body"><h3 data-i18n="sc8_h">Like Goal</h3><p data-i18n="sc8_p">A progress bar that fills as viewers hit your target.</p></div></div>
+    <div class="trust" id="trust-bar">
+      <div class="trust-stat">
+        <div class="trust-num"><span class="live-dot" id="live-dot"></span><span id="stat-online">—</span></div>
+        <div class="trust-label" data-i18n="trust_online">يبثون الآن</div>
+        <div class="trust-meta" id="stat-fresh" hidden></div>
+      </div>
+      <div class="trust-stat" id="trust-active" hidden>
+        <div class="trust-num" id="stat-active">—</div>
+        <div class="trust-label" data-i18n="trust_active">بثّوا هذا الأسبوع</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num" id="stat-registered">—</div>
+        <div class="trust-label" data-i18n="trust_registered">صانع محتوى مسجّل</div>
+        <div class="trust-meta" id="stat-new" hidden></div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num" id="stat-events">—</div>
+        <div class="trust-label" data-i18n="trust_events">حدث تمت معالجته</div>
+      </div>
     </div>
+    <div class="trust-foot" id="trust-foot" hidden><span data-i18n="trust_foot">مباشر من خوادم Alerty</span> · <span id="trust-ago"></span></div>
   </div>
-</section>
+</header>
 
-<section id="features">
+<main>
+  <!-- Live demo -->
+  <section id="demo">
+    <div class="wrap reveal">
+      <div class="demo-card">
+        <div class="txt">
+          <span class="eyebrow" data-i18n="demo_eyebrow">بدون تحميل</span>
+          <h2 data-i18n="demo_h2">جرّب البرنامج الحقيقي في متصفحك</h2>
+          <p class="section-sub" data-i18n="demo_sub">لوحة Alerty نفسها، تعمل على بث تجريبي مباشر: دردشة وهدايا وإعجابات تصل لحظياً، والودجتات تتحرك أمامك.</p>
+          <ul>
+            <li data-i18n="demo_l1">شاهد التنبيهات ولوحات الصدارة على الهواء</li>
+            <li data-i18n="demo_l2">غيّر شكل الودجتات وجرّب أزرار الاختبار</li>
+            <li data-i18n="demo_l3">للمشاهدة فقط — لا تسجيل دخول ولا ربط حساب</li>
+          </ul>
+          <div class="cta" style="margin-top:6px"><a class="btn btn-primary" href="demo/"><span class="live-dot" style="background:#fff;box-shadow:none"></span><span data-i18n="demo_btn">افتح العرض المباشر</span></a></div>
+        </div>
+        <div class="shot">
+          <img src="images/hero-ar.webp" alt="" loading="lazy" data-src-ar="images/hero-ar.webp" data-src-en="images/hero-en.webp" />
+          <a class="play" href="demo/" aria-label="Open the live demo"><span><i></i><span data-i18n="demo_play">ابدأ العرض</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow" data-i18n="feat_eyebrow">الميزات</span>
+        <h2 data-i18n="feat_h2">كل شيء يحتاجه البث — بدون خمس أدوات مختلفة</h2>
+        <p class="section-sub" data-i18n="feat_sub">لقطات حقيقية من البرنامج، وليست تصاميم وهمية. هذا بالضبط ما يراه متابعوك.</p>
+      </div>
+      <div class="bento">
+        <article class="tile w3 reveal">
+          <div class="body"><h3><span class="ico">🔔</span><span data-i18n="t_alerts_h">تنبيهات لكل حدث</span></h3>
+            <p data-i18n="t_alerts_p">هدايا، متابعة، إعجابات، انضمام المشرفين وهدية مميزة — بطاقات متحركة بصور الداعمين وقيم الهدايا الحقيقية.</p></div>
+          <div class="art"><div class="stack">
+            <img src="images/alert-gift.webp" width="760" height="197" alt="Gift alert" loading="lazy" />
+            <img src="images/alert-like.webp" width="760" height="156" alt="Like alert" loading="lazy" />
+            <img src="images/alert-special.webp" width="760" height="189" alt="Special gift alert" loading="lazy" />
+          </div></div>
+        </article>
+        <article class="tile w3 reveal">
+          <div class="body"><h3><span class="ico">🎬</span><span data-i18n="t_actions_h">فيديو خاص لكل دعم</span></h3>
+            <p data-i18n="t_actions_p">«الإجراءات»: اربط فيديو وصوتاً بهدية معيّنة أو بعدد عملات أو إعجابات — يظهر على شاشة البث بصورة الداعم واسمه.</p></div>
+          <div class="art center">
+            <img class="tall" src="images/donation.webp" width="540" height="960" alt="Donation video alert" loading="lazy" style="max-height:300px" />
+            <img src="images/actions.webp" width="760" height="586" alt="Actions" loading="lazy" style="width:58%;border-radius:14px;border:1px solid var(--line)" />
+          </div>
+        </article>
+        <article class="tile w4 reveal">
+          <div class="body"><h3><span class="ico">🎮</span><span data-i18n="t_games_h">ألعاب يلعبها متابعوك</span><span class="tag" data-i18n="tag_paid">للباقات المدفوعة</span></h3>
+            <p data-i18n="t_games_p">«ملك الحلبة» و«سباق الورود» و«لعبة الأسئلة» — المتابعون يدخلون بالهدايا أو الدردشة، ويصوّتون على اللعبة التالية. تُحمَّل عند الحاجة فقط.</p></div>
+          <div class="shots3">
+            <img src="images/game-sumo.webp" width="960" height="540" alt="King of the Ring" loading="lazy" />
+            <img src="images/game-race.webp" width="960" height="540" alt="Rose Race" loading="lazy" />
+            <img class="portrait" src="images/game-quiz.webp" width="540" height="960" alt="Quiz" loading="lazy" />
+          </div>
+        </article>
+        <article class="tile w2 reveal">
+          <div class="body"><h3><span class="ico">🏆</span><span data-i18n="t_boards_h">لوحات صدارة حيّة</span></h3>
+            <p data-i18n="t_boards_p">أفضل 3 بعدة ستايلات، أعلى هدية، وأهداف تمتلئ مع الدعم.</p></div>
+          <div class="art center"><img src="images/w-top3.webp" width="640" height="414" alt="Top 3" loading="lazy" style="width:92%" /></div>
+        </article>
+        <article class="tile w2 reveal">
+          <div class="body"><h3><span class="ico">🔗</span><span data-i18n="t_combined_h">رابط واحد لكل الودجتات</span></h3>
+            <p data-i18n="t_combined_p">أضف مصدراً واحداً في OBS أو Streamlabs ورتّب كل الودجتات بالسحب داخل Alerty.</p></div>
+          <div class="combined" aria-hidden="true">
+            <div class="bx" style="inset-inline-start:8%;top:10%;width:38%;height:22%">🎯 Goal</div>
+            <div class="bx" style="inset-inline-end:8%;top:10%;width:34%;height:44%">🏆 Top 3</div>
+            <div class="bx" style="inset-inline-start:8%;top:40%;width:38%;height:30%">🎁 Top Gift</div>
+            <div class="bx" style="inset-inline-end:8%;bottom:12%;width:34%;height:22%">✨ Last</div>
+            <span class="link-pill">localhost:3456/combined.html</span>
+          </div>
+        </article>
+        <article class="tile w2 reveal">
+          <div class="body"><h3><span class="ico">🛡️</span><span data-i18n="t_mod_h">دردشة وكتم وحظر</span></h3>
+            <p data-i18n="t_mod_p">اضغط على أي اسم: ملف المتابع، نقاطه، وكتمه من 30 ثانية حتى طوال البث — أو حظره.</p></div>
+          <div class="art center"><img src="images/chat-mod.webp" width="620" height="860" alt="Live chat with mute" loading="lazy" style="max-height:290px;width:auto;border-radius:14px;border:1px solid var(--line)" /></div>
+        </article>
+        <article class="tile w2 reveal">
+          <div class="body"><h3><span class="ico">🗣️</span><span data-i18n="t_tts_h">أصوات عربية طبيعية</span></h3>
+            <p data-i18n="t_tts_p">قراءة رسائل الدردشة والهدايا بأصوات بشرية واضحة — سعودي، مصري، شامي وغيرها — مجاناً.</p></div>
+          <div class="voices">
+            <span class="voice"><b>🇸🇦</b><span data-i18n="v_sa">سعودي</span><span class="wave"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:14px"></i></span></span>
+            <span class="voice"><b>🇪🇬</b><span data-i18n="v_eg">مصري</span><span class="wave"><i style="height:10px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:8px"></i></span></span>
+            <span class="voice"><b>🇸🇾</b><span data-i18n="v_lv">شامي</span><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:11px"></i></span></span>
+            <span class="voice"><b>🇯🇴</b><span data-i18n="v_jo">أردني</span><span class="wave"><i style="height:12px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:5px"></i></span></span>
+          </div>
+        </article>
+        <article class="tile w2 reveal">
+          <div class="body"><h3><span class="ico">⭐</span><span data-i18n="t_points_h">نقاط وأوامر ومعارك</span></h3>
+            <p data-i18n="t_points_p">المتابعون يجمعون نقاطاً من الدردشة والإعجاب والهدايا، ويكتبون نقاطي! ورتبتي! — ومعركة هدايا بين فريقين.</p></div>
+          <div class="art"><div class="stack">
+            <img src="images/w-points.webp" width="760" height="137" alt="Points command" loading="lazy" />
+            <img src="images/w-battle.webp" width="760" height="157" alt="Gift battle" loading="lazy" />
+          </div></div>
+        </article>
+        <article class="tile reveal">
+          <div class="body"><h3><span class="ico">🌙</span><span data-i18n="t_islam_h">مواقيت الصلاة ورمضان</span></h3>
+            <p data-i18n="t_islam_p">مواقيت الصلاة والتاريخ الهجري وعدّاد رمضان والعيدين داخل اللوحة — وزينة رمضان تظهر وحدها. يعمل بدون إنترنت.</p></div>
+          <div class="art center">
+            <img src="images/prayer.webp" width="600" height="764" alt="Prayer times" loading="lazy" style="max-height:280px;width:auto;border-radius:14px;border:1px solid var(--line)" />
+          </div>
+        </article>
+        <article class="tile reveal">
+          <div class="body"><h3><span class="ico">🎨</span><span data-i18n="t_themes_h">بالعربي، وبالشكل الذي تحبه</span></h3>
+            <p data-i18n="t_themes_p">واجهة عربية بالكامل مع الإنجليزية بضغطة، ولغة الودجتات مستقلة — وأربعة ثيمات منها «Glacier» الزجاجي.</p></div>
+          <div class="swatches">
+            <div class="sw dark">Dark</div><div class="sw midnight">Midnight</div><div class="sw light">Light</div><div class="sw glacier">Glacier</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow" data-i18n="how_eyebrow">ثلاث خطوات</span>
+        <h2 data-i18n="how_h2">من التحميل إلى البث في دقائق</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3 data-i18n="s1_h">حمّل Alerty</h3><p data-i18n="s1_p">للماك أو الويندوز، مع تجربة مجانية. التحديثات تصلك تلقائياً.</p></div>
+        <div class="step reveal"><h3 data-i18n="s2_h">اكتب اسمك على تيك توك</h3><p data-i18n="s2_p">ابدأ البث واضغط «اتصال» — الهدايا والدردشة تصل فوراً.</p></div>
+        <div class="step reveal"><h3 data-i18n="s3_h">أضف الرابط إلى برنامج البث</h3><p data-i18n="s3_p">انسخ رابط الودجت وأضفه كمصدر متصفح.</p>
+          <div class="apps"><span class="chip">OBS</span><span class="chip">Streamlabs</span><span class="chip">TikTok LIVE Studio</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video">
+    <div class="wrap video-row">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="vid_eyebrow">جولة في 30 ثانية</span>
+        <h2 data-i18n="vid_h2">شاهد Alerty على شاشة بث حقيقية</h2>
+        <p class="section-sub" data-i18n="vid_sub">تنبيهات، فيديو الدعم، الدردشة، الألعاب والودجتات — كما تظهر للمتابعين على تيك توك.</p>
+        <div class="cta"><a class="btn btn-ghost" href="demo/"><span class="live-dot"></span><span data-i18n="btn_demo">جرّب العرض المباشر</span></a></div>
+      </div>
+      <div class="video-phone reveal"><video src="images/alerty-ad.mp4" poster="images/alerty-ad-poster.webp" controls playsinline preload="none"></video></div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section id="download">
+    <div class="wrap">
+      <div class="download reveal">
+        <h2 data-i18n="download_h2">حمّل Alerty مجاناً</h2>
+        <p class="section-sub" id="download-sub" data-i18n="download_sub_loading">جارٍ جلب أحدث إصدار…</p>
+        <div class="cta">
+          <a class="btn btn-primary" id="btn-mac-2" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.22/Alerty-1.0.22-arm64.dmg" target="_blank" rel="noopener"><span data-i18n="btn_mac2">macOS (.dmg)</span></a>
+          <a class="btn btn-ghost" id="btn-win-2" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.22/Alerty-Setup-1.0.22.exe" target="_blank" rel="noopener"><span data-i18n="btn_win2">Windows (.exe)</span></a>
+        </div>
+        <div class="install" id="install">
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:6px" data-i18n="install_h2">التثبيت بأمان</h3>
+          <p class="section-sub" style="margin:0 0 14px" data-i18n="install_sub">البرنامج غير موقّع رقمياً بعد، فسيعرض النظام تحذيراً لمرة واحدة عند أول تشغيل — هذا طبيعي للتطبيقات المستقلة.</p>
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="mac" type="button" data-i18n="tab_mac">macOS</button>
+            <button class="tab-btn" data-tab="win" type="button" data-i18n="tab_win">Windows</button>
+          </div>
+          <div class="tab-panel active" id="tab-mac">
+            <div class="istep"><div class="n">1</div><p data-i18n-html="mac_step1"></p></div>
+            <div class="istep"><div class="n">2</div><p data-i18n-html="mac_step2"></p></div>
+            <div class="istep"><div class="n">3</div><p data-i18n-html="mac_step3"></p></div>
+            <div class="warn-box" data-i18n-html="mac_warn"></div>
+          </div>
+          <div class="tab-panel" id="tab-win">
+            <div class="istep"><div class="n">1</div><p data-i18n-html="win_step1"></p></div>
+            <div class="istep"><div class="n">2</div><p data-i18n-html="win_step2"></p></div>
+            <div class="istep"><div class="n">3</div><p data-i18n-html="win_step3"></p></div>
+            <div class="warn-box" data-i18n="win_warn"></div>
+          </div>
+          <details class="verify" id="verify">
+            <summary data-i18n="verify_h2">التحقق من الملف (اختياري)</summary>
+            <p class="section-sub" style="margin:0;padding:0 18px 10px;font-size:.92rem" data-i18n="verify_sub"></p>
+            <div class="checksum-box" id="checksum-box" data-i18n="checksum_loading">جارٍ تحميل بصمات التحقق…</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head center reveal"><span class="eyebrow" data-i18n="faq_eyebrow">أسئلة شائعة</span><h2 data-i18n="faq_h2">قبل أن تبدأ</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary data-i18n="q1">هل Alerty مجاني؟</summary><p data-i18n="a1">يبدأ بتجربة مجانية بدون بطاقة ائتمان. الألعاب متاحة للباقات المدفوعة.</p></details>
+        <details class="reveal"><summary data-i18n="q2">هل يعمل مع TikTok LIVE Studio؟</summary><p data-i18n="a2">نعم — كل ودجت رابط تضيفه كمصدر متصفح في TikTok LIVE Studio أو OBS أو Streamlabs.</p></details>
+        <details class="reveal"><summary data-i18n="q3">هل أحتاج كلمة سر حسابي على تيك توك؟</summary><p data-i18n="a3">لا. يكفي اسم المستخدم لقراءة البث، ولا يحتاج البرنامج كلمة السر.</p></details>
+        <details class="reveal"><summary data-i18n="q4">ماك أم ويندوز؟</summary><p data-i18n="a4">الاثنان. والتحديثات تصل تلقائياً وتُثبَّت عند إغلاق البرنامج، ولا تقاطع البث أبداً.</p></details>
+        <details class="reveal"><summary data-i18n="q5">هل يدعم العربية بالكامل؟</summary><p data-i18n="a5">نعم — الواجهة والودجتات والأصوات والأوامر بالعربية، مع الإنجليزية بضغطة زر.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <span class="eyebrow" data-i18n="eyebrow_more">And Then Some</span>
-    <h2  data-i18n="more_h2">Plus everything else you'd expect</h2>
-    <p class="section-sub" data-i18n="more_sub">One app, one set of browser sources — no juggling five different overlay tools.</p>
-    <div class="more-strip">
-      <div class="more-item"><div class="ico">⚔️</div><h3 data-i18n="f5_h">Battle &amp; Prediction Widgets</h3><p data-i18n="f5_p">Run live battles and audience predictions directly on-stream.</p></div>
-      <div class="more-item"><div class="ico">🌐</div><h3 data-i18n="f6_h">English &amp; Arabic</h3><p data-i18n="f6_p">Switch the app UI and widget language independently, with full RTL support.</p></div>
-      <div class="more-item"><div class="ico">⭐</div><h3 data-i18n="f7_h">Points &amp; Chat Commands</h3><p data-i18n="f7_p">Viewers earn points from likes, gifts and chat activity — with points!, rank!, and top! commands built in.</p></div>
-      <div class="more-item"><div class="ico">🎨</div><h3 data-i18n="f8_h">Custom Actions</h3><p data-i18n="f8_p">Trigger your own video/sound alerts on any gift, like threshold, or admin join — fully configurable.</p></div>
-    </div>
+    <a class="logo" href="#top"><img src="logo.png" alt="" /><span>Alerty</span></a>
+    <span><span data-i18n="footer_text">Alerty — برنامج تنبيهات وودجتات وألعاب لبث تيك توك المباشر. الإصدارات على</span> <a href="https://github.com/Mahdi-Asaly/alerty-app/releases" target="_blank" rel="noopener">GitHub</a></span>
   </div>
-</section>
-
-<section id="download">
-  <div class="wrap final-cta">
-    <h2 data-i18n="download_h2">Download Alerty</h2>
-    <p class="section-sub" id="download-sub" data-i18n="download_sub_loading">Fetching the latest release…</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" id="btn-mac-2" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.3/Alerty-1.0.3-arm64.dmg" target="_blank" rel="noopener"><span data-i18n="btn_mac2">🍎 macOS (.dmg)</span></a>
-      <a class="btn btn-secondary" id="btn-win-2" href="https://github.com/Mahdi-Asaly/alerty-app/releases/download/v1.0.3/Alerty-Setup-1.0.3.exe" target="_blank" rel="noopener"><span data-i18n="btn_win2">🪟 Windows (.exe)</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <span class="eyebrow" data-i18n="eyebrow_install">Setup</span>
-    <h2  data-i18n="install_h2">Installing it safely</h2>
-    <p class="section-sub" data-i18n="install_sub">Alerty isn't code-signed yet, so your OS will show a one-time warning on first launch. This is normal for independent apps — here's exactly what to click.</p>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="mac"><span data-i18n="tab_mac">🍎 macOS</span></button>
-      <button class="tab-btn" data-tab="win"><span data-i18n="tab_win">🪟 Windows</span></button>
-    </div>
-
-    <div class="tab-panel active" id="tab-mac">
-      <div class="step"><div class="n">1</div><p data-i18n-html="mac_step1">Open the downloaded <b>.dmg</b> and drag <b>Alerty</b> into your Applications folder.</p></div>
-      <div class="step"><div class="n">2</div><p data-i18n-html="mac_step2">Double-clicking will say <b>"Alerty is damaged and can't be opened."</b> This is a standard macOS warning for independent apps that aren't Apple-notarized — it is not actually damaged. Don't move it to Trash.</p></div>
-      <div class="step"><div class="n">3</div><p data-i18n-html="mac_step3">Open <b>System Settings → Privacy &amp; Security</b>, scroll down — you'll see "Alerty was blocked." Click <b>Open Anyway</b>, then confirm once more. You only need to do this the first time.</p></div>
-      <div class="warn-box" data-i18n-html="mac_warn">Still stuck? Open <b>Terminal</b> and run: <code>xattr -cr /Applications/Alerty.app</code> — then open it normally. This removes the browser's download quarantine flag, which is what triggers the warning.</div>
-    </div>
-
-    <div class="tab-panel" id="tab-win">
-      <div class="step"><div class="n">1</div><p data-i18n-html="win_step1">Run the downloaded <b>.exe</b> installer.</p></div>
-      <div class="step"><div class="n">2</div><p data-i18n-html="win_step2">Windows SmartScreen will show <b>"Windows protected your PC."</b> This appears because the app is new, not because anything is wrong.</p></div>
-      <div class="step"><div class="n">3</div><p data-i18n-html="win_step3">Click <b>"More info"</b>, then click the <b>"Run anyway"</b> button that appears.</p></div>
-      <div class="warn-box" data-i18n="win_warn">This warning may reappear on future updates too — that's expected for unsigned apps and is safe to click through each time.</div>
-    </div>
-  </div>
-</section>
-
-<section id="verify">
-  <div class="wrap">
-    <h2  data-i18n="verify_h2">Verify the download (optional)</h2>
-    <p class="section-sub" data-i18n="verify_sub">If you want to confirm the file wasn't tampered with in transit, compare its SHA-512 hash against the value electron-builder published with this release.</p>
-    <div class="checksum-box" id="checksum-box" data-i18n="checksum_loading">Loading checksums…</div>
-  </div>
-</section>
-
-<footer class="wrap">
-  <span data-i18n="footer_text">Alerty — TikTok LIVE overlay app. Source releases published on</span>
-  <a href="https://github.com/Mahdi-Asaly/alerty-app/releases" target="_blank" rel="noopener">GitHub</a>.
 </footer>
 
 <script>
 // ── i18n ─────────────────────────────────────────────────────────────────
 const I18N = {
   en: {
-    nav_features: 'Features', nav_download: 'Download', nav_install: 'Install Guide',
-    hero_badge: '⚡ Built for TikTok LIVE',
-    hero_title: "Premium alerts for your<br/>TikTok LIVE stream",
-    hero_sub: "Follow, like, gift &amp; join alerts, real-time leaderboards, and interactive widgets — straight into OBS or Streamlabs as browser sources. Free trial, no credit card.",
-    btn_mac: '✨ Try Alerty Free — Mac', btn_win: '🪟 Try Alerty Free — Windows',
+    nav_features: 'Features', nav_demo: 'Live demo', nav_how: 'How it works', nav_download: 'Download', nav_cta: 'Download free',
+    hero_badge: 'Built for TikTok LIVE',
+    hero_title: 'Everything your <span class="grad-text">TikTok LIVE</span> needs, in one app',
+    hero_sub: 'Gift and follow alerts, thank-you videos for your supporters, live leaderboards, games your viewers play and natural Arabic voices — in OBS, Streamlabs and TikTok LIVE Studio.',
+    btn_mac: 'Download for Mac', btn_win: 'Download for Windows', btn_demo: 'Try the live demo',
+    chip_ar: 'Fully Arabic', chip_trial: 'Free trial',
     hero_note_loading: 'Loading latest version…',
-    trust_online: 'streamers live right now', trust_registered: 'creators registered', trust_events: 'events processed',
-    trust_active: 'streamed this week', trust_new: '+{n} this week',
-    trust_foot: 'Live from the Alerty backend',
+    trust_online: 'live right now', trust_registered: 'creators registered', trust_events: 'events processed',
+    trust_active: 'streamed this week', trust_new: '+{n} this week', trust_foot: 'Live from the Alerty backend',
     ago_now: 'just now', ago_min: '{n}m ago', ago_hour: '{n}h ago', ago_day: '{n}d ago',
-    eyebrow_showcase: 'Live Widgets',
-    showcase_h2: 'See every widget in action',
-    showcase_sub: 'Real screenshots straight from the app — not mockups. This is exactly what shows up in OBS.',
-    sc1_h: 'Gift Alert', sc1_p: 'Animated card for every gift, fully skinnable.',
-    sc2_h: 'Follow Alert', sc2_p: 'Celebrate every new follower live on-stream.',
-    sc3_h: 'Like Alert', sc3_p: 'Shows off like bursts as they roll in.',
-    sc4_h: 'Admin Join Alert', sc4_p: 'A gold-crown welcome for your moderators.',
-    sc5_h: 'Special Gift Alert', sc5_p: 'A bigger spotlight for your chosen signature gift.',
-    sc6_h: 'Top 3 Leaderboard', sc6_p: 'Live, ranked leaderboard with multiple visual styles.',
-    sc7_h: 'Last Like By', sc7_p: 'Shows off whoever just liked your stream.',
-    sc8_h: 'Like Goal', sc8_p: 'A progress bar that fills as viewers hit your target.',
-    eyebrow_more: 'And Then Some',
-    more_h2: "Plus everything else you'd expect",
-    more_sub: 'One app, one set of browser sources — no juggling five different overlay tools.',
-    f5_h: 'Battle &amp; Prediction Widgets', f5_p: 'Run live battles and audience predictions directly on-stream.',
-    f6_h: 'English &amp; Arabic', f6_p: 'Switch the app UI and widget language independently, with full RTL support.',
-    f7_h: 'Points &amp; Chat Commands', f7_p: 'Viewers earn points from likes, gifts and chat activity — with points!, rank!, and top! commands built in.',
-    f8_h: 'Custom Actions', f8_p: 'Trigger your own video/sound alerts on any gift, like threshold, or admin join — fully configurable.',
-    download_h2: 'Download Alerty', download_sub_loading: 'Fetching the latest release…',
-    btn_mac2: '🍎 macOS (.dmg)', btn_win2: '🪟 Windows (.exe)',
-    eyebrow_install: 'Setup',
+    demo_eyebrow: 'No download needed', demo_h2: 'Try the real app in your browser',
+    demo_sub: "Alerty's own dashboard, running on a sample live: chat, gifts and likes arrive as they happen and the widgets move in front of you.",
+    demo_l1: 'Watch alerts and leaderboards on air', demo_l2: 'Restyle the widgets and press the Test buttons', demo_l3: 'View only — no sign-in, no account linked',
+    demo_btn: 'Open the live demo', demo_play: 'Start the demo',
+    feat_eyebrow: 'Features', feat_h2: 'Everything a live needs — without five different tools',
+    feat_sub: 'Real captures from the app, not mockups. This is exactly what your viewers see.',
+    t_alerts_h: 'An alert for every moment', t_alerts_p: 'Gifts, follows, likes, moderators joining and a signature gift — animated cards with the supporter’s photo and the real gift values.',
+    t_actions_h: 'A video for every supporter', t_actions_p: '“Actions”: tie a video and sound to a gift, a coin amount or a like count — it plays on your stream with the supporter’s photo and name.',
+    t_games_h: 'Games your viewers play', tag_paid: 'Paid plans',
+    t_games_p: 'King of the Ring, Rose Race and the Quiz — viewers join with gifts or chat, then vote for the next game. Downloaded only when you want them.',
+    t_boards_h: 'Live leaderboards', t_boards_p: 'Top 3 in several styles, Top Gift, and goals that fill as support comes in.',
+    t_combined_h: 'One link for every widget', t_combined_p: 'Add a single source in OBS or Streamlabs and arrange every widget by dragging inside Alerty.',
+    t_mod_h: 'Chat, mute and ban', t_mod_p: 'Click any name: their profile, their points, and a mute from 30 seconds to the whole live — or a ban.',
+    t_tts_h: 'Natural Arabic voices', t_tts_p: 'Chat and gifts read out in clear, human-sounding voices — Saudi, Egyptian, Levantine and more — free.',
+    v_sa: 'Saudi', v_eg: 'Egyptian', v_lv: 'Levantine', v_jo: 'Jordanian',
+    t_points_h: 'Points, commands, battles', t_points_p: 'Viewers earn points from chat, likes and gifts, and type points! or rank! — plus a two-team gift battle.',
+    t_islam_h: 'Prayer times & Ramadan', t_islam_p: 'Prayer times, the Hijri date and countdowns to Ramadan and both Eids in your dashboard — with a Ramadan decoration that appears on its own. Works offline.',
+    t_themes_h: 'Arabic-first, your way', t_themes_p: 'A fully Arabic interface with English one click away, widget language set separately — and four themes including the glassy Glacier.',
+    how_eyebrow: 'Three steps', how_h2: 'From download to live in minutes',
+    s1_h: 'Download Alerty', s1_p: 'For Mac or Windows, with a free trial. Updates arrive on their own.',
+    s2_h: 'Type your TikTok username', s2_p: 'Go live and press Connect — gifts and chat arrive instantly.',
+    s3_h: 'Add the link to your streaming app', s3_p: 'Copy a widget’s link and add it as a browser source.',
+    vid_eyebrow: '30-second tour', vid_h2: 'See Alerty on a real stream', vid_sub: 'Alerts, donation videos, chat, games and widgets — exactly as viewers see them on TikTok.',
+    download_h2: 'Download Alerty free', download_sub_loading: 'Fetching the latest release…',
+    btn_mac2: 'macOS (.dmg)', btn_win2: 'Windows (.exe)',
     install_h2: 'Installing it safely',
-    install_sub: "Alerty isn't code-signed yet, so your OS will show a one-time warning on first launch. This is normal for independent apps — here's exactly what to click.",
-    tab_mac: '🍎 macOS', tab_win: '🪟 Windows',
+    install_sub: "Alerty isn't code-signed yet, so your OS shows a one-time warning on first launch — normal for independent apps. Here's exactly what to click.",
+    tab_mac: 'macOS', tab_win: 'Windows',
     mac_step1: 'Open the downloaded <b>.dmg</b> and drag <b>Alerty</b> into your Applications folder.',
-    mac_step2: 'Double-clicking will say <b>"Alerty is damaged and can\'t be opened."</b> This is a standard macOS warning for independent apps that aren\'t Apple-notarized — it is not actually damaged. Don\'t move it to Trash.',
-    mac_step3: 'Open <b>System Settings → Privacy &amp; Security</b>, scroll down — you\'ll see "Alerty was blocked." Click <b>Open Anyway</b>, then confirm once more. You only need to do this the first time.',
-    mac_warn: 'Still stuck? Open <b>Terminal</b> and run: <code>xattr -cr /Applications/Alerty.app</code> — then open it normally. This removes the browser\'s download quarantine flag, which is what triggers the warning.',
+    mac_step2: 'Double-clicking may say <b>"Alerty is damaged and can\'t be opened."</b> This is a standard macOS warning for apps that aren\'t Apple-notarized — it is not damaged. Don\'t move it to the Trash.',
+    mac_step3: 'Open <b>System Settings → Privacy &amp; Security</b>, scroll down to "Alerty was blocked", click <b>Open Anyway</b> and confirm. Only the first time.',
+    mac_warn: 'Still stuck? Open <b>Terminal</b> and run <code>xattr -cr /Applications/Alerty.app</code>, then open it normally.',
     win_step1: 'Run the downloaded <b>.exe</b> installer.',
-    win_step2: 'Windows SmartScreen will show <b>"Windows protected your PC."</b> This appears because the app is new, not because anything is wrong.',
-    win_step3: 'Click <b>"More info"</b>, then click the <b>"Run anyway"</b> button that appears.',
-    win_warn: "This warning may reappear on future updates too — that's expected for unsigned apps and is safe to click through each time.",
+    win_step2: 'Windows SmartScreen shows <b>"Windows protected your PC."</b> because the app is new, not because anything is wrong.',
+    win_step3: 'Click <b>"More info"</b>, then <b>"Run anyway"</b>.',
+    win_warn: 'This may appear again after updates — expected for unsigned apps and safe to click through.',
     verify_h2: 'Verify the download (optional)',
-    verify_sub: "If you want to confirm the file wasn't tampered with in transit, compare its SHA-512 hash against the value electron-builder published with this release.",
+    verify_sub: "Compare the file's SHA-512 hash with the value published with this release.",
     checksum_loading: 'Loading checksums…',
-    footer_text: 'Alerty — TikTok LIVE overlay app. Source releases published on',
-    no_release: 'No published release found yet.',
-    no_release_sub: 'Check back soon, or see the GitHub Releases page directly.',
-    no_release_verify: 'No release to verify yet.',
-    dl_mac: (tag) => `✨ Try Alerty Free — Mac (${tag})`, dl_mac_soon: '✨ macOS build coming soon',
-    dl_win: (tag) => `🪟 Try Alerty Free — Windows (${tag})`, dl_win_soon: '🪟 Windows build coming soon',
+    faq_eyebrow: 'FAQ', faq_h2: 'Before you start',
+    q1: 'Is Alerty free?', a1: 'It starts with a free trial, no credit card. Games are for paid plans.',
+    q2: 'Does it work with TikTok LIVE Studio?', a2: 'Yes — every widget is a link you add as a browser source in TikTok LIVE Studio, OBS or Streamlabs.',
+    q3: 'Do I need my TikTok password?', a3: 'No. Your username is enough to read your live; Alerty never asks for your password.',
+    q4: 'Mac or Windows?', a4: 'Both. Updates download on their own and install when you close the app — never mid-stream.',
+    q5: 'Is it fully Arabic?', a5: 'Yes — the interface, widgets, voices and commands are Arabic, with English one click away.',
+    footer_text: 'Alerty — alerts, widgets and games for TikTok LIVE. Releases on',
+    no_release: 'No published release found yet.', no_release_sub: 'Check back soon, or see the GitHub Releases page directly.', no_release_verify: 'No release to verify yet.',
+    dl_mac: (tag) => `Download for Mac (${tag})`, dl_mac_soon: 'macOS build coming soon',
+    dl_win: (tag) => `Download for Windows (${tag})`, dl_win_soon: 'Windows build coming soon',
     version_note: (tag, repo) => `Latest version <b>${tag}</b> · Free trial included · <a href="https://github.com/${repo}/releases" target="_blank" rel="noopener">All releases</a>`,
-    download_sub: (tag, date) => `Version ${tag}, published ${date}.`,
+    download_sub: (tag, date) => `Version ${tag}, published ${date}. Updates install themselves.`,
     checksum_empty: 'Checksums will appear once a release is published.',
+    hero_alt: 'The Alerty dashboard during a live',
   },
   ar: {
-    nav_features: 'الميزات', nav_download: 'تحميل', nav_install: 'دليل التثبيت',
-    hero_badge: '⚡ مصمم لبث تيك توك المباشر',
-    hero_title: 'تنبيهات احترافية لبثك<br/>المباشر على تيك توك',
-    hero_sub: 'تنبيهات المتابعة والإعجاب والهدايا والانضمام، ولوحات صدارة لحظية، وأدوات تفاعلية — مباشرة إلى OBS أو Streamlabs كمصادر متصفح. تجربة مجانية، بدون بطاقة ائتمان.',
-    btn_mac: '✨ جرّب Alerty مجانًا — Mac', btn_win: '🪟 جرّب Alerty مجانًا — Windows',
+    nav_features: 'الميزات', nav_demo: 'العرض المباشر', nav_how: 'كيف يعمل', nav_download: 'تحميل', nav_cta: 'تحميل مجاني',
+    hero_badge: 'مصمم لبث تيك توك المباشر',
+    hero_title: 'كل ما يحتاجه <span class="grad-text">بثك المباشر</span> في برنامج واحد',
+    hero_sub: 'تنبيهات الهدايا والمتابعة، فيديوهات شكر للداعمين، لوحات الصدارة، ألعاب يلعبها المتابعون، وأصوات عربية طبيعية — تظهر في OBS وStreamlabs وTikTok LIVE Studio.',
+    btn_mac: 'تحميل للماك', btn_win: 'تحميل للويندوز', btn_demo: 'جرّب العرض المباشر',
+    chip_ar: 'عربي بالكامل', chip_trial: 'تجربة مجانية',
     hero_note_loading: 'جارٍ تحميل أحدث إصدار…',
-    trust_online: 'مذيع يبث الآن مباشرة', trust_registered: 'منشئ محتوى مسجّل', trust_events: 'حدث تمت معالجته',
-    trust_active: 'بثّوا هذا الأسبوع', trust_new: '+{n} هذا الأسبوع',
-    trust_foot: 'مباشر من خوادم Alerty',
+    trust_online: 'يبثون الآن', trust_registered: 'صانع محتوى مسجّل', trust_events: 'حدث تمت معالجته',
+    trust_active: 'بثّوا هذا الأسبوع', trust_new: '+{n} هذا الأسبوع', trust_foot: 'مباشر من خوادم Alerty',
     ago_now: 'الآن', ago_min: 'قبل {n} د', ago_hour: 'قبل {n} س', ago_day: 'قبل {n} ي',
-    eyebrow_showcase: 'أدوات مباشرة',
-    showcase_h2: 'شاهد كل أداة أثناء العمل',
-    showcase_sub: 'لقطات شاشة حقيقية من داخل التطبيق نفسه — وليست تصاميم وهمية. هذا بالضبط ما سيظهر في OBS.',
-    sc1_h: 'تنبيه الهدية', sc1_p: 'بطاقة متحركة لكل هدية، قابلة للتخصيص بالكامل.',
-    sc2_h: 'تنبيه المتابعة', sc2_p: 'احتفل بكل متابع جديد مباشرة أثناء البث.',
-    sc3_h: 'تنبيه الإعجاب', sc3_p: 'يعرض موجات الإعجابات لحظة وصولها.',
-    sc4_h: 'تنبيه انضمام المشرف', sc4_p: 'ترحيب ذهبي بتاج لامع لمشرفيك.',
-    sc5_h: 'تنبيه الهدية المميزة', sc5_p: 'إبراز أكبر لهديتك المميزة التي تختارها.',
-    sc6_h: 'لوحة صدارة أفضل 3', sc6_p: 'لوحة صدارة مباشرة ومرتبة بعدة أنماط مرئية.',
-    sc7_h: 'آخر إعجاب من', sc7_p: 'يعرض آخر شخص أعجب ببثك.',
-    sc8_h: 'هدف الإعجابات', sc8_p: 'شريط تقدّم يمتلئ كلما وصل المشاهدون إلى هدفك.',
-    eyebrow_more: 'وأكثر من ذلك',
-    more_h2: 'بالإضافة إلى كل ما تتوقعه',
-    more_sub: 'تطبيق واحد، ومجموعة واحدة من مصادر المتصفح — بلا تنقّل بين خمس أدوات مختلفة.',
-    f5_h: 'أدوات المعارك والتوقعات', f5_p: 'أدر معارك مباشرة وتوقعات جمهور أثناء البث مباشرة.',
-    f6_h: 'الإنجليزية والعربية', f6_p: 'بدّل لغة واجهة التطبيق وأدوات البث بشكل مستقل، مع دعم كامل للكتابة من اليمين لليسار.',
-    f7_h: 'النقاط وأوامر الدردشة', f7_p: 'يكسب المشاهدون نقاطًا من الإعجابات والهدايا ونشاط الدردشة — مع أوامر مدمجة مثل points! وrank! وtop!.',
-    f8_h: 'إجراءات مخصصة', f8_p: 'فعّل تنبيهات فيديو وصوت خاصة بك عند أي هدية، أو حد إعجابات، أو انضمام مشرف — قابلة للتخصيص بالكامل.',
-    download_h2: 'تحميل Alerty', download_sub_loading: 'جارٍ جلب أحدث إصدار…',
-    btn_mac2: '🍎 macOS (.dmg)', btn_win2: '🪟 Windows (.exe)',
-    eyebrow_install: 'الإعداد',
+    demo_eyebrow: 'بدون تحميل', demo_h2: 'جرّب البرنامج الحقيقي في متصفحك',
+    demo_sub: 'لوحة Alerty نفسها، تعمل على بث تجريبي مباشر: دردشة وهدايا وإعجابات تصل لحظياً، والودجتات تتحرك أمامك.',
+    demo_l1: 'شاهد التنبيهات ولوحات الصدارة على الهواء', demo_l2: 'غيّر شكل الودجتات وجرّب أزرار الاختبار', demo_l3: 'للمشاهدة فقط — لا تسجيل دخول ولا ربط حساب',
+    demo_btn: 'افتح العرض المباشر', demo_play: 'ابدأ العرض',
+    feat_eyebrow: 'الميزات', feat_h2: 'كل شيء يحتاجه البث — بدون خمس أدوات مختلفة',
+    feat_sub: 'لقطات حقيقية من البرنامج، وليست تصاميم وهمية. هذا بالضبط ما يراه متابعوك.',
+    t_alerts_h: 'تنبيهات لكل حدث', t_alerts_p: 'هدايا، متابعة، إعجابات، انضمام المشرفين وهدية مميزة — بطاقات متحركة بصور الداعمين وقيم الهدايا الحقيقية.',
+    t_actions_h: 'فيديو خاص لكل دعم', t_actions_p: '«الإجراءات»: اربط فيديو وصوتاً بهدية معيّنة أو بعدد عملات أو إعجابات — يظهر على شاشة البث بصورة الداعم واسمه.',
+    t_games_h: 'ألعاب يلعبها متابعوك', tag_paid: 'للباقات المدفوعة',
+    t_games_p: '«ملك الحلبة» و«سباق الورود» و«لعبة الأسئلة» — المتابعون يدخلون بالهدايا أو الدردشة، ويصوّتون على اللعبة التالية. تُحمَّل عند الحاجة فقط.',
+    t_boards_h: 'لوحات صدارة حيّة', t_boards_p: 'أفضل 3 بعدة ستايلات، أعلى هدية، وأهداف تمتلئ مع الدعم.',
+    t_combined_h: 'رابط واحد لكل الودجتات', t_combined_p: 'أضف مصدراً واحداً في OBS أو Streamlabs ورتّب كل الودجتات بالسحب داخل Alerty.',
+    t_mod_h: 'دردشة وكتم وحظر', t_mod_p: 'اضغط على أي اسم: ملف المتابع، نقاطه، وكتمه من 30 ثانية حتى طوال البث — أو حظره.',
+    t_tts_h: 'أصوات عربية طبيعية', t_tts_p: 'قراءة رسائل الدردشة والهدايا بأصوات بشرية واضحة — سعودي، مصري، شامي وغيرها — مجاناً.',
+    v_sa: 'سعودي', v_eg: 'مصري', v_lv: 'شامي', v_jo: 'أردني',
+    t_points_h: 'نقاط وأوامر ومعارك', t_points_p: 'المتابعون يجمعون نقاطاً من الدردشة والإعجاب والهدايا، ويكتبون نقاطي! ورتبتي! — ومعركة هدايا بين فريقين.',
+    t_islam_h: 'مواقيت الصلاة ورمضان', t_islam_p: 'مواقيت الصلاة والتاريخ الهجري وعدّاد رمضان والعيدين داخل اللوحة — وزينة رمضان تظهر وحدها. يعمل بدون إنترنت.',
+    t_themes_h: 'بالعربي، وبالشكل الذي تحبه', t_themes_p: 'واجهة عربية بالكامل مع الإنجليزية بضغطة، ولغة الودجتات مستقلة — وأربعة ثيمات منها «Glacier» الزجاجي.',
+    how_eyebrow: 'ثلاث خطوات', how_h2: 'من التحميل إلى البث في دقائق',
+    s1_h: 'حمّل Alerty', s1_p: 'للماك أو الويندوز، مع تجربة مجانية. التحديثات تصلك تلقائياً.',
+    s2_h: 'اكتب اسمك على تيك توك', s2_p: 'ابدأ البث واضغط «اتصال» — الهدايا والدردشة تصل فوراً.',
+    s3_h: 'أضف الرابط إلى برنامج البث', s3_p: 'انسخ رابط الودجت وأضفه كمصدر متصفح.',
+    vid_eyebrow: 'جولة في 30 ثانية', vid_h2: 'شاهد Alerty على شاشة بث حقيقية', vid_sub: 'تنبيهات، فيديو الدعم، الدردشة، الألعاب والودجتات — كما تظهر للمتابعين على تيك توك.',
+    download_h2: 'حمّل Alerty مجاناً', download_sub_loading: 'جارٍ جلب أحدث إصدار…',
+    btn_mac2: 'macOS (.dmg)', btn_win2: 'Windows (.exe)',
     install_h2: 'التثبيت بأمان',
-    install_sub: 'لم يتم توقيع Alerty رقميًا بعد، لذا سيُظهر نظام التشغيل تحذيرًا لمرة واحدة عند أول تشغيل. هذا أمر طبيعي بالنسبة للتطبيقات المستقلة — إليك بالضبط ما يجب النقر عليه.',
-    tab_mac: '🍎 macOS', tab_win: '🪟 Windows',
-    mac_step1: 'افتح ملف <b>.dmg</b> الذي تم تحميله، واسحب <b>Alerty</b> إلى مجلد Applications.',
-    mac_step2: 'عند النقر المزدوج ستظهر رسالة <b>"تعذّر فتح Alerty لأنه تالف"</b>. هذا تحذير قياسي من macOS للتطبيقات المستقلة غير الموثّقة من Apple — التطبيق ليس تالفًا فعليًا. لا تنقله إلى المهملات.',
-    mac_step3: 'افتح <b>إعدادات النظام ← الخصوصية والأمان</b>، ثم مرّر للأسفل — ستجد "تم حظر Alerty". اضغط <b>فتح على أي حال</b>، ثم أكّد مرة أخرى. تحتاج لفعل هذا مرة واحدة فقط.',
-    mac_warn: 'ما زلت تواجه مشكلة؟ افتح <b>Terminal</b> ونفّذ الأمر: <code>xattr -cr /Applications/Alerty.app</code> — ثم افتح التطبيق بشكل طبيعي. هذا يزيل علامة الحجر الذي يضيفه المتصفح عند التحميل، وهي سبب ظهور التحذير.',
+    install_sub: 'البرنامج غير موقّع رقمياً بعد، فسيعرض النظام تحذيراً لمرة واحدة عند أول تشغيل — هذا طبيعي للتطبيقات المستقلة. إليك بالضبط ما تضغط عليه.',
+    tab_mac: 'macOS', tab_win: 'Windows',
+    mac_step1: 'افتح ملف <b>.dmg</b> واسحب <b>Alerty</b> إلى مجلد Applications.',
+    mac_step2: 'قد تظهر رسالة <b>"تعذّر فتح Alerty لأنه تالف"</b>. هذا تحذير قياسي من macOS للتطبيقات غير الموثّقة من Apple — البرنامج ليس تالفاً. لا تنقله إلى المهملات.',
+    mac_step3: 'افتح <b>إعدادات النظام ← الخصوصية والأمان</b>، مرّر إلى "تم حظر Alerty"، اضغط <b>فتح على أي حال</b> ثم أكّد. مرة واحدة فقط.',
+    mac_warn: 'ما زالت المشكلة؟ افتح <b>Terminal</b> ونفّذ <code>xattr -cr /Applications/Alerty.app</code> ثم افتح البرنامج.',
     win_step1: 'شغّل ملف <b>.exe</b> الذي تم تحميله.',
-    win_step2: 'سيُظهر Windows SmartScreen رسالة <b>"قام Windows بحماية جهازك"</b>. تظهر هذه الرسالة لأن التطبيق جديد، وليس لوجود خطأ ما.',
-    win_step3: 'اضغط <b>"مزيد من المعلومات"</b>، ثم اضغط زر <b>"تشغيل على أي حال"</b> الذي يظهر.',
-    win_warn: 'قد تظهر هذه الرسالة مجددًا مع التحديثات المستقبلية أيضًا — هذا متوقع للتطبيقات غير الموقعة، ومن الآمن تجاوزها في كل مرة.',
-    verify_h2: 'التحقق من التحميل (اختياري)',
-    verify_sub: 'إذا أردت التأكد من أن الملف لم يتم التلاعب به أثناء النقل، قارن بصمة SHA-512 الخاصة به مع القيمة التي نشرها electron-builder مع هذا الإصدار.',
+    win_step2: 'سيعرض Windows SmartScreen رسالة <b>"قام Windows بحماية جهازك"</b> لأن البرنامج جديد، وليس لوجود مشكلة.',
+    win_step3: 'اضغط <b>"مزيد من المعلومات"</b> ثم <b>"تشغيل على أي حال"</b>.',
+    win_warn: 'قد تظهر الرسالة مجدداً بعد التحديثات — هذا متوقع للتطبيقات غير الموقّعة ومن الآمن تجاوزها.',
+    verify_h2: 'التحقق من الملف (اختياري)',
+    verify_sub: 'قارن بصمة SHA-512 للملف بالقيمة المنشورة مع هذا الإصدار.',
     checksum_loading: 'جارٍ تحميل بصمات التحقق…',
-    footer_text: 'Alerty — تطبيق تراكبات لبث تيك توك المباشر. يتم نشر إصدارات المصدر على',
-    no_release: 'لم يتم نشر أي إصدار بعد.',
-    no_release_sub: 'تحقّق مرة أخرى قريبًا، أو راجع صفحة إصدارات GitHub مباشرة.',
-    no_release_verify: 'لا يوجد إصدار للتحقق منه بعد.',
-    dl_mac: (tag) => `✨ جرّب Alerty مجانًا — Mac (${tag})`, dl_mac_soon: '✨ نسخة macOS قريبًا',
-    dl_win: (tag) => `🪟 جرّب Alerty مجانًا — Windows (${tag})`, dl_win_soon: '🪟 نسخة Windows قريبًا',
+    faq_eyebrow: 'أسئلة شائعة', faq_h2: 'قبل أن تبدأ',
+    q1: 'هل Alerty مجاني؟', a1: 'يبدأ بتجربة مجانية بدون بطاقة ائتمان. الألعاب متاحة للباقات المدفوعة.',
+    q2: 'هل يعمل مع TikTok LIVE Studio؟', a2: 'نعم — كل ودجت رابط تضيفه كمصدر متصفح في TikTok LIVE Studio أو OBS أو Streamlabs.',
+    q3: 'هل أحتاج كلمة سر حسابي على تيك توك؟', a3: 'لا. يكفي اسم المستخدم لقراءة البث، ولا يطلب البرنامج كلمة السر.',
+    q4: 'ماك أم ويندوز؟', a4: 'الاثنان. والتحديثات تُحمَّل وحدها وتُثبَّت عند إغلاق البرنامج — ولا تقاطع البث أبداً.',
+    q5: 'هل يدعم العربية بالكامل؟', a5: 'نعم — الواجهة والودجتات والأصوات والأوامر بالعربية، مع الإنجليزية بضغطة زر.',
+    footer_text: 'Alerty — تنبيهات وودجتات وألعاب لبث تيك توك المباشر. الإصدارات على',
+    no_release: 'لم يتم نشر أي إصدار بعد.', no_release_sub: 'تحقّق مرة أخرى قريباً، أو راجع صفحة إصدارات GitHub مباشرة.', no_release_verify: 'لا يوجد إصدار للتحقق منه بعد.',
+    dl_mac: (tag) => `تحميل للماك (${tag})`, dl_mac_soon: 'نسخة macOS قريباً',
+    dl_win: (tag) => `تحميل للويندوز (${tag})`, dl_win_soon: 'نسخة Windows قريباً',
     version_note: (tag, repo) => `أحدث إصدار <b>${tag}</b> · يشمل تجربة مجانية · <a href="https://github.com/${repo}/releases" target="_blank" rel="noopener">جميع الإصدارات</a>`,
-    download_sub: (tag, date) => `الإصدار ${tag}، نُشر بتاريخ ${date}.`,
+    download_sub: (tag, date) => `الإصدار ${tag}، نُشر بتاريخ ${date}. التحديثات تُثبَّت وحدها.`,
     checksum_empty: 'ستظهر بصمات التحقق بمجرد نشر إصدار.',
+    hero_alt: 'لوحة Alerty أثناء البث',
   },
 };
 
@@ -685,39 +740,47 @@ let lastRelease = null; // cached so switching language re-renders without re-fe
 function t(key) { return I18N[currentLang][key]; }
 
 function applyLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  currentLang = lang === 'en' ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  localStorage.setItem('alertyLang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+  document.querySelectorAll('img[data-src-ar]').forEach(img => { img.src = img.dataset['src' + (currentLang === 'en' ? 'En' : 'Ar')]; });
+  const hero = document.getElementById('hero-shot'); if (hero) hero.alt = t('hero_alt');
+  try { localStorage.setItem('alertyLang', currentLang); localStorage.setItem('appLang', currentLang); } catch (_) {}
   // Live stats render relative text ("3m ago", "+2 this week") that data-i18n
   // can't reach, so they re-render themselves off this.
   window.dispatchEvent(new CustomEvent('alerty:langchange'));
   // Defined further down, inside the release IIFE — which has not run yet on
-  // the very first applyLang() call at startup. Calling it unguarded threw a
-  // ReferenceError that escaped applyLang and aborted the remainder of this
-  // script, taking the release lookup, the checksums and the live stats with
-  // it. There is nothing release-dependent on screen that early anyway, and
-  // the release IIFE calls this itself once it has data.
+  // the very first applyLang() call. Unguarded, it threw and took the release
+  // lookup, the checksums and the live stats with it.
   window.renderReleaseDependentText?.();
 }
 
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
-});
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem('alertyLang'); } catch (_) {}
+  applyLang(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : (saved || 'ar')));
+})();
 
-applyLang(localStorage.getItem('alertyLang') || 'ar');
+// The visitor's own computer first: a Windows visitor sees Windows as the main button.
+(function () {
+  const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '');
+  if (!/Win/i.test(ua) || /Mac/i.test(ua)) return;
+  const mac = document.getElementById('btn-mac'), win = document.getElementById('btn-win');
+  if (!mac || !win) return;
+  mac.classList.replace('btn-primary', 'btn-ghost'); win.classList.replace('btn-ghost', 'btn-primary');
+  win.parentNode.insertBefore(win, mac);
+  const mac2 = document.getElementById('btn-mac-2'), win2 = document.getElementById('btn-win-2');
+  if (mac2 && win2) { mac2.classList.replace('btn-primary', 'btn-ghost'); win2.classList.replace('btn-ghost', 'btn-primary'); win2.parentNode.insertBefore(win2, mac2); }
+})();
 
 // ── Release fetching + download links ──────────────────────────────────────
 (function () {
   const REPO = 'Mahdi-Asaly/alerty-app';
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-  // Always-working fallback: the public releases page. Used whenever a direct
-  // asset link isn't available (GitHub API rate-limited/offline, or a platform
-  // build isn't published yet) so a download button is NEVER dead.
-  const RELEASES = `https://github.com/${REPO}/releases/latest`;
 
   const els = {
     versionNote: document.getElementById('version-note'),
@@ -727,15 +790,13 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
     btnWin: [document.getElementById('btn-win'), document.getElementById('btn-win-2')],
   };
 
-  // The buttons already carry hardcoded direct-download links in the HTML, so
-  // they work with zero JS / API. This only ever UPGRADES them to the newest
-  // release's direct link — it never blanks them or points to a list page.
+  // The buttons carry direct links in the HTML, so they work with no JS or
+  // API. This only ever upgrades them to the newest release — never blanks them.
   function setLinks(btns, url, label) {
-    btns.forEach(b => {
+    btns.forEach((b, i) => {
       if (!b) return;
-      if (url) { b.href = url; b.target = '_blank'; b.rel = 'noopener'; } // upgrade only; else keep hardcoded href
-      b.style.opacity = ''; b.style.pointerEvents = '';
-      const span = b.querySelector('span'); if (span && label) span.textContent = label;
+      if (url) { b.href = url; b.target = '_blank'; b.rel = 'noopener'; }
+      const span = b.querySelector('span'); if (span && label && i === 0) span.textContent = label;
     });
   }
 
@@ -744,8 +805,6 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
       const res = await fetch(url);
       if (!res.ok) return null;
       const text = await res.text();
-      // Minimal, format-specific extraction — avoids pulling in a YAML parser
-      // for electron-builder's fixed latest.yml / latest-mac.yml shape.
       const re = new RegExp(`url:\\s*${filename.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}[\\s\\S]*?sha512:\\s*([^\\s]+)`);
       const m = text.match(re);
       return m ? m[1] : null;
@@ -754,7 +813,7 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
 
   window.renderReleaseDependentText = function renderReleaseDependentText() {
     if (!lastRelease) {
-      if (lastRelease === null && els.versionNote.dataset.state === 'no-release') {
+      if (els.versionNote.dataset.state === 'no-release') {
         els.versionNote.textContent = t('no_release');
         els.downloadSub.textContent = t('no_release_sub');
         els.checksumBox.textContent = t('no_release_verify');
@@ -778,36 +837,24 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
       if (!res.ok) throw new Error('no release yet');
       release = await res.json();
     } catch (e) {
+      // Rate-limited or offline: the direct links in the HTML still work.
       els.versionNote.dataset.state = 'no-release';
-      els.versionNote.textContent = t('no_release');
-      els.downloadSub.textContent = t('no_release_sub');
-      els.checksumBox.textContent = t('no_release_verify');
+      els.versionNote.innerHTML = t('version_note')('v1.0.22', REPO);
       return;
     }
-
     const assets = release.assets || [];
     const dmg = assets.find(a => a.name.endsWith('.dmg'));
     const winExe = assets.find(a => /setup/i.test(a.name) && a.name.endsWith('.exe')) || assets.find(a => a.name.endsWith('.exe') && !/portable/i.test(a.name)) || assets.find(a => a.name.endsWith('.exe'));
     const macYml = assets.find(a => a.name === 'latest-mac.yml');
     const winYml = assets.find(a => a.name === 'latest.yml');
-
     const checksumRows = [];
-    if (dmg && macYml) {
-      const sha = await fetchYamlSha512(macYml.browser_download_url, dmg.name);
-      checksumRows.push({ plat: 'macOS', name: dmg.name, sha });
-    }
-    if (winExe && winYml) {
-      const sha = await fetchYamlSha512(winYml.browser_download_url, winExe.name);
-      checksumRows.push({ plat: 'Windows', name: winExe.name, sha });
-    }
-
+    if (dmg && macYml) checksumRows.push({ plat: 'macOS', name: dmg.name, sha: await fetchYamlSha512(macYml.browser_download_url, dmg.name) });
+    if (winExe && winYml) checksumRows.push({ plat: 'Windows', name: winExe.name, sha: await fetchYamlSha512(winYml.browser_download_url, winExe.name) });
     lastRelease = { release, dmg, winExe, checksumRows };
     renderReleaseDependentText();
   }
-
   init();
 
-  // Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -824,143 +871,93 @@ applyLang(localStorage.getItem('alertyLang') || 'ar');
 (function () {
   const SUPABASE_URL = 'https://mrqyrjdngmiybeyotagh.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ycXlyamRuZ21peWJleW90YWdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNzgxNDEsImV4cCI6MjA5OTk1NDE0MX0.Ugf2Mdg7DS0zk51sHhSpCUjWCTSUOpNrq31EsWM2-NY';
-
-  function fmt(n) {
-    n = Number(n) || 0;
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-    return String(n);
-  }
-
+  const fmt = (n) => { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? (n / 1000).toFixed(1) + 'K' : String(n); };
   const $ = id => document.getElementById(id);
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Counts up to the new value instead of snapping, and only when the value
-  // actually moved — a refresh that changes nothing should look like nothing
-  // happened, not re-animate every number on a 60s drumbeat.
+  // Counts up to the new value, and only when it actually moved.
   const shown = Object.create(null);
   function setNum(id, value, suffix) {
     const el = $(id);
     if (!el) return;
-    const to = Number(value) || 0;
-    const from = shown[id];
+    const to = Number(value) || 0, from = shown[id];
     shown[id] = to;
     if (from === to) return;
-    if (from === undefined || Math.abs(to - from) > 5000 || prefersReducedMotion()) {
-      el.textContent = fmt(to) + (suffix || '');
-      return;
-    }
+    if (from === undefined || Math.abs(to - from) > 5000 || reduced()) { el.textContent = fmt(to) + (suffix || ''); return; }
     const t0 = performance.now(), dur = 700;
-    (function step(t) {
-      const k = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmt(Math.round(from + (to - from) * eased)) + (suffix || '');
+    (function step(tm) {
+      const k = Math.min(1, (tm - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e)) + (suffix || '');
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
-  function prefersReducedMotion() {
-    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
   function agoText(iso, nowIso) {
     if (!iso) return '';
     const then = Date.parse(iso);
     if (!isFinite(then)) return '';
-    const now = Date.parse(nowIso || '') || Date.now();
-    const s = Math.max(0, Math.round((now - then) / 1000));
+    const s = Math.max(0, Math.round(((Date.parse(nowIso || '') || Date.now()) - then) / 1000));
     const d = I18N[currentLang] || I18N.en;
-    if (s < 60)    return d.ago_now || 'just now';
-    if (s < 3600)  return (d.ago_min  || '{n}m ago').replace('{n}', Math.round(s / 60));
-    if (s < 86400) return (d.ago_hour || '{n}h ago').replace('{n}', Math.round(s / 3600));
-    return (d.ago_day || '{n}d ago').replace('{n}', Math.round(s / 86400));
+    if (s < 60) return d.ago_now;
+    if (s < 3600) return d.ago_min.replace('{n}', Math.round(s / 60));
+    if (s < 86400) return d.ago_hour.replace('{n}', Math.round(s / 3600));
+    return d.ago_day.replace('{n}', Math.round(s / 86400));
   }
-
   let lastStats = null;
-
   async function loadTrustStats() {
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/public-stats`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
         body: '{}',
       });
       if (!res.ok) throw new Error('bad response');
-      const data = await res.json();
-      lastStats = data;
-      renderTrustStats(data);
+      lastStats = await res.json();
+      renderTrustStats(lastStats);
     } catch (_) {
-      // Only hide if we never got a reading at all. Once real numbers are on
-      // screen, a single failed refresh (a dropped connection, a cold start)
-      // should leave them standing rather than making the whole section
-      // vanish mid-visit.
-      if (!lastStats) {
-        const bar = $('trust-bar');
-        if (bar) bar.style.display = 'none';
-      }
+      // Hide only if there was never a reading; a failed refresh leaves the numbers standing.
+      if (!lastStats) { const bar = $('trust-bar'); if (bar) bar.style.display = 'none'; }
     }
   }
-
   function renderTrustStats(data) {
     const online = Number(data.online_now) || 0;
     setNum('stat-online', online);
     setNum('stat-registered', data.registered_users);
     setNum('stat-events', data.total_events_recorded, '+');
-
-    // Green pulse only when somebody is actually live.
-    const dot = $('live-dot');
-    if (dot) dot.classList.toggle('idle', online === 0);
-
-    // Fields below arrive from the newer public-stats function. The page is
-    // deployed independently of the backend, so each one stays hidden until
-    // its value is actually present rather than rendering an empty slot.
+    const dot = $('live-dot'); if (dot) dot.classList.toggle('idle', online === 0);
     const d = I18N[currentLang] || I18N.en;
-
-    if (Number.isFinite(Number(data.active_7d))) {
-      $('trust-active').hidden = false;
-      setNum('stat-active', data.active_7d);
-    }
-
-    const nw = Number(data.new_users_7d);
-    const newEl = $('stat-new');
-    if (newEl && Number.isFinite(nw) && nw > 0) {
-      newEl.hidden = false;
-      newEl.classList.add('up');
-      newEl.textContent = (d.trust_new || '+{n} this week').replace('{n}', fmt(nw));
-    } else if (newEl) {
-      newEl.hidden = true;
-    }
-
-    const freshEl = $('stat-fresh');
-    const ago = agoText(data.last_event_at, data.server_time);
-    if (freshEl && ago) { freshEl.hidden = false; freshEl.textContent = ago; }
-    else if (freshEl)   { freshEl.hidden = true; }
-
-    const foot = $('trust-foot');
-    if (foot && ago) { foot.hidden = false; $('trust-ago').textContent = ago; }
+    if (Number.isFinite(Number(data.active_7d))) { $('trust-active').hidden = false; setNum('stat-active', data.active_7d); }
+    const nw = Number(data.new_users_7d), newEl = $('stat-new');
+    if (newEl && Number.isFinite(nw) && nw > 0) { newEl.hidden = false; newEl.classList.add('up'); newEl.textContent = d.trust_new.replace('{n}', fmt(nw)); }
+    else if (newEl) newEl.hidden = true;
+    const ago = agoText(data.last_event_at, data.server_time), freshEl = $('stat-fresh');
+    if (freshEl && ago) { freshEl.hidden = false; freshEl.textContent = ago; } else if (freshEl) freshEl.hidden = true;
+    const foot = $('trust-foot'); if (foot && ago) { foot.hidden = false; $('trust-ago').textContent = ago; }
   }
-
-  // Re-render on language switch so "3m ago" / "+2 this week" follow the page.
   window.addEventListener('alerty:langchange', () => { if (lastStats) renderTrustStats(lastStats); });
-
   loadTrustStats();
-  // Refresh only while the tab is actually being looked at — a backgrounded
-  // tab polling a backend every minute forever is pure waste.
-  let statsTimer = setInterval(loadTrustStats, 60000);
+  // Refresh only while the tab is being looked at.
+  let timer = setInterval(loadTrustStats, 60000);
   document.addEventListener('visibilitychange', () => {
-    clearInterval(statsTimer);
-    if (!document.hidden) { loadTrustStats(); statsTimer = setInterval(loadTrustStats, 60000); }
+    clearInterval(timer);
+    if (!document.hidden) { loadTrustStats(); timer = setInterval(loadTrustStats, 60000); }
   });
 })();
 
-// ── Visual polish: sticky-nav blur on scroll ────────────────────────────────
-// Purely presentational, no dependency on / effect on the functional JS above.
+// ── Presentation: sticky nav, reveals, the hero's tour plays only in view ──
 (function () {
   const nav = document.getElementById('nav');
-  if (!nav) return;
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+  const vid = document.getElementById('hero-video');
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vid && !reduced) {
+    new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: .4 }).observe(vid);
+  }
 })();
 </script>
-
 </body>
 </html>

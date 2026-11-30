@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Coins</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:transparent; width:220px; height:70px; overflow:hidden; font-family:'Inter','SF Pro Display','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision; }
+
+  #pill {
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:8px 22px;
+    background:linear-gradient(100deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.42) 100%);
+    border-radius:14px;
+    border:1px solid rgba(255,215,0,.18);
+    box-shadow:0 2px 16px rgba(255,180,0,.12);
+    opacity:0; transition:opacity 0.4s ease;
+    white-space:nowrap;
+  }
+  #pill.show { opacity:1; }
+  .label { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.45); text-shadow:0 1px 4px #000; }
+  .count { font-size:22px; font-weight:900; color:#ffd700; text-shadow:0 0 12px rgba(255,215,0,.6),0 1px 8px #000; letter-spacing:.5px; }
+
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+  [dir=rtl] .label { text-transform: none; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+  .tt-coin { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+</style>
+</head>
+<body>
+<div id="pill">
+  <div class="label">Session Coins</div>
+  <div class="count" id="count"><img class="tt-coin" src="/assets/tt-coin.svg" alt=""> 0</div>
+</div>
+<script>const x91_0_0x515b88=x91_0_0x415d,WS_URL='ws://localhost:'+(location[x91_0_0x515b88(0x140)]||0xbb8);function x91_0_0x2258(){const _0x43c02e=['pill','innerHTML','type','count','reload','close','querySelector','add','lang','port','show','now','عملات\x20الجلسة','refresh','onmessage','.label','rtl','onerror','Session\x20Coins','onopen','data','ltr','documentElement','session-coins','onclose','readyState','<img\x20class=\x22tt-coin\x22\x20src=\x22/assets/tt-coin.svg\x22\x20alt=\x22\x22>\x20'];x91_0_0x2258=function(){return _0x43c02e;};return x91_0_0x2258();}let ws,_lastMsg=Date['now']();const pill=document['getElementById'](x91_0_0x515b88(0x137)),count=document['getElementById'](x91_0_0x515b88(0x13a)),label=document[x91_0_0x515b88(0x13d)](x91_0_0x515b88(0x146));let lastTotal=0x0;function x91_0_0x415d(_0x5b01a1,_0x2258a2){const _0x415d99=x91_0_0x2258();return x91_0_0x415d=function(_0x31d0c8,_0x3613da){_0x31d0c8=_0x31d0c8-0x137;let _0x2eef73=_0x415d99[_0x31d0c8];return _0x2eef73;},x91_0_0x415d(_0x5b01a1,_0x2258a2);}function fmt(_0x47edf2){if(_0x47edf2>=0xf4240)return(_0x47edf2/0xf4240)['toFixed'](0x1)+'M';if(_0x47edf2>=0x3e8)return(_0x47edf2/0x3e8)['toFixed'](0x1)+'K';return String(_0x47edf2);}function connect(){const _0xf53490=x91_0_0x515b88;ws=new WebSocket(WS_URL),ws[_0xf53490(0x14a)]=()=>{const _0x241677=_0xf53490;_lastMsg=Date[_0x241677(0x142)]();},ws[_0xf53490(0x145)]=_0x58aa4e=>{const _0x38731a=_0xf53490;_lastMsg=Date[_0x38731a(0x142)]();try{const _0x190be8=JSON['parse'](_0x58aa4e['data']);if(_0x190be8[_0x38731a(0x139)]===_0x38731a(0x144)){location[_0x38731a(0x13b)]();return;}_0x190be8[_0x38731a(0x139)]===_0x38731a(0x14e)&&(lastTotal=_0x190be8[_0x38731a(0x14b)]['total'],count[_0x38731a(0x138)]=_0x38731a(0x151)+fmt(lastTotal),pill['classList'][_0x38731a(0x13e)](_0x38731a(0x141)));if(_0x190be8[_0x38731a(0x139)]==='overlay-lang'){const _0x5aef91=(_0x190be8[_0x38731a(0x13f)]||'en')==='ar';document[_0x38731a(0x14d)]['setAttribute']('dir',_0x5aef91?_0x38731a(0x147):_0x38731a(0x14c)),label['textContent']=_0x5aef91?_0x38731a(0x143):_0x38731a(0x149);}}catch(_0x2013c0){}},ws[_0xf53490(0x14f)]=()=>setTimeout(connect,0x7d0),ws[_0xf53490(0x148)]=()=>ws[_0xf53490(0x13c)]();}connect(),setInterval(()=>{const _0x4fb74f=x91_0_0x515b88;if(ws&&ws[_0x4fb74f(0x150)]===WebSocket['OPEN']&&Date['now']()-_lastMsg>0x9c40)ws[_0x4fb74f(0x13c)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

@@ -3,11 +3,17 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://alerty.pages.dev/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://alerty.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://alerty.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alerty.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://alerty.pages.dev/demo/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Goals</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:transparent; width:560px; height:80px; overflow:hidden; font-family:'Inter','SF Pro Display','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision; }
+
+  #wrap {
+    width:100%; height:100%;
+    display:flex; flex-direction:column; justify-content:center; gap:7px;
+    padding:0 14px;
+    opacity:0; transition:opacity 0.4s ease;
+  }
+  #wrap.show { opacity:1; }
+
+  .top-row { display:flex; justify-content:space-between; align-items:center; }
+  .goal-name { font-size:13px; font-weight:900; color:#fff; letter-spacing:.5px; text-shadow:0 0 8px #000,0 1px 6px rgba(0,0,0,.9); }
+  .goal-pct  { font-size:11px; font-weight:800; color:rgba(255,255,255,.6); text-shadow:0 1px 4px #000; }
+  .goal-nums { font-size:13px; font-weight:800; color:#ffd700; text-shadow:0 0 8px rgba(255,215,0,.5),0 1px 6px #000; }
+
+  .bar-track {
+    width:100%; height:14px;
+    display:flex;
+    background:rgba(0,0,0,0.55);
+    border-radius:7px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .bar-fill {
+    height:100%; border-radius:7px; width:0%;
+    background:linear-gradient(90deg,#ffd700,#ff8c00);
+    box-shadow:0 0 10px rgba(255,160,0,.6);
+    transition:width 0.9s cubic-bezier(.4,0,.2,1);
+    position:relative; overflow:hidden;
+  }
+  .bar-fill::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.2) 50%,transparent 100%);
+    animation:shimmer 2s linear infinite;
+  }
+  @keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+  .bar-fill.done { background:linear-gradient(90deg,#25f4ee,#00c2ba); box-shadow:0 0 14px rgba(37,244,238,.6); }
+
+  
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+  .tt-coin { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="top-row">
+    <div class="goal-name" id="goal-name">🎯 Goal</div>
+    <div class="goal-pct"  id="goal-pct">0%</div>
+    <div class="goal-nums" id="goal-nums"><img class="tt-coin" src="/assets/tt-coin.svg" alt=""> 0 / 10,000</div>
+  </div>
+  <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+</div>
+<script>const x100_0_0x47915c=x100_0_0x1f23,WS_URL='ws://localhost:'+(location['port']||0xbb8);let ws,goal=null,coins=0x0,_lastMsg=Date[x100_0_0x47915c(0x1b8)](),isAr=![];const wrap=document[x100_0_0x47915c(0x1c5)](x100_0_0x47915c(0x1c1)),goalNameEl=document[x100_0_0x47915c(0x1c5)](x100_0_0x47915c(0x1c9)),goalPctEl=document[x100_0_0x47915c(0x1c5)](x100_0_0x47915c(0x1b6)),goalNumsEl=document[x100_0_0x47915c(0x1c5)](x100_0_0x47915c(0x1c3)),barFill=document['getElementById'](x100_0_0x47915c(0x1b5));function x100_0_0x1f23(_0x2c8d94,_0x1f8067){const _0x1f2347=x100_0_0x1f80();return x100_0_0x1f23=function(_0x4d89c3,_0x1b45f7){_0x4d89c3=_0x4d89c3-0x1b3;let _0x50ba46=_0x1f2347[_0x4d89c3];return _0x50ba46;},x100_0_0x1f23(_0x2c8d94,_0x1f8067);}function fmt(_0x3e7b9c){const _0x181e20=x100_0_0x47915c;if(_0x3e7b9c>=0xf4240)return(_0x3e7b9c/0xf4240)[_0x181e20(0x1c2)](0x1)+'M';if(_0x3e7b9c>=0x3e8)return(_0x3e7b9c/0x3e8)[_0x181e20(0x1c2)](0x1)+'K';return String(_0x3e7b9c);}function render(){const _0x41ef4d=x100_0_0x47915c;if(!goal)return;wrap['classList']['add'](_0x41ef4d(0x1ca));const _0x559dd2=Math[_0x41ef4d(0x1ba)](0x64,Math[_0x41ef4d(0x1b4)](coins/goal[_0x41ef4d(0x1c7)]*0x64));goalNameEl['textContent']='🎯\x20'+(goal[_0x41ef4d(0x1bc)]||(isAr?_0x41ef4d(0x1b3):_0x41ef4d(0x1bf))),goalPctEl['textContent']=_0x559dd2+'%',goalNumsEl[_0x41ef4d(0x1cb)]=_0x41ef4d(0x1d2)+fmt(coins)+_0x41ef4d(0x1d4)+fmt(goal[_0x41ef4d(0x1c7)]),barFill[_0x41ef4d(0x1be)]['width']=_0x559dd2+'%',barFill['classList']['toggle'](_0x41ef4d(0x1d0),_0x559dd2>=0x64);}function connect(){const _0x34406d=x100_0_0x47915c;ws=new WebSocket(WS_URL),ws[_0x34406d(0x1c6)]=()=>{const _0x74421b=_0x34406d;_lastMsg=Date[_0x74421b(0x1b8)]();},ws['onmessage']=_0x258746=>{const _0x115b47=_0x34406d;_lastMsg=Date[_0x115b47(0x1b8)]();try{const _0xfa7c4c=JSON[_0x115b47(0x1ce)](_0x258746[_0x115b47(0x1cd)]);if(_0xfa7c4c[_0x115b47(0x1c8)]===_0x115b47(0x1c0)){location[_0x115b47(0x1cc)]();return;}_0xfa7c4c[_0x115b47(0x1c8)]===_0x115b47(0x1d5)&&(goal=_0xfa7c4c[_0x115b47(0x1cd)],render());if(_0xfa7c4c[_0x115b47(0x1c8)]==='session-coins'){coins=_0xfa7c4c['data'][_0x115b47(0x1b7)];if(_0xfa7c4c['data'][_0x115b47(0x1bd)])goal=_0xfa7c4c[_0x115b47(0x1cd)][_0x115b47(0x1bd)];render();}_0xfa7c4c['type']==='overlay-lang'&&(isAr=(_0xfa7c4c['lang']||'en')==='ar',document[_0x115b47(0x1d3)]['setAttribute']('dir',isAr?_0x115b47(0x1cf):_0x115b47(0x1c4)),render());}catch(_0x2e933b){}},ws[_0x34406d(0x1d1)]=()=>setTimeout(connect,0x7d0),ws['onerror']=()=>ws[_0x34406d(0x1b9)]();}function x100_0_0x1f80(){const _0x4538b7=['هدف','round','bar-fill','goal-pct','total','now','close','min','OPEN','name','goal','style','Goal','refresh','wrap','toFixed','goal-nums','ltr','getElementById','onopen','target','type','goal-name','show','innerHTML','reload','data','parse','rtl','done','onclose','<img\x20class=\x22tt-coin\x22\x20src=\x22/assets/tt-coin.svg\x22\x20alt=\x22\x22>\x20','documentElement','\x20/\x20','goal-config'];x100_0_0x1f80=function(){return _0x4538b7;};return x100_0_0x1f80();}connect(),setInterval(()=>{const _0x229319=x100_0_0x47915c;if(ws&&ws['readyState']===WebSocket[_0x229319(0x1bb)]&&Date[_0x229319(0x1b8)]()-_lastMsg>0x9c40)ws[_0x229319(0x1b9)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Chat Dock</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent; width: 100vw; height: 100vh; overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+
+  #dock {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    gap: 7px; padding: 10px;
+  }
+
+  .msg {
+    display: flex; align-items: flex-start; gap: 8px;
+    opacity: 0; transform: translateY(14px) scale(0.96);
+    transition: opacity .32s ease, transform .32s cubic-bezier(.34,1.1,.64,1);
+  }
+  .msg.in { opacity: 1; transform: translateY(0) scale(1); }
+  .msg.out { opacity: 0; transform: translateY(-10px) scale(0.97); transition: opacity .22s ease, transform .22s ease; }
+
+  .m-av { width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; overflow: hidden; position: relative;
+    background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; }
+  .m-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
+  .m-av img.loaded { opacity: 1; }
+
+  .m-bubble {
+    background: rgba(15,15,20,.72);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 6px 11px;
+    max-width: calc(100% - 40px);
+    backdrop-filter: none;
+    box-shadow: 0 3px 10px rgba(0,0,0,.28);
+  }
+  .m-name { font-size: 12px; font-weight: 800; margin-inline-end: 6px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .m-text { font-size: 13.5px; font-weight: 600; color: #fff; word-break: break-word; text-shadow: 0 1px 2px rgba(0,0,0,.55); line-height: 1.4; }
+  .m-emote { width: 17px; height: 17px; object-fit: contain; vertical-align: -3px; margin: 0 1px; display: inline-block; }
+
+  [dir=rtl] .m-text, [dir=rtl] .m-name { text-align: right; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+</head>
+<body>
+<div id="dock"></div>
+
+<script>const x89_0_0x4e2c64=x89_0_0x5417,WS_URL=x89_0_0x4e2c64(0x156)+(location[x89_0_0x4e2c64(0x12d)]||0xd80),MSG_LIFETIME_MS=0x4e20;let maxMessages=0x6,isAr=!![];function x89_0_0x2c68(){const _0x27bf21=['https://picsum.photos/seed/dock2/80/80','loaded','innerHTML','port','chat-dock-config','Someone','ltr','سارة','#7affc0','fadeTimer','reload','parse','onclose','forEach','close','نورة','sort','max','classList','demo','setAttribute','replace','documentElement','removeAttribute','type','search','#c9a0ff','add','charCodeAt','msg','isArray','className','div','appendChild','nickname','contains','</span>','push','m-av','onmessage','#ff8a8a','ههههه\x20😂😂','dir','onload','ws://localhost:','#ffb066','<span>👤</span>','</span><span\x20class=\x22m-text\x22>','#8ab4ff','overlay-lang','#ff8fce','#5ce6cf','img','#ffb3f0','profilePictureUrl','emotes','slice','placeInComment','getElementById','dock','length','maxMessages','#ffd166','onerror','refresh','<img\x20class=\x22m-emote\x22\x20src=\x22','data','<span\x20class=\x22m-name\x22\x20style=\x22color:','m-bubble','remove','createElement','البث\x20حلو\x20كتير!\x20🔥','#7ee8fa','شخص\x20ما','https://picsum.photos/seed/dock3/80/80','rtl','emoteImageUrl','\x22\x20alt=\x22\x22\x20loading=\x22lazy\x22>','src','comment','https://picsum.photos/seed/dock1/80/80','splice','chat-dock'];x89_0_0x2c68=function(){return _0x27bf21;};return x89_0_0x2c68();}document[x89_0_0x4e2c64(0x140)][x89_0_0x4e2c64(0x13e)](x89_0_0x4e2c64(0x154),x89_0_0x4e2c64(0x175));const dockEl=document[x89_0_0x4e2c64(0x164)](x89_0_0x4e2c64(0x165)),rows=[],NAME_COLORS=[x89_0_0x4e2c64(0x152),x89_0_0x4e2c64(0x168),x89_0_0x4e2c64(0x172),x89_0_0x4e2c64(0x132),x89_0_0x4e2c64(0x15f),x89_0_0x4e2c64(0x15a),x89_0_0x4e2c64(0x144),x89_0_0x4e2c64(0x15d),x89_0_0x4e2c64(0x157),x89_0_0x4e2c64(0x15c)];function colorFor(_0x2c731a){const _0x138a21=x89_0_0x4e2c64,_0x499436=String(_0x2c731a||'');let _0x5d9289=0x0;for(let _0x8da99b=0x0;_0x8da99b<_0x499436[_0x138a21(0x166)];_0x8da99b++)_0x5d9289=_0x5d9289*0x1f+_0x499436[_0x138a21(0x146)](_0x8da99b)|0x0;return NAME_COLORS[Math['abs'](_0x5d9289)%NAME_COLORS[_0x138a21(0x166)]];}function x89_0_0x5417(_0xaa5a5a,_0x2c6878){const _0x541751=x89_0_0x2c68();return x89_0_0x5417=function(_0x215019,_0x22aaed){_0x215019=_0x215019-0x12a;let _0x4a65a8=_0x541751[_0x215019];return _0x4a65a8;},x89_0_0x5417(_0xaa5a5a,_0x2c6878);}function escapeHtml(_0x208e4b){const _0x52b64c=x89_0_0x4e2c64;return String(_0x208e4b)[_0x52b64c(0x13f)](/&/g,'&amp;')[_0x52b64c(0x13f)](/</g,'&lt;')[_0x52b64c(0x13f)](/>/g,'&gt;')[_0x52b64c(0x13f)](/"/g,'&quot;');}function renderText(_0x1908b1,_0x597faf){const _0x55eab9=x89_0_0x4e2c64,_0x2a82da=String(_0x1908b1||'');if(!Array[_0x55eab9(0x148)](_0x597faf)||!_0x597faf[_0x55eab9(0x166)])return escapeHtml(_0x2a82da);const _0x382cc2=Array['from'](_0x2a82da),_0x5966bf=_0x597faf['filter'](_0x4de5ef=>_0x4de5ef&&_0x4de5ef[_0x55eab9(0x176)])[_0x55eab9(0x13a)]((_0x193ccf,_0x1b7bd7)=>(_0x193ccf[_0x55eab9(0x163)]||0x0)-(_0x1b7bd7[_0x55eab9(0x163)]||0x0));if(!_0x5966bf[_0x55eab9(0x166)])return escapeHtml(_0x2a82da);let _0x5e4e6a='',_0x4377a7=0x0;return _0x5966bf[_0x55eab9(0x137)](_0xc85fe0=>{const _0x5d1bb5=_0x55eab9,_0x2a9de1=Math[_0x5d1bb5(0x13b)](_0x4377a7,Math['min'](_0x382cc2['length'],_0xc85fe0['placeInComment']||0x0));_0x5e4e6a+=escapeHtml(_0x382cc2[_0x5d1bb5(0x162)](_0x4377a7,_0x2a9de1)['join']('')),_0x5e4e6a+=_0x5d1bb5(0x16b)+escapeHtml(_0xc85fe0[_0x5d1bb5(0x176)])+_0x5d1bb5(0x177),_0x4377a7=_0x2a9de1;}),_0x5e4e6a+=escapeHtml(_0x382cc2[_0x55eab9(0x162)](_0x4377a7)['join']('')),_0x5e4e6a;}function trimToMax(){const _0x354938=x89_0_0x4e2c64;while(rows[_0x354938(0x166)]>maxMessages)removeRow(rows[0x0]);}function addMessage(_0x473c3a){const _0x238239=x89_0_0x4e2c64,_0x35a390=document['createElement']('div');_0x35a390['className']=_0x238239(0x147);const _0x51957e=document[_0x238239(0x170)](_0x238239(0x14a));_0x51957e[_0x238239(0x149)]=_0x238239(0x150),_0x51957e[_0x238239(0x12c)]=_0x238239(0x158);if(_0x473c3a[_0x238239(0x160)]){const _0x1b0e4e=document[_0x238239(0x170)](_0x238239(0x15e));_0x1b0e4e[_0x238239(0x169)]=()=>{const _0x1d40b2=_0x238239;if(!_0x1b0e4e['classList'][_0x1d40b2(0x14d)]('loaded'))_0x1b0e4e[_0x1d40b2(0x141)]('src');},_0x1b0e4e[_0x238239(0x155)]=()=>_0x1b0e4e[_0x238239(0x13c)][_0x238239(0x145)](_0x238239(0x12b)),_0x1b0e4e[_0x238239(0x178)]=_0x473c3a[_0x238239(0x160)],_0x51957e[_0x238239(0x14b)](_0x1b0e4e);}const _0x1663ab=document['createElement'](_0x238239(0x14a));_0x1663ab[_0x238239(0x149)]=_0x238239(0x16e),_0x1663ab['dir']=isAr?'rtl':_0x238239(0x130);const _0x4e6100=colorFor(_0x473c3a['userId']||_0x473c3a[_0x238239(0x14c)]);_0x1663ab[_0x238239(0x12c)]=_0x238239(0x16d)+_0x4e6100+'\x22>'+escapeHtml(_0x473c3a[_0x238239(0x14c)]||(isAr?_0x238239(0x173):_0x238239(0x12f)))+_0x238239(0x159)+renderText(_0x473c3a[_0x238239(0x179)],_0x473c3a[_0x238239(0x161)])+_0x238239(0x14e),_0x35a390['appendChild'](_0x51957e),_0x35a390['appendChild'](_0x1663ab),dockEl['appendChild'](_0x35a390);const _0x4f4cb9={'el':_0x35a390,'fadeTimer':null};rows[_0x238239(0x14f)](_0x4f4cb9),setTimeout(()=>_0x35a390[_0x238239(0x13c)][_0x238239(0x145)]('in'),0x14),_0x4f4cb9[_0x238239(0x133)]=setTimeout(()=>removeRow(_0x4f4cb9),MSG_LIFETIME_MS),trimToMax();}function removeRow(_0x48743b){const _0x46bfc4=x89_0_0x4e2c64,_0x2f5b4d=rows['indexOf'](_0x48743b);if(_0x2f5b4d===-0x1)return;rows[_0x46bfc4(0x17b)](_0x2f5b4d,0x1),clearTimeout(_0x48743b[_0x46bfc4(0x133)]),_0x48743b['el'][_0x46bfc4(0x13c)][_0x46bfc4(0x16f)]('in'),_0x48743b['el']['classList'][_0x46bfc4(0x145)]('out'),setTimeout(()=>_0x48743b['el'][_0x46bfc4(0x16f)](),0xfa);}function connect(){const _0xf1ceb3=x89_0_0x4e2c64,_0x5c337e=new WebSocket(WS_URL);_0x5c337e[_0xf1ceb3(0x151)]=_0x2a1ef3=>{const _0x532b22=_0xf1ceb3;try{const _0x3ff08d=JSON[_0x532b22(0x135)](_0x2a1ef3[_0x532b22(0x16c)]);if(_0x3ff08d[_0x532b22(0x142)]===_0x532b22(0x16a)){location[_0x532b22(0x134)]();return;}if(_0x3ff08d['type']===_0x532b22(0x17c))addMessage(_0x3ff08d[_0x532b22(0x16c)]);_0x3ff08d[_0x532b22(0x142)]===_0x532b22(0x12e)&&(maxMessages=Math[_0x532b22(0x13b)](0x1,_0x3ff08d[_0x532b22(0x16c)]?.[_0x532b22(0x167)]||0x6),trimToMax()),_0x3ff08d['type']===_0x532b22(0x15b)&&(isAr=(_0x3ff08d['lang']||'en')==='ar',document[_0x532b22(0x140)]['setAttribute'](_0x532b22(0x154),isAr?_0x532b22(0x175):_0x532b22(0x130)));}catch(_0x3de2e2){}},_0x5c337e[_0xf1ceb3(0x136)]=()=>setTimeout(connect,0x7d0),_0x5c337e['onerror']=()=>_0x5c337e[_0xf1ceb3(0x138)]();}if(new URLSearchParams(location[x89_0_0x4e2c64(0x143)])['get'](x89_0_0x4e2c64(0x13d))==='1'){const demoUsers=[{'nickname':x89_0_0x4e2c64(0x139),'comment':x89_0_0x4e2c64(0x171),'profilePictureUrl':x89_0_0x4e2c64(0x17a)},{'nickname':'خالد','comment':x89_0_0x4e2c64(0x153),'profilePictureUrl':x89_0_0x4e2c64(0x12a)},{'nickname':x89_0_0x4e2c64(0x131),'comment':'يا\x20هلا\x20فيكم','profilePictureUrl':x89_0_0x4e2c64(0x174)}];let i=0x0;setInterval(()=>{addMessage(demoUsers[i%demoUsers['length']]),i++;},0x708);}else connect();</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Follow Alert</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    width: 580px; height: 160px;
+    overflow: visible;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  #wrap {
+    padding: 12px;
+    width: 100%; height: 100%;
+    display: flex; align-items: stretch; 
+    position: relative;
+  }
+
+  
+  .host-sticker-wrap {
+    position: absolute;
+    right: 4px; bottom: -6px;
+    width: 92px;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateX(70px) rotate(4deg);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.18s,
+                opacity 0.3s ease 0.18s;
+  }
+  .host-sticker-wrap.in {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  
+  .host-sticker-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -6px -18px -18px -14px;
+    background: radial-gradient(ellipse at 60% 75%, rgba(180,79,255,0.32), transparent 68%);
+    z-index: -1;
+  }
+  .host-sticker {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55));
+    transform-origin: 50% 92%; 
+  }
+  
+  .host-sticker-wrap.in .host-sticker {
+    animation:
+      stickerGreet 0.8s ease-out 0.6s,
+      stickerBob 2.6s ease-in-out 1.45s infinite;
+  }
+  @keyframes stickerGreet {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(-8deg); }
+    50%  { transform: rotate(6deg); }
+    75%  { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes stickerBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-5px) rotate(2.5deg); }
+  }
+
+  
+  .card {
+    width: 100%;
+    border-radius: 18px;
+    padding: 14px 104px 14px 18px; 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(16,4,28,0.82), rgba(24,6,44,0.82));
+    box-shadow:
+      0 4px 14px rgba(0,0,0,0.25),
+      0 0 0 1px rgba(180,79,255,0.22),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    transform: translateX(-120%) scale(0.85);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+    overflow: hidden;
+  }
+  .card.in  { transform: translateX(0) scale(1); opacity: 1; }
+  .card.out { transform: translateX(120%) scale(0.85); opacity: 0; transition: transform 0.35s ease-in, opacity 0.3s ease; }
+
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(180,79,255,0.07) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+
+  
+  .av-ring {
+    width: calc(39px * var(--sz,1.35)); height: calc(39px * var(--sz,1.35)); border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(from 0deg, #b44fff, #ff4fc8, #7c3aed, #b44fff);
+    padding: 3px;
+    box-shadow: 0 0 14px rgba(180,79,255,.6);
+  }
+  .av-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #1a1a1a; }
+  .av-inner img { width:100%; height:100%; object-fit:cover; display:block; }
+  .av-ph { width:100%; height:100%; border-radius:50%; background:#1a1a1a; display:flex; align-items:center; justify-content:center; font-size:18px; }
+
+  
+  .follow-icon {
+    font-size: 32px; flex-shrink: 0;
+    filter: drop-shadow(0 2px 8px rgba(180,79,255,0.6));
+  }
+  .card.in .follow-icon { animation: pop 0.5s ease 0.35s both; }
+  @keyframes pop { 0%{transform:scale(0.5)} 70%{transform:scale(1.25)} 100%{transform:scale(1)} }
+
+  
+  .body { flex: 1; min-width: 0; }
+  .nickname {
+    font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+    font-size: calc(20px * var(--sz,1.35)); font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 18px rgba(180,79,255,0.8), 0 0 6px rgba(0,0,0,0.9);
+    letter-spacing: -0.2px;
+  }
+  .action {
+    font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+    font-size: calc(13.3px * var(--sz,1.35)); font-weight: 700; color: #ffffff; margin-top: 4px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.8);
+  }
+  .action strong { color: #dfb3ff; font-weight: 900; }
+
+
+  
+  .progress {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; border-radius: 0 0 18px 18px; overflow: hidden;
+    background: rgba(255,255,255,.05);
+  }
+  .progress-fill {
+    height: 100%; width: 100%; border-radius: 0 0 18px 18px;
+    background: linear-gradient(90deg, #7c3aed, #b44fff, #ff4fc8);
+  }
+
+  
+  body.style-minimal .card {
+    background: #101018;
+    box-shadow: inset 3px 0 0 #b44fff, 0 4px 18px rgba(0,0,0,.4);
+  }
+  body.style-minimal .card::before { display: none; }
+  body.style-minimal .host-sticker-wrap::before { display: none; }
+  body.style-minimal .av-ring { background: #b44fff; box-shadow: none; }
+  body.style-minimal .follow-icon { filter: none; }
+  body.style-minimal .nickname { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  body.style-minimal .action { text-shadow: none; color: rgba(255,255,255,.7); }
+  body.style-minimal .action strong { color: #c98bff; }
+  body.style-minimal .progress { background: rgba(255,255,255,.06); }
+  body.style-minimal .progress-fill { background: #b44fff; }
+
+  
+  @keyframes holoShift {
+    0%, 100% { background-position: 0 0, 0% 50%; }
+    50%      { background-position: 0 0, 100% 50%; }
+  }
+  @keyframes holoSpin { to { transform: rotate(360deg); } }
+  body.style-holo .card {
+    background: transparent;
+    background-image:
+      linear-gradient(rgba(16,16,24,0.62), rgba(16,16,24,0.62)),
+      linear-gradient(120deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 300% 300%;
+    border: 1.5px solid transparent;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: holoShift 6s ease infinite;
+    box-shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+  body.style-holo .card::before { display: none; }
+  body.style-holo .host-sticker-wrap::before { background: radial-gradient(ellipse at 60% 75%, rgba(200,220,255,0.28), transparent 68%); }
+  body.style-holo .av-ring { background: conic-gradient(from 0deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e); box-shadow: 0 0 14px rgba(200,220,255,.5); animation: holoSpin 4s linear infinite; }
+  body.style-holo .follow-icon { filter: drop-shadow(0 2px 8px rgba(200,220,255,0.6)); }
+  body.style-holo .nickname { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 16px rgba(255,255,255,.4); }
+  body.style-holo .action { text-shadow: none; color: rgba(255,255,255,.82); }
+  body.style-holo .action strong { color: #cfe8ff; }
+  body.style-holo .progress { background: rgba(255,255,255,.08); }
+  body.style-holo .progress-fill { background: linear-gradient(90deg, #ff9a9e, #a1c4fd, #c2e9fb, #fecfef); }
+
+  
+  .burst-rays { display: none; }
+  .particle   { display: none; }
+  body.style-burst .card {
+    background: none; box-shadow: none; padding: 14px 104px 14px 78px; overflow: visible;
+  }
+  [dir=rtl] body.style-burst .card { padding: 14px 78px 14px 104px; }
+  body.style-burst .card::before { display: none; }
+  body.style-burst .progress { display: none; }
+  body.style-burst .host-sticker-wrap::before { display: none; }
+
+  body.style-burst .burst-rays {
+    display: block;
+    position: absolute; left: 20px; top: 50%; width: 200px; height: 200px;
+    transform: translate(0, -50%) scale(0);
+    background: repeating-conic-gradient(from 0deg, rgba(255,79,200,.6) 0deg 4deg, transparent 4deg 18deg);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  [dir=rtl] body.style-burst .burst-rays { left: auto; right: 20px; }
+  body.style-burst .card.in .burst-rays {
+    animation: burstRaysIn .6s cubic-bezier(.22,1.4,.36,1) forwards, burstRaysSpin 7s linear infinite .6s;
+  }
+  @keyframes burstRaysIn { 0% { opacity:0; transform: translate(0,-50%) scale(0); } 60% { opacity:.9; transform: translate(0,-50%) scale(1.15); } 100% { opacity:.55; transform: translate(0,-50%) scale(1); } }
+  @keyframes burstRaysSpin { to { transform: translate(0,-50%) scale(1) rotate(360deg); } }
+
+  body.style-burst .av-ring { position: relative; z-index: 1; box-shadow: 0 0 26px rgba(255,79,200,.7); animation: burstAvPop .55s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes burstAvPop { 0% { transform: scale(0) rotate(-30deg); } 65% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+  body.style-burst .follow-icon { display: none; }
+  body.style-burst .body { position: relative; z-index: 1; }
+  body.style-burst .nickname { font-size: calc(24px * var(--sz,1.35)); animation: burstTextPop .5s cubic-bezier(.34,1.56,.64,1) .14s both; }
+  body.style-burst .action   { animation: burstTextPop .5s cubic-bezier(.34,1.56,.64,1) .24s both; }
+  @keyframes burstTextPop { 0% { opacity:0; transform: translateY(10px) scale(.7); } 100% { opacity:1; transform: translateY(0) scale(1); } }
+
+  body.style-burst .particle {
+    display: block; position: absolute; left: 66px; top: 50%; width: 7px; height: 7px; border-radius: 2px;
+    opacity: 0; pointer-events: none;
+  }
+  [dir=rtl] body.style-burst .particle { left: auto; right: 66px; }
+  body.style-burst .card.in .particle { animation: particleFly .85s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--pd, 0s); }
+  @keyframes particleFly { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--rot)); } }
+
+  
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+  [dir=rtl] .card { padding: 14px 18px 14px 104px; }
+  [dir=rtl] .host-sticker-wrap { right: auto; left: 4px; transform: translateX(-70px) rotate(-4deg); }
+  [dir=rtl] .host-sticker-wrap.in { transform: translateX(0) rotate(0deg); }
+  [dir=rtl] .host-sticker-wrap::before { inset: -6px -14px -18px -18px; background: radial-gradient(ellipse at 40% 75%, rgba(180,79,255,0.32), transparent 68%); }
+  [dir=rtl] .body { text-align: right; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+
+<style>:root { --accent-default: #b44fff; }</style>
+<link rel="stylesheet" href="_alert-look.css">
+<script src="_alert-look.js" data-kind="follow"></script>
+<script src="_audio.js"></script>
+</head>
+<body>
+<div id="wrap">
+  <div id="card" class="card">
+    
+    <div class="host-sticker-wrap" id="host-sticker-wrap">
+      <img class="host-sticker" src="avatar.png" alt="" />
+    </div>
+    
+    <div class="burst-rays"></div>
+    <span class="particle" style="--dx:70px;--dy:-64px;--rot:180deg;--pd:.02s;background:#ff4fc8;"></span>
+    <span class="particle" style="--dx:88px;--dy:-16px;--rot:260deg;--pd:.06s;background:#b44fff;"></span>
+    <span class="particle" style="--dx:86px;--dy:34px;--rot:140deg;--pd:.1s;background:#7c3aed;"></span>
+    <span class="particle" style="--dx:60px;--dy:70px;--rot:320deg;--pd:.04s;background:#ff4fc8;"></span>
+    <span class="particle" style="--dx:20px;--dy:-82px;--rot:90deg;--pd:.08s;background:#d9a6ff;"></span>
+    <span class="particle" style="--dx:-10px;--dy:78px;--rot:210deg;--pd:.12s;background:#b44fff;"></span>
+    <span class="particle" style="--dx:98px;--dy:6px;--rot:40deg;--pd:.0s;background:#ff8fe0;"></span>
+    <span class="particle" style="--dx:44px;--dy:-90px;--rot:300deg;--pd:.14s;background:#7c3aed;"></span>
+    <div class="av-ring"><div class="av-inner"><div id="av-slot" class="av-ph">👤</div></div></div>
+    <div class="follow-icon">➕</div>
+    <div class="body">
+      <div id="nickname" class="nickname">Username</div>
+      <div class="action" id="follow-action">
+        <strong id="follow-action-strong">just followed</strong>
+        <span id="follow-action-suffix"> your stream!</span>
+      </div>
+    </div>
+    <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+  </div>
+</div>
+
+<script>const x95_0_0x1b4cd9=x95_0_0xa2b2,WS_URL=x95_0_0x1b4cd9(0x1ed)+(location[x95_0_0x1b4cd9(0x1e3)]||0xbb8),DURATION=0x1194,params=new URLSearchParams(location['search']);let queue=[],busy=![],ws,timer,soundCooldown=![],_lastMsg=Date[x95_0_0x1b4cd9(0x1bf)]();function x95_0_0x2b3d(){const _0x278f5e=['warmup','alert-style','src','card','none','soundUrl','alertLook','overlay-lang','progress-fill','width\x20','followAlertStyle','av-slot','type','now','profilePictureUrl','setAttribute','تابع','fontFamily','follow-action-suffix','reload','classic','shift','getElementById','parse','soundVolume','\x20البث\x20المباشر!','transition','push','textContent','onclose','createElement','close','follow','documentElement','classList','OPEN','av-ph','_audio','host-sticker-wrap','follow-action-strong','just\x20followed','play','onmessage','remove','style','dir','className','width','nickname','port','receive','style-','onerror','out','data','readyState','\x27Cairo\x27,\x20system-ui,\x20sans-serif','onopen','innerHTML','ws://localhost:','Someone'];x95_0_0x2b3d=function(){return _0x278f5e;};return x95_0_0x2b3d();}document['body'][x95_0_0x1b4cd9(0x1e0)]=x95_0_0x1b4cd9(0x1e5)+(localStorage['getItem'](x95_0_0x1b4cd9(0x1bc))||x95_0_0x1b4cd9(0x1c6));function playFollowSound(_0x392344){const _0xadc225=x95_0_0x1b4cd9;if(!_0x392344[_0xadc225(0x1b7)]||soundCooldown)return;soundCooldown=!![],window[_0xadc225(0x1d7)][_0xadc225(0x1db)](_0x392344[_0xadc225(0x1b7)],_0x392344[_0xadc225(0x1ca)]??0x1),setTimeout(()=>{soundCooldown=![];},0xbb8);}function x95_0_0xa2b2(_0x31839f,_0x2b3de7){const _0xa2b26a=x95_0_0x2b3d();return x95_0_0xa2b2=function(_0x56459a,_0x312604){_0x56459a=_0x56459a-0x1b2;let _0xf29e9a=_0xa2b26a[_0x56459a];return _0xf29e9a;},x95_0_0xa2b2(_0x31839f,_0x2b3de7);}function showNext(){const _0x44c4df=x95_0_0x1b4cd9;if(busy||queue['length']===0x0)return;busy=!![];const _0x30064f=queue[_0x44c4df(0x1c7)](),_0x5b7b77=document[_0x44c4df(0x1c8)](_0x44c4df(0x1b5)),_0x2c7878=document[_0x44c4df(0x1c8)](_0x44c4df(0x1d8)),_0x5c493e=document[_0x44c4df(0x1c8)](_0x44c4df(0x1bd));if(_0x30064f[_0x44c4df(0x1c0)]){const _0x2f3802=document[_0x44c4df(0x1d0)]('img');_0x2f3802[_0x44c4df(0x1b4)]=_0x30064f['profilePictureUrl'],_0x2f3802[_0x44c4df(0x1e6)]=()=>{const _0x37a05a=_0x44c4df;_0x5c493e[_0x37a05a(0x1ec)]='',_0x5c493e[_0x37a05a(0x1d4)]['add'](_0x37a05a(0x1d6)),_0x5c493e[_0x37a05a(0x1ce)]='👤';},_0x5c493e[_0x44c4df(0x1ec)]='',_0x5c493e['appendChild'](_0x2f3802);}else _0x5c493e['innerHTML']='👤';document[_0x44c4df(0x1c8)]('nickname')[_0x44c4df(0x1ce)]=_0x30064f[_0x44c4df(0x1e2)]||_0x44c4df(0x1ee);const _0x399ea4=document[_0x44c4df(0x1c8)](_0x44c4df(0x1ba));_0x399ea4[_0x44c4df(0x1de)][_0x44c4df(0x1cc)]=_0x44c4df(0x1b6),_0x399ea4[_0x44c4df(0x1de)][_0x44c4df(0x1e1)]='100%',playFollowSound(_0x30064f),_0x2c7878[_0x44c4df(0x1d4)][_0x44c4df(0x1dd)]('in'),_0x5b7b77[_0x44c4df(0x1e0)]='card',requestAnimationFrame(()=>{const _0x298fc3=_0x44c4df;_0x5b7b77[_0x298fc3(0x1d4)]['add']('in'),_0x2c7878['classList']['add']('in'),requestAnimationFrame(()=>{const _0xfc3675=_0x298fc3;_0x399ea4[_0xfc3675(0x1de)]['transition']=_0xfc3675(0x1bb)+DURATION+'ms\x20linear',_0x399ea4['style'][_0xfc3675(0x1e1)]='0%';});}),timer=setTimeout(()=>{const _0x34f6b2=_0x44c4df;_0x5b7b77[_0x34f6b2(0x1d4)][_0x34f6b2(0x1dd)]('in'),_0x5b7b77['classList']['add'](_0x34f6b2(0x1e7)),_0x2c7878[_0x34f6b2(0x1d4)]['remove']('in'),setTimeout(()=>{const _0x52465c=_0x34f6b2;_0x5b7b77[_0x52465c(0x1d4)][_0x52465c(0x1dd)](_0x52465c(0x1e7)),busy=![],showNext();},0x190);},DURATION);}function connect(){const _0x1486e6=x95_0_0x1b4cd9;ws=new WebSocket(WS_URL),ws[_0x1486e6(0x1eb)]=()=>{const _0xc16e1c=_0x1486e6;_lastMsg=Date[_0xc16e1c(0x1bf)](),window['_audio'][_0xc16e1c(0x1b2)]();},ws[_0x1486e6(0x1dc)]=_0x4b5551=>{const _0x117cb0=_0x1486e6;_lastMsg=Date[_0x117cb0(0x1bf)]();try{const _0x1d6aaa=JSON[_0x117cb0(0x1c9)](_0x4b5551[_0x117cb0(0x1e8)]);if(_0x1d6aaa[_0x117cb0(0x1be)]==='refresh'){location[_0x117cb0(0x1c5)]();return;}if(_0x1d6aaa[_0x117cb0(0x1be)]==='alert-look')window[_0x117cb0(0x1b8)]?.[_0x117cb0(0x1e4)](_0x1d6aaa[_0x117cb0(0x1e8)]);_0x1d6aaa['type']===_0x117cb0(0x1d2)&&(queue[_0x117cb0(0x1cd)](_0x1d6aaa[_0x117cb0(0x1e8)]),showNext());_0x1d6aaa[_0x117cb0(0x1be)]===_0x117cb0(0x1b3)&&_0x1d6aaa[_0x117cb0(0x1e8)]?.[_0x117cb0(0x1d2)]&&(localStorage['setItem'](_0x117cb0(0x1bc),_0x1d6aaa['data'][_0x117cb0(0x1d2)]),document['body'][_0x117cb0(0x1e0)]=_0x117cb0(0x1e5)+_0x1d6aaa[_0x117cb0(0x1e8)]['follow']);if(_0x1d6aaa[_0x117cb0(0x1be)]===_0x117cb0(0x1b9)){const _0x129227=_0x1d6aaa['lang']||'en',_0x4f72b7=_0x129227==='ar';document[_0x117cb0(0x1d3)][_0x117cb0(0x1c1)](_0x117cb0(0x1df),_0x4f72b7?'rtl':'ltr'),document['body'][_0x117cb0(0x1de)][_0x117cb0(0x1c3)]=_0x4f72b7?_0x117cb0(0x1ea):'\x27Inter\x27,\x20\x27SF\x20Pro\x20Display\x27,\x20system-ui,\x20sans-serif',document[_0x117cb0(0x1c8)](_0x117cb0(0x1d9))[_0x117cb0(0x1ce)]=_0x4f72b7?_0x117cb0(0x1c2):_0x117cb0(0x1da),document[_0x117cb0(0x1c8)](_0x117cb0(0x1c4))[_0x117cb0(0x1ce)]=_0x4f72b7?_0x117cb0(0x1cb):'\x20your\x20stream!';}}catch(_0x2ff1bf){}},ws[_0x1486e6(0x1cf)]=()=>setTimeout(connect,0x7d0),ws[_0x1486e6(0x1e6)]=()=>ws[_0x1486e6(0x1d1)]();}connect(),setInterval(()=>{const _0x546341=x95_0_0x1b4cd9;if(ws&&ws[_0x546341(0x1e9)]===WebSocket[_0x546341(0x1d5)]&&Date[_0x546341(0x1bf)]()-_lastMsg>0x9c40)ws[_0x546341(0x1d1)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

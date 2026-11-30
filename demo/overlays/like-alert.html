@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Like Alert</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    width: 560px; height: 140px;
+    overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  #wrap { padding: 12px; width: 100%; height: 100%; display: flex; align-items: center; }
+
+  .card {
+    width: 100%;
+    border-radius: 18px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(35,5,10,0.96), rgba(50,8,18,0.96));
+    border: 1.5px solid #ff3366;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    transform: translateX(-120%) scale(0.85);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+  }
+  .card.in  { transform: translateX(0) scale(1); opacity: 1; }
+  .card.out { transform: translateX(120%) scale(0.85); opacity: 0; transition: transform 0.35s ease-in, opacity 0.3s ease; }
+
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,51,102,0.07) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+  .av-ring {
+    width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(from 0deg, #ff1744, #ff4fc8, #ff6b6b, #ff1744);
+    padding: 4px;
+    box-shadow: 0 0 18px rgba(255,51,102,.7), 0 0 40px rgba(255,30,80,.3);
+  }
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+  .av-inner {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #1a1a1a;
+  }
+  .av-inner img { width:100%; height:100%; object-fit:cover; display:block; }
+  .av-ph { width:100%; height:100%; border-radius:50%; background:#1a1a1a; display:flex; align-items:center; justify-content:center; font-size:22px; }
+
+  .like-icon {
+    font-size: 36px; flex-shrink: 0;
+    filter: drop-shadow(0 2px 8px rgba(255,51,102,0.7));
+  }
+  .card.in .like-icon { animation: pop 0.5s ease 0.35s both; }
+  @keyframes pop { 0%{transform:scale(0.5)} 70%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+  .body { flex: 1; min-width: 0; }
+  .nickname {
+    font-size: 18px; font-weight: 900;
+    color: #ffb3c1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 0 12px rgba(255,51,102,0.6), 0 1px 4px rgba(0,0,0,0.7);
+  }
+  .action {
+    font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px;
+  }
+  .action strong { color: #ff6b8a; font-weight: 700; }
+
+  .like-badge {
+    flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  }
+  .badge-count { font-size: 22px; font-weight: 900; color: #ff3366; text-shadow: 0 0 14px rgba(255,51,102,.7); line-height: 1; }
+  .badge-label { font-size: 10px; color: rgba(255,255,255,.4); }
+
+  .progress {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; border-radius: 0 0 18px 18px; overflow: hidden;
+    background: rgba(255,255,255,.05);
+  }
+  .progress-fill {
+    height: 100%; width: 100%; border-radius: 0 0 18px 18px;
+    background: linear-gradient(90deg, #ff1744, #ff4fc8, #ff6b6b);
+  }
+
+  
+  #hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .fheart {
+    position: absolute;
+    bottom: 0;
+    font-size: 20px;
+    animation: heartFloat 1.8s ease-out forwards;
+  }
+  @keyframes heartFloat {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.5); }
+  }
+
+  
+  body.style-minimal .card { background: #101018; border: none; box-shadow: inset 3px 0 0 #ff3366, 0 4px 18px rgba(0,0,0,.4); }
+  body.style-minimal .card::before { display: none; }
+  body.style-minimal .av-ring { background: #ff3366; box-shadow: none; }
+  body.style-minimal .like-icon { filter: none; }
+  body.style-minimal .nickname { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  body.style-minimal .action { color: rgba(255,255,255,.7); }
+  body.style-minimal .action strong { color: #ff6b8a; }
+  body.style-minimal .badge-count { color: #fff; text-shadow: none; }
+  body.style-minimal .progress-fill { background: #ff3366; }
+
+  
+  @keyframes holoShift {
+    0%, 100% { background-position: 0 0, 0% 50%; }
+    50%      { background-position: 0 0, 100% 50%; }
+  }
+  @keyframes holoSpin { to { transform: rotate(360deg); } }
+  body.style-holo .card {
+    background: transparent;
+    background-image:
+      linear-gradient(rgba(20,8,14,0.62), rgba(20,8,14,0.62)),
+      linear-gradient(120deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 300% 300%;
+    border: 1.5px solid transparent;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: holoShift 6s ease infinite;
+    box-shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+  body.style-holo .card::before { display: none; }
+  body.style-holo .av-ring { background: conic-gradient(from 0deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #ff9a9e); box-shadow: 0 0 14px rgba(200,220,255,.5); animation: holoSpin 4s linear infinite; }
+  body.style-holo .like-icon { filter: drop-shadow(0 2px 8px rgba(200,220,255,0.6)); }
+  body.style-holo .nickname { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 16px rgba(255,255,255,.4); }
+  body.style-holo .action { color: rgba(255,255,255,.82); }
+  body.style-holo .action strong { color: #cfe8ff; }
+  body.style-holo .badge-count { color: #fff; text-shadow: 0 0 12px rgba(200,220,255,.6); }
+  body.style-holo .progress-fill { background: linear-gradient(90deg, #ff9a9e, #a1c4fd, #c2e9fb, #fecfef); }
+
+  
+  [dir=rtl] body { font-family: 'Cairo', system-ui, sans-serif; }
+  [dir=rtl] .body { text-align: right; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+<script src="_audio.js"></script>
+</head>
+<body>
+<div id="hearts"></div>
+<div id="wrap">
+  <div id="card" class="card">
+    <div class="av-ring"><div class="av-inner"><div id="av-slot" class="av-ph">👤</div></div></div>
+    <div class="like-icon">❤️</div>
+    <div class="body">
+      <div id="nickname" class="nickname">Username</div>
+      <div class="action" id="action-text"><strong>sent likes</strong> to your stream!</div>
+    </div>
+    <div class="like-badge">
+      <div id="badge-count" class="badge-count"></div>
+      <div class="badge-label">likes</div>
+    </div>
+    <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+  </div>
+</div>
+
+<script>function x104_0_0x4f0f(_0x5a1d13,_0x5dc3a5){const _0x4f0fa9=x104_0_0x5dc3();return x104_0_0x4f0f=function(_0x1dc847,_0x260af2){_0x1dc847=_0x1dc847-0x1c1;let _0x3af76a=_0x4f0fa9[_0x1dc847];return _0x3af76a;},x104_0_0x4f0f(_0x5a1d13,_0x5dc3a5);}const x104_0_0x20c0e9=x104_0_0x4f0f,WS_URL=x104_0_0x20c0e9(0x1cc)+(location['port']||0xbb8),DURATION=0xdac,HEARTS=['❤️','🩷','💖','💗','💕','💛','🧡','💚','💙','💜','🩵','🤍','💓','💞','💖'];function x104_0_0x5dc3(){const _0x3b267=['lang','profilePictureUrl','classList','type','av-ph','play','div','createElement','toFixed','sent\x20<strong>','av-slot','ws://localhost:','ltr','dir','nickname','onclose','parse','likeCount','className','شخص\x20ما','close','documentElement','onerror','setAttribute','animationend','img','now','classic','onopen','replace','إعجاب','push','remove','add','textContent','\x20❤️</strong>\x20إلى\x20بثك!','soundUrl','ms\x20linear','src','refresh','likeAlertStyle','width','onmessage','reload','transition','querySelector','fontSize','getElementById','body','hearts','innerHTML','appendChild','min','action-text','length','style','soundVolume','Someone','out','floor','.badge-label','like','random','overlay-lang','readyState','likes','badge-count','data','rtl','\x20❤️</strong>\x20to\x20your\x20stream!','none','animationDuration','card','style-'];x104_0_0x5dc3=function(){return _0x3b267;};return x104_0_0x5dc3();}let queue=[],busy=![],ws,timer,soundCooldown=![],_lastMsg=Date[x104_0_0x20c0e9(0x1db)](),isAr=![];document[x104_0_0x20c0e9(0x1f1)]['className']=x104_0_0x20c0e9(0x20a)+(localStorage['getItem'](x104_0_0x20c0e9(0x1e9))||x104_0_0x20c0e9(0x1dc));function fmt(_0x4cd997){const _0x23ff49=x104_0_0x20c0e9;if(_0x4cd997>=0xf4240)return(_0x4cd997/0xf4240)['toFixed'](0x1)[_0x23ff49(0x1de)](/\.0$/,'')+'M';if(_0x4cd997>=0x3e8)return(_0x4cd997/0x3e8)[_0x23ff49(0x1c9)](0x1)[_0x23ff49(0x1de)](/\.0$/,'')+'k';return String(_0x4cd997);}function spawnHearts(_0x606aa){const _0x33cc7a=x104_0_0x20c0e9,_0x5bc797=document[_0x33cc7a(0x1f0)](_0x33cc7a(0x1f2)),_0x59c7c9=Math[_0x33cc7a(0x1f5)](_0x606aa,0xa);for(let _0x158c5c=0x0;_0x158c5c<_0x59c7c9;_0x158c5c++){setTimeout(()=>{const _0x3481bd=_0x33cc7a,_0x3ef732=document['createElement'](_0x3481bd(0x1c7));_0x3ef732[_0x3481bd(0x1d3)]='fheart',_0x3ef732[_0x3481bd(0x1e3)]=HEARTS[Math[_0x3481bd(0x1fc)](Math[_0x3481bd(0x1ff)]()*HEARTS[_0x3481bd(0x1f7)])],_0x3ef732[_0x3481bd(0x1f8)]['left']=0x5+Math[_0x3481bd(0x1ff)]()*0x5a+'%',_0x3ef732[_0x3481bd(0x1f8)][_0x3481bd(0x1ef)]=0xe+Math['random']()*0xe+'px',_0x3ef732[_0x3481bd(0x1f8)][_0x3481bd(0x208)]=1.4+Math[_0x3481bd(0x1ff)]()*0.8+'s',_0x5bc797[_0x3481bd(0x1f4)](_0x3ef732),_0x3ef732['addEventListener'](_0x3481bd(0x1d9),()=>_0x3ef732[_0x3481bd(0x1e1)](),{'once':!![]}),setTimeout(()=>_0x3ef732[_0x3481bd(0x1e1)](),(parseFloat(_0x3ef732[_0x3481bd(0x1f8)][_0x3481bd(0x208)])+0.5)*0x3e8);},_0x158c5c*0x5a);}}function playLikeSound(_0x1f11fb){const _0x28e5f0=x104_0_0x20c0e9;if(!_0x1f11fb[_0x28e5f0(0x1e5)]||soundCooldown)return;window['_audio'][_0x28e5f0(0x1c6)](_0x1f11fb[_0x28e5f0(0x1e5)],_0x1f11fb[_0x28e5f0(0x1f9)]??0x1),soundCooldown=!![],setTimeout(()=>{soundCooldown=![];},0xbb8);}function showNext(){const _0x220e9b=x104_0_0x20c0e9;if(busy||queue[_0x220e9b(0x1f7)]===0x0)return;busy=!![];const _0x42f105=queue['shift']();playLikeSound(_0x42f105);const _0x47a03a=document['getElementById'](_0x220e9b(0x209)),_0x31f1f5=document[_0x220e9b(0x1f0)](_0x220e9b(0x1cb));if(_0x42f105[_0x220e9b(0x1c2)]){const _0x246b9f=document[_0x220e9b(0x1c8)](_0x220e9b(0x1da));_0x246b9f[_0x220e9b(0x1e7)]=_0x42f105['profilePictureUrl'],_0x246b9f[_0x220e9b(0x1d7)]=()=>{const _0x513165=_0x220e9b;_0x31f1f5[_0x513165(0x1f3)]='',_0x31f1f5['classList'][_0x513165(0x1e2)](_0x513165(0x1c5)),_0x31f1f5['textContent']='👤';},_0x31f1f5['innerHTML']='',_0x31f1f5['appendChild'](_0x246b9f);}else _0x31f1f5['innerHTML']='👤';document[_0x220e9b(0x1f0)](_0x220e9b(0x1cf))[_0x220e9b(0x1e3)]=_0x42f105['nickname']||(isAr?_0x220e9b(0x1d4):_0x220e9b(0x1fa)),document[_0x220e9b(0x1f0)](_0x220e9b(0x203))[_0x220e9b(0x1e3)]=fmt(_0x42f105[_0x220e9b(0x1d2)]||0x0),document['getElementById'](_0x220e9b(0x1f6))[_0x220e9b(0x1f3)]=isAr?'أرسل\x20<strong>'+fmt(_0x42f105[_0x220e9b(0x1d2)]||0x0)+_0x220e9b(0x1e4):_0x220e9b(0x1ca)+fmt(_0x42f105['likeCount']||0x0)+_0x220e9b(0x206),spawnHearts(Math['ceil']((_0x42f105[_0x220e9b(0x1d2)]||0x1)/0x8));const _0x3452db=document['getElementById']('progress-fill');_0x3452db[_0x220e9b(0x1f8)]['transition']=_0x220e9b(0x207),_0x3452db['style'][_0x220e9b(0x1ea)]='100%',_0x47a03a[_0x220e9b(0x1d3)]=_0x220e9b(0x209),requestAnimationFrame(()=>{const _0x14ccb1=_0x220e9b;_0x47a03a[_0x14ccb1(0x1c3)][_0x14ccb1(0x1e2)]('in'),requestAnimationFrame(()=>{const _0x1f8f5e=_0x14ccb1;_0x3452db[_0x1f8f5e(0x1f8)][_0x1f8f5e(0x1ed)]='width\x20'+DURATION+_0x1f8f5e(0x1e6),_0x3452db[_0x1f8f5e(0x1f8)][_0x1f8f5e(0x1ea)]='0%';});}),clearTimeout(timer),timer=setTimeout(()=>{const _0x548ecd=_0x220e9b;_0x47a03a[_0x548ecd(0x1c3)]['remove']('in'),_0x47a03a['classList'][_0x548ecd(0x1e2)](_0x548ecd(0x1fb)),setTimeout(()=>{const _0x5603d3=_0x548ecd;_0x47a03a['classList'][_0x5603d3(0x1e1)](_0x5603d3(0x1fb)),busy=![],showNext();},0x190);},DURATION);}function connect(){const _0x3484f6=x104_0_0x20c0e9;ws=new WebSocket(WS_URL),ws[_0x3484f6(0x1dd)]=()=>{const _0x4cd80a=_0x3484f6;_lastMsg=Date[_0x4cd80a(0x1db)](),window['_audio']['warmup']();},ws[_0x3484f6(0x1eb)]=_0x4e689e=>{const _0x5f5010=_0x3484f6;_lastMsg=Date['now']();try{const _0x3ac8b8=JSON[_0x5f5010(0x1d1)](_0x4e689e['data']);if(_0x3ac8b8[_0x5f5010(0x1c4)]===_0x5f5010(0x1e8)){location[_0x5f5010(0x1ec)]();return;}_0x3ac8b8[_0x5f5010(0x1c4)]==='like'&&(queue[_0x5f5010(0x1e0)](_0x3ac8b8[_0x5f5010(0x204)]),showNext());_0x3ac8b8[_0x5f5010(0x1c4)]==='alert-style'&&_0x3ac8b8[_0x5f5010(0x204)]?.['like']&&(localStorage['setItem'](_0x5f5010(0x1e9),_0x3ac8b8['data'][_0x5f5010(0x1fe)]),document[_0x5f5010(0x1f1)]['className']=_0x5f5010(0x20a)+_0x3ac8b8[_0x5f5010(0x204)][_0x5f5010(0x1fe)]);if(_0x3ac8b8[_0x5f5010(0x1c4)]===_0x5f5010(0x200)){const _0x5ee0a0=_0x3ac8b8[_0x5f5010(0x1c1)]||'en';isAr=_0x5ee0a0==='ar',document[_0x5f5010(0x1d6)][_0x5f5010(0x1d8)](_0x5f5010(0x1ce),isAr?_0x5f5010(0x205):_0x5f5010(0x1cd)),document[_0x5f5010(0x1ee)](_0x5f5010(0x1fd))[_0x5f5010(0x1e3)]=isAr?_0x5f5010(0x1df):_0x5f5010(0x202);}}catch(_0x2e3a77){}},ws[_0x3484f6(0x1d0)]=()=>setTimeout(connect,0x7d0),ws[_0x3484f6(0x1d7)]=()=>ws['close']();}connect(),setInterval(()=>{const _0x5b19e3=x104_0_0x20c0e9;if(ws&&ws[_0x5b19e3(0x201)]===WebSocket['OPEN']&&Date['now']()-_lastMsg>0x9c40)ws[_0x5b19e3(0x1d5)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

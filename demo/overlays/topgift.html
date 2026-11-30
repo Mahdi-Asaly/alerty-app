@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>Top Gift</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    width: 300px; height: 380px;
+    overflow: hidden;
+    font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  #container {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; padding: 14px;
+    opacity: 0; transform: scale(0.9) translateY(10px);
+    transition: opacity 0.5s ease, transform 0.55s cubic-bezier(.34,1.35,.64,1);
+  }
+  #container.show { opacity: 1; transform: scale(1) translateY(0); }
+
+  
+  .label {
+    font-size: 10px; font-weight: 900; letter-spacing: 4px;
+    text-transform: uppercase; color: rgba(255,255,255,.45);
+    text-shadow: 0 1px 6px #000;
+  }
+
+  
+  .gift-area {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+  }
+
+  
+  .gift-glow {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-color, rgba(255,200,30,.5)) 0%, transparent 68%);
+    animation: glowPulse 2.4s ease-in-out infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes glowPulse {
+    0%,100% { transform: translate(-50%,-50%) scale(.8);  opacity: .55; }
+    50%      { transform: translate(-50%,-50%) scale(1.2); opacity: 1;   }
+  }
+
+  
+  .gift-ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 2px dashed var(--ring-color, rgba(255,215,0,.4));
+    animation: spin 9s linear infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  
+  #gift-img {
+    width: 120px; height: 120px;
+    object-fit: contain; position: relative; z-index: 1;
+    animation: floatGift 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)) drop-shadow(0 0 14px var(--glow-color, rgba(255,200,0,.4)));
+  }
+
+  
+  .gift-bubble {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--bubble-bg, radial-gradient(135deg, #ff8c00, #ff4500));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 62px; line-height: 1;
+    position: relative; z-index: 1;
+    animation: floatGift 3.2s ease-in-out infinite;
+    box-shadow: 0 6px 28px rgba(0,0,0,.5), 0 0 22px var(--glow-color, rgba(255,150,0,.45));
+    border: 2px solid rgba(255,255,255,.12);
+  }
+
+  @keyframes floatGift {
+    0%,100% { transform: translateY(0)     rotate(-3deg) scale(1);    }
+    33%      { transform: translateY(-14px) rotate(3deg)  scale(1.05); }
+    66%      { transform: translateY(-7px)  rotate(-1deg) scale(1.02); }
+  }
+
+  
+  @keyframes burst {
+    0%   { transform: scale(1)    rotate(0deg);  }
+    25%  { transform: scale(1.35) rotate(8deg);  }
+    55%  { transform: scale(0.88) rotate(-5deg); }
+    100% { transform: scale(1)    rotate(0deg);  }
+  }
+  .do-burst { animation: burst 0.55s ease forwards !important; }
+
+  
+  .gift-name {
+    font-size: 16px; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--name-color, #ffd700);
+    text-shadow: 0 0 12px var(--glow-color, rgba(255,215,0,.6)),
+                 0 0 6px #000, 0 2px 14px rgba(0,0,0,.9);
+  }
+
+  
+  .gifter-card {
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(110deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.38) 100%);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50px;
+    padding: 6px 18px 6px 6px;
+    width: 100%; max-width: 240px;
+  }
+  .user-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 2px solid var(--ring-color, rgba(255,215,0,.7));
+    box-shadow: 0 0 10px var(--glow-color, rgba(255,215,0,.35));
+  }
+  .user-ph {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #2a2a2a; display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+    border: 2px solid var(--ring-color, rgba(255,215,0,.7));
+  }
+  .user-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .user-name {
+    font-size: 15px; font-weight: 900; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 0 8px #000, 0 1px 10px rgba(0,0,0,.9);
+  }
+  .coins {
+    font-size: 13px; font-weight: 800;
+    color: var(--name-color, #ffd700);
+    text-shadow: 0 0 8px rgba(255,215,0,.5), 0 1px 6px rgba(0,0,0,.9);
+  }
+
+  
+  [dir=rtl] body { font-family: 'Cairo', 'SF Pro Display', system-ui, sans-serif; }
+  [dir=rtl] .gifter-card { padding: 6px 6px 6px 18px; }
+
+  
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+  .tt-coin { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+</style>
+</head>
+<body>
+<div id="container">
+  <div class="label">🏅 Top Gift</div>
+
+  <div class="gift-area" id="gift-area">
+    <div class="gift-glow"  id="gift-glow"></div>
+    <div class="gift-ring"  id="gift-ring"></div>
+    
+  </div>
+
+  <div class="gift-name" id="gift-name"></div>
+
+  <div class="gifter-card">
+    <img class="user-avatar" id="user-avatar" src="" />
+    <div class="user-info">
+      <div class="user-name" id="user-name"></div>
+      <div class="coins"     id="coins"></div>
+    </div>
+  </div>
+</div>
+
+<script>const x115_0_0x1062d4=x115_0_0x3c49,WS_URL='ws://localhost:'+(location[x115_0_0x1062d4(0x120)]||0xbb8);function x115_0_0xc635(){const _0x4e3c20=['type','rgba(255,60,120,.6)','#dddddd','reload','--name-color','gift-name','ring','giftName','onerror','src','setAttribute','show','cssText','close','radial-gradient(135deg,#8822ff,#330088)','textContent','add','--glow-color','user-ph','setProperty','giftPictureUrl','remove','radial-gradient(135deg,#ffe500,#ff9900)','rgba(160,80,255,.6)','rgba(255,210,0,.6)','radial-gradient(135deg,#ffb300,#cc6600)','radial-gradient(135deg,#ff5500,#aa2200)','rgba(100,220,255,.6)','totalCoins','rgba(255,80,30,.5)','#88eeff','rtl','#ff6688','bubble','#ffee44','top-gift','Gift','radial-gradient(135deg,#44ddff,#0055aa)','createElement','div','container','rgba(255,240,80,.6)','readyState','radial-gradient(135deg,#ff4400,#880000)','onclose','#ffd700','gift-img','glow','--ring-color','style','test','port','onmessage','rgba(255,80,100,.5)','user-avatar','radial-gradient(135deg,#ff3355,#aa0022)','#66ccff','rgba(200,200,200,.4)','OPEN','gift-bubble','parse','appendChild','refresh','className','data','radial-gradient(135deg,#ff4088,#c0195c)','rgba(255,60,80,.6)','radial-gradient(135deg,#ffcc00,#ff8c00)','coins','#cc88ff','rgba(200,200,200,.5)','name','ltr','do-burst','lang','rgba(255,240,80,.5)','classList','rgba(255,215,0,.5)','profilePictureUrl','radial-gradient(135deg,#00aaff,#003388)','innerHTML','Someone','dir','<img\x20class=\x22tt-coin\x22\x20src=\x22/assets/tt-coin.svg\x22\x20alt=\x22\x22>\x20','rgba(80,180,255,.6)','now','getElementById','rgba(255,80,30,.6)'];x115_0_0xc635=function(){return _0x4e3c20;};return x115_0_0xc635();}function x115_0_0x3c49(_0x407f73,_0xc63549){const _0x3c490c=x115_0_0xc635();return x115_0_0x3c49=function(_0xdf3560,_0x2d4e8d){_0xdf3560=_0xdf3560-0xed;let _0x416643=_0x3c490c[_0xdf3560];return _0x416643;},x115_0_0x3c49(_0x407f73,_0xc63549);}let ws,_lastMsg=Date[x115_0_0x1062d4(0x142)]();const container=document['getElementById'](x115_0_0x1062d4(0x115)),giftArea=document[x115_0_0x1062d4(0x143)]('gift-area'),giftNameEl=document[x115_0_0x1062d4(0x143)](x115_0_0x1062d4(0xf2)),userAvatar=document[x115_0_0x1062d4(0x143)](x115_0_0x1062d4(0x123)),userNameEl=document[x115_0_0x1062d4(0x143)]('user-name'),coinsEl=document[x115_0_0x1062d4(0x143)](x115_0_0x1062d4(0x131)),THEMES=[{'re':/lion/i,'glow':'rgba(255,180,0,.6)','ring':'rgba(255,180,0,.5)','name':'#ffcc00','bubble':x115_0_0x1062d4(0x130),'em':'🦁'},{'re':/rose/i,'glow':x115_0_0x1062d4(0xee),'ring':'rgba(255,80,140,.5)','name':'#ff80aa','bubble':x115_0_0x1062d4(0x12e),'em':'🌹'},{'re':/heart|love/i,'glow':x115_0_0x1062d4(0x12f),'ring':x115_0_0x1062d4(0x122),'name':x115_0_0x1062d4(0x10d),'bubble':x115_0_0x1062d4(0x124),'em':'❤️'},{'re':/crown|king/i,'glow':x115_0_0x1062d4(0x105),'ring':x115_0_0x1062d4(0x13a),'name':x115_0_0x1062d4(0x11a),'bubble':'radial-gradient(135deg,#ffd700,#ff8c00)','em':'👑'},{'re':/star/i,'glow':x115_0_0x1062d4(0x116),'ring':x115_0_0x1062d4(0x138),'name':x115_0_0x1062d4(0x10f),'bubble':x115_0_0x1062d4(0x103),'em':'⭐'},{'re':/dragon/i,'glow':x115_0_0x1062d4(0x144),'ring':x115_0_0x1062d4(0x10a),'name':'#ff6622','bubble':x115_0_0x1062d4(0x118),'em':'🐉'},{'re':/rocket/i,'glow':x115_0_0x1062d4(0x141),'ring':'rgba(80,200,255,.5)','name':x115_0_0x1062d4(0x125),'bubble':x115_0_0x1062d4(0x13c),'em':'🚀'},{'re':/diamond/i,'glow':x115_0_0x1062d4(0x108),'ring':'rgba(120,230,255,.5)','name':x115_0_0x1062d4(0x10b),'bubble':x115_0_0x1062d4(0x112),'em':'💎'},{'re':/fire/i,'glow':'rgba(255,100,0,.6)','ring':'rgba(255,120,0,.5)','name':'#ff8822','bubble':x115_0_0x1062d4(0x107),'em':'🔥'},{'re':/uni|universe|galaxy/i,'glow':x115_0_0x1062d4(0x104),'ring':'rgba(180,100,255,.5)','name':x115_0_0x1062d4(0x132),'bubble':x115_0_0x1062d4(0xfb),'em':'🌌'},{'re':/panda/i,'glow':x115_0_0x1062d4(0x133),'ring':x115_0_0x1062d4(0x126),'name':x115_0_0x1062d4(0xef),'bubble':'radial-gradient(135deg,#aaaaaa,#333333)','em':'🐼'}];function getTheme(_0x11ec97){const _0x5584df=x115_0_0x1062d4;for(const _0x24166c of THEMES)if(_0x24166c['re'][_0x5584df(0x11f)](_0x11ec97||''))return _0x24166c;return{'glow':'rgba(255,215,0,.5)','ring':'rgba(255,215,0,.4)','name':'#ffd700','bubble':_0x5584df(0x106),'em':'🎁'};}function applyTheme(_0x4239ce){const _0x15f12f=x115_0_0x1062d4,_0x3bf8ce=document['documentElement'];_0x3bf8ce[_0x15f12f(0x11e)]['setProperty'](_0x15f12f(0xfe),_0x4239ce[_0x15f12f(0x11c)]),_0x3bf8ce[_0x15f12f(0x11e)][_0x15f12f(0x100)](_0x15f12f(0x11d),_0x4239ce[_0x15f12f(0xf3)]),_0x3bf8ce['style'][_0x15f12f(0x100)](_0x15f12f(0xf1),_0x4239ce[_0x15f12f(0x134)]),_0x3bf8ce[_0x15f12f(0x11e)][_0x15f12f(0x100)]('--bubble-bg',_0x4239ce[_0x15f12f(0x10e)]);}function fmt(_0x16545b){if(_0x16545b>=0xf4240)return(_0x16545b/0xf4240)['toFixed'](0x1)+'M';if(_0x16545b>=0x3e8)return(_0x16545b/0x3e8)['toFixed'](0x1)+'K';return String(_0x16545b);}let currentGiftEl=null;function setGiftVisual(_0x4589df,_0x40e7e2){const _0x20f1bb=x115_0_0x1062d4;if(currentGiftEl)currentGiftEl['remove']();if(_0x4589df){const _0xa429f5=document['createElement']('img');_0xa429f5['id']='gift-img',_0xa429f5[_0x20f1bb(0x12c)]=_0x20f1bb(0x11b),_0xa429f5['style'][_0x20f1bb(0xf9)]='width:120px;height:120px;object-fit:contain;position:relative;z-index:1;animation:floatGift\x203.2s\x20ease-in-out\x20infinite;filter:drop-shadow(0\x206px\x2018px\x20rgba(0,0,0,.6))',_0xa429f5[_0x20f1bb(0xf6)]=_0x4589df,_0xa429f5[_0x20f1bb(0xf5)]=()=>{_0xa429f5['remove'](),appendBubble(_0x40e7e2);},giftArea[_0x20f1bb(0x12a)](_0xa429f5),currentGiftEl=_0xa429f5;}else appendBubble(_0x40e7e2);}function appendBubble(_0x349fbe){const _0x5402a8=x115_0_0x1062d4,_0x46cc2c=getTheme(_0x349fbe),_0x2e4053=document[_0x5402a8(0x113)](_0x5402a8(0x114));_0x2e4053[_0x5402a8(0x12c)]=_0x5402a8(0x128),_0x2e4053[_0x5402a8(0xfc)]=_0x46cc2c['em'],giftArea[_0x5402a8(0x12a)](_0x2e4053),currentGiftEl=_0x2e4053;}function update(_0x909614){const _0x5f007e=x115_0_0x1062d4;if(!_0x909614)return;const _0x18e8e1=getTheme(_0x909614[_0x5f007e(0xf4)]);applyTheme(_0x18e8e1),setGiftVisual(_0x909614[_0x5f007e(0x101)],_0x909614['giftName']),giftNameEl[_0x5f007e(0xfc)]=_0x909614[_0x5f007e(0xf4)]||_0x5f007e(0x111),userAvatar[_0x5f007e(0xf6)]=_0x909614[_0x5f007e(0x13b)]||'',userAvatar[_0x5f007e(0xf5)]=()=>{const _0xade283=_0x5f007e,_0x370225=document[_0xade283(0x113)]('div');_0x370225[_0xade283(0x12c)]=_0xade283(0xff),_0x370225[_0xade283(0xfc)]='👤',userAvatar['replaceWith'](_0x370225);},userNameEl[_0x5f007e(0xfc)]=_0x909614['nickname']||_0x5f007e(0x13e),coinsEl[_0x5f007e(0x13d)]=_0x5f007e(0x140)+fmt(_0x909614[_0x5f007e(0x109)]),currentGiftEl&&(currentGiftEl[_0x5f007e(0x139)][_0x5f007e(0x102)](_0x5f007e(0x136)),void currentGiftEl['offsetWidth'],currentGiftEl[_0x5f007e(0x139)][_0x5f007e(0xfd)](_0x5f007e(0x136)),setTimeout(()=>currentGiftEl&&currentGiftEl[_0x5f007e(0x139)]['remove'](_0x5f007e(0x136)),0x230)),container['classList'][_0x5f007e(0xfd)](_0x5f007e(0xf8));}function connect(){const _0x171a0c=x115_0_0x1062d4;ws=new WebSocket(WS_URL),ws['onopen']=()=>{_lastMsg=Date['now']();},ws[_0x171a0c(0x121)]=_0x52c5e6=>{const _0x13920e=_0x171a0c;_lastMsg=Date['now']();try{const _0x5711e6=JSON[_0x13920e(0x129)](_0x52c5e6[_0x13920e(0x12d)]);if(_0x5711e6['type']===_0x13920e(0x12b)){location[_0x13920e(0xf0)]();return;}if(_0x5711e6[_0x13920e(0xed)]===_0x13920e(0x110))update(_0x5711e6[_0x13920e(0x12d)]);_0x5711e6['type']==='overlay-lang'&&document['documentElement'][_0x13920e(0xf7)](_0x13920e(0x13f),_0x5711e6[_0x13920e(0x137)]==='ar'?_0x13920e(0x10c):_0x13920e(0x135));}catch(_0x232431){}},ws[_0x171a0c(0x119)]=()=>setTimeout(connect,0x7d0),ws['onerror']=()=>ws[_0x171a0c(0xfa)]();}connect(),setInterval(()=>{const _0xd158a6=x115_0_0x1062d4;if(ws&&ws[_0xd158a6(0x117)]===WebSocket[_0xd158a6(0x127)]&&Date['now']()-_lastMsg>0x9c40)ws[_0xd158a6(0xfa)]();},0x3a98);</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:8px;right:8px;width:26px;height:26px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;line-height:1;color:#fff;opacity:0;transition:opacity .2s,transform .15s;z-index:9999;" onmouseenter="this.style.opacity='1';this.style.transform='scale(1.15)'" onmouseleave="this.style.opacity='0';this.style.transform='scale(1)'">&#x27F3;</div>
+</body>
+</html>

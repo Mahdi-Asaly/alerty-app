@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Inter:wght@800;900&display=swap" rel="stylesheet">
+<title>Support link</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+
+  #stage { position: fixed; inset: 0; display: flex; padding: 26px; }
+  #stage.pos-bottom-right { align-items: flex-end; justify-content: flex-end; }
+  #stage.pos-bottom-left  { align-items: flex-end; justify-content: flex-start; }
+  #stage.pos-top-right    { align-items: flex-start; justify-content: flex-end; }
+  #stage.pos-top-left     { align-items: flex-start; justify-content: flex-start; }
+  #stage.pos-bottom-center{ align-items: flex-end; justify-content: center; }
+  #stage.pos-top-center   { align-items: flex-start; justify-content: center; }
+
+  .blob { position: relative; width: 640px; height: 300px;
+    opacity: 0; transform: translateY(16px) scale(.9); transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1); }
+  .blob.in { opacity: 1; transform: none; }
+  .blob svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+  
+  .goo { transform-box: fill-box; transform-origin: center; }
+  .b1 { animation: w1 6s ease-in-out infinite; }
+  .b2 { animation: w2 7s ease-in-out infinite; }
+  .b3 { animation: w3 5.5s ease-in-out infinite; }
+  @keyframes w1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(26px,-14px) scale(1.08); } }
+  @keyframes w2 { 0%,100% { transform: translate(0,0) scale(1.04); } 50% { transform: translate(-30px,12px) scale(.92); } }
+  @keyframes w3 { 0%,100% { transform: translate(0,0) scale(.98); } 50% { transform: translate(14px,18px) scale(1.1); } }
+
+  
+  .gloss { mix-blend-mode: screen; animation: gl 5s ease-in-out infinite; }
+  @keyframes gl { 0%,100% { transform: translate(-18px,-6px); opacity:.9; } 50% { transform: translate(22px,4px); opacity:.6; } }
+
+  .label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 56px; }
+  .label b { font-size: 46px; font-weight: 900; color: #fff; line-height: 1.25;
+    text-shadow: 0 3px 0 rgba(120,0,0,.55), 0 0 22px rgba(0,0,0,.35); letter-spacing: .3px;
+    animation: pop 5s ease-in-out infinite; }
+  @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  @media (prefers-reduced-motion: reduce) { .b1,.b2,.b3,.gloss,.label b { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="stage" class="pos-bottom-right">
+  <div class="blob" id="blob" hidden>
+    <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter>
+        <radialGradient id="body" cx="42%" cy="34%" r="78%">
+          <stop offset="0%" id="stop-hi" stop-color="#ff7a74"/>
+          <stop offset="48%" id="stop-mid" stop-color="#ff2b2b"/>
+          <stop offset="100%" id="stop-lo" stop-color="#b40d1a"/>
+        </radialGradient>
+        <radialGradient id="shine" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g filter="url(#goo)">
+        <g fill="url(#body)">
+          <ellipse class="goo b1" cx="320" cy="150" rx="150" ry="104"/>
+          <ellipse class="goo b2" cx="248" cy="150" rx="120" ry="98"/>
+          <ellipse class="goo b3" cx="392" cy="150" rx="120" ry="98"/>
+        </g>
+      </g>
+      <g>
+        <ellipse class="gloss" cx="276" cy="104" rx="92" ry="34" fill="url(#shine)"/>
+        <ellipse class="gloss" cx="392" cy="120" rx="46" ry="16" fill="url(#shine)" style="animation-delay:-2s"/>
+      </g>
+    </svg>
+    <div class="label"><b id="label-text">رابط الدعم بالبايو</b></div>
+  </div>
+</div>
+<script>'use strict';const x111_0_0x8da5a1=x111_0_0x4b69;const $=_0x7c11b2=>document[x111_0_0x8da5a1(0x11d)](_0x7c11b2),DEFAULTS={'enabled':!![],'text':'','color':'#ff2b2b','position':x111_0_0x8da5a1(0x120),'mode':x111_0_0x8da5a1(0x115),'everyMin':0x5,'showSec':0xf},isPreview=new URLSearchParams(location['search'])[x111_0_0x8da5a1(0x125)](x111_0_0x8da5a1(0x11a))==='1';function x111_0_0x2418(){const _0x2bb133=['remove','color','type','stop-mid','min','mode','showSec','Support\x20link\x20in\x20bio','lang','bottom-left','ltr','pos-','port','hostname','test','interval','blob','stop-lo','always','max','rtl','support-config','bottom-center','preview','enabled','data','getElementById','stop-color','hidden','bottom-right','stage','classList','refresh','exec','get','localhost','parse','رابط\x20الدعم\x20بالبايو','label-text','onclose','setAttribute','top-right','text','position','everyMin','reload','ws://','includes','stop-hi'];x111_0_0x2418=function(){return _0x2bb133;};return x111_0_0x2418();}let cfg={...DEFAULTS},isAr=!![],cycleTimer=null,hideTimer=null;function x111_0_0x4b69(_0x4c00c1,_0x241851){const _0x4b6999=x111_0_0x2418();return x111_0_0x4b69=function(_0x30087e,_0x38a701){_0x30087e=_0x30087e-0x103;let _0x1fd16a=_0x4b6999[_0x30087e];return _0x1fd16a;},x111_0_0x4b69(_0x4c00c1,_0x241851);}const DEFAULT_TEXT=()=>isAr?x111_0_0x8da5a1(0x128):x111_0_0x8da5a1(0x10a);function shade(_0x52e46f,_0x55d5de){const _0x45127a=x111_0_0x8da5a1,_0x469c8c=/^#?([0-9a-f]{6})$/i[_0x45127a(0x124)](_0x52e46f||'');if(!_0x469c8c)return _0x52e46f;let _0x59364c=parseInt(_0x469c8c[0x1],0x10),_0x3fa323=_0x59364c>>0x10&0xff,_0x16f500=_0x59364c>>0x8&0xff,_0x2132f3=_0x59364c&0xff;const _0x4128fc=_0x3036eb=>Math[_0x45127a(0x116)](0x0,Math[_0x45127a(0x107)](0xff,Math['round'](_0x3036eb+(_0x55d5de>0x0?(0xff-_0x3036eb)*_0x55d5de:_0x3036eb*_0x55d5de))));return'rgb('+_0x4128fc(_0x3fa323)+','+_0x4128fc(_0x16f500)+','+_0x4128fc(_0x2132f3)+')';}function paint(){const _0x4ac382=x111_0_0x8da5a1;$(_0x4ac382(0x121))['className']=_0x4ac382(0x10e)+([_0x4ac382(0x120),_0x4ac382(0x10c),_0x4ac382(0x12c),'top-left',_0x4ac382(0x119),'top-center'][_0x4ac382(0x132)](cfg[_0x4ac382(0x12e)])?cfg['position']:_0x4ac382(0x120));const _0x4fc713=/^#[0-9a-f]{6}$/i[_0x4ac382(0x111)](cfg[_0x4ac382(0x104)]||'')?cfg[_0x4ac382(0x104)]:'#ff2b2b';$(_0x4ac382(0x133))[_0x4ac382(0x12b)]('stop-color',shade(_0x4fc713,0.4)),$(_0x4ac382(0x106))['setAttribute'](_0x4ac382(0x11e),_0x4fc713),$(_0x4ac382(0x114))['setAttribute'](_0x4ac382(0x11e),shade(_0x4fc713,-0.4)),$(_0x4ac382(0x129))['textContent']=cfg[_0x4ac382(0x12d)]?cfg[_0x4ac382(0x12d)]:DEFAULT_TEXT();}function show(){const _0x5f5d5a=x111_0_0x8da5a1;$(_0x5f5d5a(0x113))[_0x5f5d5a(0x11f)]=![],requestAnimationFrame(()=>$('blob')[_0x5f5d5a(0x122)]['add']('in'));}function hide(){const _0x829e9c=x111_0_0x8da5a1;$(_0x829e9c(0x113))[_0x829e9c(0x122)][_0x829e9c(0x103)]('in'),setTimeout(()=>{const _0x151fe3=_0x829e9c;if(!$(_0x151fe3(0x113))['classList']['contains']('in'))$(_0x151fe3(0x113))[_0x151fe3(0x11f)]=!![];},0x258);}function schedule(){const _0x52431b=x111_0_0x8da5a1;clearTimeout(cycleTimer),clearTimeout(hideTimer);if(!cfg[_0x52431b(0x11b)]&&!isPreview){hide();return;}if(isPreview||cfg[_0x52431b(0x108)]!==_0x52431b(0x112)){show();return;}const _0x74bc23=Math[_0x52431b(0x116)](0x3,Number(cfg[_0x52431b(0x109)])||0xf)*0x3e8,_0x38a17f=Math[_0x52431b(0x116)](_0x74bc23+0x7d0,Math[_0x52431b(0x116)](0x1,Number(cfg[_0x52431b(0x12f)])||0x5)*0xea60),_0x2edf18=()=>{show(),hideTimer=setTimeout(hide,_0x74bc23),cycleTimer=setTimeout(_0x2edf18,_0x38a17f);};_0x2edf18();}function apply(_0x1c602b){cfg={...DEFAULTS,..._0x1c602b||{}},paint(),schedule();}if(isPreview)apply({...DEFAULTS,'mode':'always'});addEventListener('message',_0x80a4c3=>{const _0x586710=x111_0_0x8da5a1,_0x354136=_0x80a4c3[_0x586710(0x11c)]||{};if(_0x354136['supportPreview'])apply({..._0x354136['supportPreview'],'mode':'always'});});const WS_URL=x111_0_0x8da5a1(0x131)+(location[x111_0_0x8da5a1(0x110)]||x111_0_0x8da5a1(0x126))+':'+(location[x111_0_0x8da5a1(0x10f)]||0xd80);function connect(){const _0x55810e=x111_0_0x8da5a1,_0x3dc175=new WebSocket(WS_URL);_0x3dc175['onmessage']=_0x30bbc7=>{const _0x589ba0=x111_0_0x4b69;let _0xbae35e;try{_0xbae35e=JSON[_0x589ba0(0x127)](_0x30bbc7['data']);}catch(_0xedb78b){return;}if(_0xbae35e[_0x589ba0(0x105)]===_0x589ba0(0x123))return location[_0x589ba0(0x130)]();if(_0xbae35e['type']===_0x589ba0(0x118)){if(!isPreview)apply(_0xbae35e['data']);}else _0xbae35e[_0x589ba0(0x105)]==='overlay-lang'&&(isAr=(_0xbae35e[_0x589ba0(0x10b)]||'en')==='ar',document['documentElement'][_0x589ba0(0x12b)]('dir',isAr?_0x589ba0(0x117):_0x589ba0(0x10d)),paint());},_0x3dc175[_0x55810e(0x12a)]=()=>setTimeout(connect,0x7d0),_0x3dc175['onerror']=()=>_0x3dc175['close']();}connect();</script>
+</body>
+</html>
