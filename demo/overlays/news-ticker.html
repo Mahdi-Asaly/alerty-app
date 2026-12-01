@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="_demo-ws.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Ticker</title>
+
+<style>
+  @font-face { font-family: 'Cairo'; src: url(assets/fonts/cairo-arabic.woff2) format('woff2'); font-weight: 200 1000; font-display: block;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Cairo'; src: url(assets/fonts/cairo-latin.woff2) format('woff2'); font-weight: 200 1000; font-display: block;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: transparent; }
+  body { font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  
+  #bar {
+    --h: 100vh;
+    position: fixed; inset: 0; display: flex; align-items: stretch;
+    border-radius: calc(var(--h) * .22); overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    opacity: 0; transition: opacity .45s ease;
+  }
+  #bar.on { opacity: 1; }
+  #badge {
+    flex-shrink: 0; display: none; align-items: center; gap: calc(var(--h) * .14);
+    padding: 0 calc(var(--h) * .34); background: var(--badge); color: var(--badge-ink);
+    font-weight: 900; font-size: calc(var(--h) * .40); white-space: nowrap; letter-spacing: .3px;
+  }
+  #badge.on { display: flex; }
+  #badge i { width: calc(var(--h) * .16); height: calc(var(--h) * .16); border-radius: 50%; background: currentColor; opacity: .9; }
+  #view {
+    position: relative; flex: 1; min-width: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  
+  #track {
+    position: absolute; top: 0; height: 100%; display: flex; align-items: center;
+    direction: ltr; white-space: nowrap; will-change: transform;
+  }
+  .it { font-weight: 800; font-size: calc(var(--h) * .44); line-height: 1; padding-bottom: calc(var(--h) * .03); color: var(--ink); }
+  .sep { display: inline-flex; margin: 0 calc(var(--h) * .36); }
+  
+  .sep img { height: calc(var(--h) * .52); width: calc(var(--h) * .52); border-radius: 22%; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+
+  
+  .style-news  { --bg: linear-gradient(180deg, #161a33, #0c0f22); --ink: #fff; --edge: rgba(255,255,255,.10);
+                 --badge: linear-gradient(135deg, #e0193f, #ff4a3d); --badge-ink: #fff; }
+  .style-dark  { --bg: rgba(8,8,14,.82); --ink: #f4f4f8; --edge: rgba(255,255,255,.12);
+                 --badge: linear-gradient(135deg, #ff2d6f, #ff7a3d); --badge-ink: #fff; }
+  .style-light { --bg: linear-gradient(180deg, #ffffff, #eef0f6); --ink: #14141f; --edge: rgba(0,0,0,.10);
+                 --badge: linear-gradient(135deg, #e0193f, #ff4a3d); --badge-ink: #fff; }
+  .style-gold  { --bg: linear-gradient(180deg, #17120a, #0b0905); --ink: #ffd76a; --edge: rgba(255,200,80,.28);
+                 --badge: linear-gradient(135deg, #f6c343, #e39b12); --badge-ink: #241500; }
+
+  
+  html, body { overflow: hidden !important; overflow: clip !important; }
+  ::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+</style>
+</head>
+<body>
+<div id="bar" class="style-news">
+  <div id="badge"><i></i><span id="badge-text"></span></div>
+  <div id="view"><div id="track"></div></div>
+</div>
+<script>'use strict';const x108_0_0x22b698=x108_0_0x1107;const $=_0x4a00b9=>document[x108_0_0x22b698(0x157)](_0x4a00b9),DEFAULTS={'enabled':!![],'items':[],'direction':x108_0_0x22b698(0x131),'speed':0x5a,'label':'','style':x108_0_0x22b698(0x128)};let isPreview=new URLSearchParams(location[x108_0_0x22b698(0x15c)])[x108_0_0x22b698(0x11e)]('preview')==='1';try{isPreview=isPreview||window[x108_0_0x22b698(0x13e)]!==window[x108_0_0x22b698(0x14b)];}catch(x108_0_0xea4f27){isPreview=!![];}const LOGO='assets/brand/alerty-logo.png',SAMPLE={'ar':[x108_0_0x22b698(0x154),x108_0_0x22b698(0x13a),x108_0_0x22b698(0x12a)],'en':[x108_0_0x22b698(0x12d),'Type\x20your\x20own\x20lines\x20in\x20Alerty\x20→\x20Widgets\x20→\x20News\x20Ticker','Don\x27t\x20forget\x20to\x20follow\x20❤️']},ARABIC=/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;function x108_0_0x1107(_0x53ca88,_0x52233d){const _0x110741=x108_0_0x5223();return x108_0_0x1107=function(_0x914f5,_0x54fcf8){_0x914f5=_0x914f5-0x116;let _0x3c2202=_0x110741[_0x914f5];return _0x3c2202;},x108_0_0x1107(_0x53ca88,_0x52233d);}let cfg={...DEFAULTS},lang='ar',anim=null,built='';function direction(_0x18bfc3){const _0x273bd3=x108_0_0x22b698;if(cfg[_0x273bd3(0x11f)]===_0x273bd3(0x14a)||cfg[_0x273bd3(0x11f)]==='right')return cfg[_0x273bd3(0x11f)];const _0x2f9c4f=_0x18bfc3[_0x273bd3(0x150)](_0x4b8695=>ARABIC[_0x273bd3(0x145)](_0x4b8695))['length'];return _0x18bfc3[_0x273bd3(0x155)]&&_0x2f9c4f*0x2>=_0x18bfc3[_0x273bd3(0x155)]?_0x273bd3(0x135):'left';}function lines(){const _0x349992=x108_0_0x22b698,_0xbd1a08=(cfg['items']||[])[_0x349992(0x150)](_0x1acf09=>String(_0x1acf09)[_0x349992(0x153)]());return _0xbd1a08['length']?_0xbd1a08:isPreview?SAMPLE[lang]:[];}function unit(_0x175d64){const _0x27489a=x108_0_0x22b698,_0x1b36a6=document[_0x27489a(0x13d)]();for(const _0x5cae40 of _0x175d64){const _0x479bc8=document[_0x27489a(0x136)](_0x27489a(0x15b));_0x479bc8[_0x27489a(0x159)]='it',_0x479bc8[_0x27489a(0x149)]='auto',_0x479bc8['textContent']=_0x5cae40;const _0x508712=document[_0x27489a(0x136)]('span');_0x508712[_0x27489a(0x159)]=_0x27489a(0x12c);const _0x64920b=document['createElement'](_0x27489a(0x137));_0x64920b[_0x27489a(0x138)]=LOGO,_0x64920b[_0x27489a(0x156)]='',_0x508712[_0x27489a(0x14f)](_0x64920b),_0x1b36a6[_0x27489a(0x116)](_0x479bc8,_0x508712);}return _0x1b36a6;}function x108_0_0x5223(){const _0x35d5cd=['append','px)','badge','rtl','style','cancel','parse','\x20off','get','direction','ltr','setAttribute','includes','fonts','linear','observe','ready','max','news','textContent','لا\x20تنسوا\x20المتابعة\x20❤️','classList','sep','Welcome\x20to\x20the\x20live','enabled','bar','clientWidth','auto','overlay-lang','localhost','reverse','right','createElement','img','src','onerror','اكتب\x20أخبارك\x20هنا\x20من\x20Alerty\x20←\x20الودجتات\x20←\x20شريط\x20الأخبار','type','translateX(','createDocumentFragment','self','news-ticker','port','toggle','ceil','dark','data','test','track','view','documentElement','dir','left','top','slice','label','translateX(0)','appendChild','filter','refresh','style-','trim','أهلاً\x20بكم\x20في\x20البث\x20المباشر','length','alt','getElementById','stringify','className','badge-text','span','search','onmessage','reload','clientHeight','lang'];x108_0_0x5223=function(){return _0x35d5cd;};return x108_0_0x5223();}function build(){const _0x56019=x108_0_0x22b698,_0x51e45f=lines(),_0x33a93f=$(_0x56019(0x12f)),_0x3a773c=$(_0x56019(0x146)),_0x33fbf6=$('view');_0x33a93f[_0x56019(0x159)]=_0x56019(0x152)+([_0x56019(0x128),_0x56019(0x143),'light','gold'][_0x56019(0x122)](cfg['style'])?cfg[_0x56019(0x11a)]:_0x56019(0x128))+(cfg[_0x56019(0x12e)]!==![]||isPreview?'':_0x56019(0x11d));const _0x1b26df=String(cfg[_0x56019(0x14d)]||'')['trim']();$(_0x56019(0x15a))[_0x56019(0x129)]=_0x1b26df,$(_0x56019(0x118))[_0x56019(0x12b)]['toggle']('on',!!_0x1b26df);const _0x12d72e=(cfg[_0x56019(0x12e)]!==![]||isPreview)&&_0x51e45f[_0x56019(0x155)]>0x0;anim&&(anim[_0x56019(0x11b)](),anim=null);_0x3a773c[_0x56019(0x129)]='',_0x33a93f[_0x56019(0x12b)][_0x56019(0x141)]('on',_0x12d72e);if(!_0x12d72e)return;const _0x144e8f=direction(_0x51e45f),_0x3e0a86=_0x144e8f===_0x56019(0x135)?_0x51e45f[_0x56019(0x14c)]()[_0x56019(0x134)]():_0x51e45f;_0x3a773c['appendChild'](unit(_0x3e0a86));const _0x5e6563=_0x3a773c['scrollWidth'],_0x258fa6=_0x33fbf6[_0x56019(0x130)];if(!_0x5e6563||!_0x258fa6)return;const _0x3c4c89=Math[_0x56019(0x127)](0x2,Math[_0x56019(0x142)](_0x258fa6/_0x5e6563)+0x1);for(let _0x15066b=0x1;_0x15066b<_0x3c4c89;_0x15066b++)_0x3a773c['appendChild'](unit(_0x3e0a86));_0x3a773c[_0x56019(0x11a)][_0x56019(0x14a)]=_0x144e8f===_0x56019(0x14a)?'0':_0x56019(0x131),_0x3a773c['style']['right']=_0x144e8f===_0x56019(0x135)?'0':_0x56019(0x131);const _0x5ae85a=Math[_0x56019(0x127)](0x14,Number(cfg['speed'])||0x5a)*(_0x33fbf6[_0x56019(0x15f)]/0x48),_0x4182c4=_0x144e8f===_0x56019(0x14a)?-_0x5e6563:_0x5e6563;anim=_0x3a773c['animate']([{'transform':_0x56019(0x14e)},{'transform':_0x56019(0x13c)+_0x4182c4+_0x56019(0x117)}],{'duration':_0x5e6563/_0x5ae85a*0x3e8,'iterations':Infinity,'easing':_0x56019(0x124)});}function apply(_0x49af96){const _0x45d06b=x108_0_0x22b698;cfg={...DEFAULTS,..._0x49af96||{}};const _0x110845=JSON[_0x45d06b(0x158)]([cfg,lang]);if(_0x110845===built)return;built=_0x110845,build();}function relayout(){built='',apply(cfg);}if(document['fonts'])document[x108_0_0x22b698(0x123)][x108_0_0x22b698(0x126)]['then'](relayout);new ResizeObserver(()=>relayout())[x108_0_0x22b698(0x125)]($(x108_0_0x22b698(0x147))),apply(cfg);const WS_URL='ws://'+(location['hostname']||x108_0_0x22b698(0x133))+':'+(location[x108_0_0x22b698(0x140)]||0xd80);function connect(){const _0x428781=x108_0_0x22b698,_0xf5971b=new WebSocket(WS_URL);_0xf5971b[_0x428781(0x15d)]=_0x21bf17=>{const _0x34b9bc=_0x428781;let _0x1dc847;try{_0x1dc847=JSON[_0x34b9bc(0x11c)](_0x21bf17['data']);}catch(_0x4a0c73){return;}if(_0x1dc847[_0x34b9bc(0x13b)]===_0x34b9bc(0x151))return location[_0x34b9bc(0x15e)]();if(_0x1dc847[_0x34b9bc(0x13b)]===_0x34b9bc(0x13f))apply(_0x1dc847[_0x34b9bc(0x144)]);else _0x1dc847[_0x34b9bc(0x13b)]===_0x34b9bc(0x132)&&(lang=(_0x1dc847[_0x34b9bc(0x160)]||'ar')==='en'?'en':'ar',document['documentElement'][_0x34b9bc(0x121)](_0x34b9bc(0x149),lang==='ar'?_0x34b9bc(0x119):_0x34b9bc(0x120)),document[_0x34b9bc(0x148)][_0x34b9bc(0x160)]=lang,relayout());},_0xf5971b['onclose']=()=>setTimeout(connect,0x7d0),_0xf5971b[_0x428781(0x139)]=()=>_0xf5971b['close']();}connect();</script>
+<div id="reset-btn" onclick="location.reload()" title="Reset widget" style="position:fixed;bottom:6px;right:6px;width:24px;height:24px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;line-height:1;color:#fff;opacity:0;transition:opacity .2s;z-index:9999;" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0'">&#x27F3;</div>
+</body>
+</html>
