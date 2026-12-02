@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>function x190_0_0x22a8(){const _0x3a27e5=['dataset','skin','dark','glacier','test','appTheme','getItem','light','theme','documentElement'];x190_0_0x22a8=function(){return _0x3a27e5;};return x190_0_0x22a8();}function x190_0_0x3b1e(_0x185deb,_0x22a852){const _0x3b1e3e=x190_0_0x22a8();return x190_0_0x3b1e=function(_0x574139,_0x56912f){_0x574139=_0x574139-0x16f;let _0x2ae69b=_0x3b1e3e[_0x574139];return _0x2ae69b;},x190_0_0x3b1e(_0x185deb,_0x22a852);}const x190_0_0x3a2ff2=x190_0_0x3b1e;try{const t=localStorage[x190_0_0x3a2ff2(0x175)](x190_0_0x3a2ff2(0x174)),d=document[x190_0_0x3a2ff2(0x178)][x190_0_0x3a2ff2(0x16f)];if(t==='glacier')d[x190_0_0x3a2ff2(0x177)]=x190_0_0x3a2ff2(0x176),d[x190_0_0x3a2ff2(0x170)]=x190_0_0x3a2ff2(0x172);else{if(t&&t!==x190_0_0x3a2ff2(0x171)&&/^[a-z]+$/[x190_0_0x3a2ff2(0x173)](t))d[x190_0_0x3a2ff2(0x177)]=t;}}catch(x190_0_0x284978){}</script>
+  <script>const x190_0_0x1c580c=x190_0_0x4021;function x190_0_0x4021(_0x2c206c,_0x5dd3d4){const _0x4021b2=x190_0_0x5dd3();return x190_0_0x4021=function(_0x45031c,_0x2b5d39){_0x45031c=_0x45031c-0x1d7;let _0x15a806=_0x4021b2[_0x45031c];return _0x15a806;},x190_0_0x4021(_0x2c206c,_0x5dd3d4);}try{const t=localStorage[x190_0_0x1c580c(0x1d8)](x190_0_0x1c580c(0x1dc)),d=document[x190_0_0x1c580c(0x1da)][x190_0_0x1c580c(0x1dd)];if(t===x190_0_0x1c580c(0x1d7))d[x190_0_0x1c580c(0x1db)]=x190_0_0x1c580c(0x1de),d[x190_0_0x1c580c(0x1df)]=x190_0_0x1c580c(0x1d7);else{if(t&&t!=='dark'&&/^[a-z]+$/[x190_0_0x1c580c(0x1d9)](t))d['theme']=t;}}catch(x190_0_0x2af255){}function x190_0_0x5dd3(){const _0x17761b=['glacier','getItem','test','documentElement','theme','appTheme','dataset','light','skin'];x190_0_0x5dd3=function(){return _0x17761b;};return x190_0_0x5dd3();}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -220,6 +220,8 @@
   <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M4 14h6v6" /><path d="M20 10h-6V4" /><path d="m14 10 7-7" /><path d="m3 21 7-7" /></symbol>
   <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
   <symbol id="icon-bar-chart" viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+  <symbol id="icon-win-min" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="icon-win-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" /></symbol>
 </svg>
   <div class="titlebar">
     <span class="app-title"><span class="title-dot"></span>Alerty</span>
@@ -242,6 +244,27 @@
         <button class="theme-opt" data-theme-id="glacier"   role="option"><span class="theme-sw" data-sw="glacier"></span>Glacier</button>
       </div>
     </div>
+    
+    <div class="theme-wrap see-wrap" id="see-wrap" hidden>
+      <button id="see-btn" class="theme-toggle-btn see-btn" aria-expanded="false" aria-haspopup="true">
+        <svg class="icon"><use href="#icon-contrast"></use></svg>
+      </button>
+      <div class="theme-menu see-menu" id="see-menu" hidden role="dialog" aria-labelledby="see-title">
+        <label class="mod-tog see-row">
+          <span><b id="see-title">See-through window</b><small>Only the background fades — words and buttons stay solid.</small></span>
+          <span class="toggle-switch"><input type="checkbox" id="see-on" /><span class="toggle-slider"></span></span>
+        </label>
+        <label class="see-row see-amount" id="see-amount">
+          <span class="see-lbl">Background</span>
+          <input type="range" min="0" max="100" step="1" id="see-bg" />
+          <output id="see-bg-val" for="see-bg"></output>
+        </label>
+        <label class="mod-tog see-row">
+          <span><b>Keep on top</b><small>Stays above other windows, like over TikTok LIVE Studio.</small></span>
+          <span class="toggle-switch"><input type="checkbox" id="see-top" /><span class="toggle-slider"></span></span>
+        </label>
+      </div>
+    </div>
     <div class="lang-toggle app-lang-toggle" id="app-lang-toggle">
       <button class="lang-btn" data-applang="en">EN</button>
       <button class="lang-btn" data-applang="ar">عربي</button>
@@ -259,7 +282,14 @@
       <div id="status-dot" class="status-dot offline"></div>
       <span id="status-label" class="status-label">Offline</span>
     </div>
+    
+    <div class="win-ctrls" id="win-ctrls" hidden>
+      <button class="win-ctrl" data-win="minimize"><svg class="icon"><use href="#icon-win-min"></use></svg></button>
+      <button class="win-ctrl" data-win="fill"><svg class="icon"><use href="#icon-win-max"></use></svg></button>
+      <button class="win-ctrl win-close" data-win="close"><svg class="icon"><use href="#icon-x"></use></svg></button>
+    </div>
   </div>
+  <div class="win-grip" id="win-grip" hidden></div>
   
   <div id="license-gate" class="connect-panel hidden">
     <div class="connect-card">
@@ -3600,7 +3630,7 @@
       </div>
     </div>
   </div>
-  <script>function x190_1_0x29fb(_0x19b58a,_0x49a206){var _0x29fbdf=x190_1_0x49a2();return x190_1_0x29fb=function(_0x2d9179,_0x303166){_0x2d9179=_0x2d9179-0xaf;var _0x7b7a76=_0x29fbdf[_0x2d9179];return _0x7b7a76;},x190_1_0x29fb(_0x19b58a,_0x49a206);}(function(){var _0xdd4e33=x190_1_0x29fb,_0x51f7db=null;function _0x2898af(_0x5c5f68){var _0x191da7=x190_1_0x29fb,_0x39a38b=_0x5c5f68[_0x191da7(0xbb)](_0x191da7(0xb7)),_0x486211=document[_0x191da7(0xb0)](_0x39a38b);if(!_0x486211)return;var _0x43b7be=parseFloat(_0x486211['value'])||0x0,_0x3af50f=parseFloat(_0x5c5f68[_0x191da7(0xbb)](_0x191da7(0xb8)))||0x0,_0x4ad2cf=_0x5c5f68['getAttribute']('data-min')!==null?parseFloat(_0x5c5f68[_0x191da7(0xbb)](_0x191da7(0xb6))):-0x270f,_0x17db0f=_0x5c5f68[_0x191da7(0xbb)](_0x191da7(0xbd))!==null?parseFloat(_0x5c5f68['getAttribute'](_0x191da7(0xbd))):0x270f;_0x486211['value']=Math[_0x191da7(0xaf)](_0x4ad2cf,Math[_0x191da7(0xbc)](_0x17db0f,_0x43b7be+_0x3af50f)),_0x486211['dispatchEvent'](new Event(_0x191da7(0xb3),{'bubbles':!![]}));}function _0x29c7a8(){clearTimeout(_0x51f7db),clearInterval(_0x51f7db),_0x51f7db=null;}document['addEventListener'](_0xdd4e33(0xba),function(_0x47c6f9){var _0x37416c=_0xdd4e33,_0x499fed=_0x47c6f9[_0x37416c(0xb9)][_0x37416c(0xb5)](_0x37416c(0xbe));if(!_0x499fed)return;_0x47c6f9['preventDefault'](),_0x2898af(_0x499fed),_0x51f7db=setTimeout(function(){_0x51f7db=setInterval(function(){_0x2898af(_0x499fed);},0x4b);},0x17c);}),document[_0xdd4e33(0xb1)](_0xdd4e33(0xb4),_0x29c7a8),document[_0xdd4e33(0xb1)](_0xdd4e33(0xb2),_0x29c7a8);}());function x190_1_0x49a2(){var _0x1cc371=['max','getElementById','addEventListener','mouseleave','input','mouseup','closest','data-min','data-target','data-step','target','mousedown','getAttribute','min','data-max','.stepper-btn[data-target]'];x190_1_0x49a2=function(){return _0x1cc371;};return x190_1_0x49a2();}</script>
+  <script>(function(){var _0x1c86b6=x190_1_0x2d5a,_0x3179be=null;function _0x74fd84(_0x3c63b8){var _0x3a6122=x190_1_0x2d5a,_0xf92e11=_0x3c63b8['getAttribute'](_0x3a6122(0x1be)),_0x4d1301=document[_0x3a6122(0x1b1)](_0xf92e11);if(!_0x4d1301)return;var _0x5a53ed=parseFloat(_0x4d1301['value'])||0x0,_0x34348b=parseFloat(_0x3c63b8['getAttribute']('data-step'))||0x0,_0x43d749=_0x3c63b8['getAttribute']('data-min')!==null?parseFloat(_0x3c63b8[_0x3a6122(0x1b4)](_0x3a6122(0x1bc))):-0x270f,_0x137b98=_0x3c63b8[_0x3a6122(0x1b4)]('data-max')!==null?parseFloat(_0x3c63b8[_0x3a6122(0x1b4)](_0x3a6122(0x1ba))):0x270f;_0x4d1301[_0x3a6122(0x1b5)]=Math[_0x3a6122(0x1bf)](_0x43d749,Math[_0x3a6122(0x1b9)](_0x137b98,_0x5a53ed+_0x34348b)),_0x4d1301['dispatchEvent'](new Event('input',{'bubbles':!![]}));}function _0x4663d7(){clearTimeout(_0x3179be),clearInterval(_0x3179be),_0x3179be=null;}document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b6),function(_0x5496a9){var _0x5bb4a3=_0x1c86b6,_0x768445=_0x5496a9['target'][_0x5bb4a3(0x1bd)](_0x5bb4a3(0x1b3));if(!_0x768445)return;_0x5496a9[_0x5bb4a3(0x1bb)](),_0x74fd84(_0x768445),_0x3179be=setTimeout(function(){_0x3179be=setInterval(function(){_0x74fd84(_0x768445);},0x4b);},0x17c);}),document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b8),_0x4663d7),document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b7),_0x4663d7);}());function x190_1_0x2d5a(_0x375b38,_0x479107){var _0x2d5a0e=x190_1_0x4791();return x190_1_0x2d5a=function(_0x15ed69,_0x255862){_0x15ed69=_0x15ed69-0x1b1;var _0x17efad=_0x2d5a0e[_0x15ed69];return _0x17efad;},x190_1_0x2d5a(_0x375b38,_0x479107);}function x190_1_0x4791(){var _0x329f7c=['getElementById','addEventListener','.stepper-btn[data-target]','getAttribute','value','mousedown','mouseleave','mouseup','min','data-max','preventDefault','data-min','closest','data-target','max'];x190_1_0x4791=function(){return _0x329f7c;};return x190_1_0x4791();}</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>
