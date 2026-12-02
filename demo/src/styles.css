@@ -4662,6 +4662,8 @@ html[dir="rtl"] .pts-notes { padding: 0 18px 0 0; }
 
 @keyframes chatArrive { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 .chat-feed .chat-item { animation: chatArrive .16s ease-out backwards !important; }
+
+.chat-feed .chat-item.no-arrive { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .chat-feed .chat-item { animation: none !important; }
 }
@@ -7931,6 +7933,16 @@ html[dir="rtl"] .side-toggle .icon { transform: scaleX(-1); }
 @container feedpane (max-width: 300px) {
   .chat-feed .chat-item.chat-event .chat-msg { flex-shrink: 1; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; }
   .chat-feed .chat-item.chat-event > .chat-time { display: none; }
+  
+  .chat-feed .chat-item.chat-join .join-msg { padding-inline-end: .15em; }
+}
+
+@container feedpane (max-width: 360px) {
+  .chat-feed[data-size="xl"] { --chat-text: 25px; --chat-name: 23px; --chat-avatar: 56px; --chat-pad: 7px 14px; }
+}
+@container feedpane (max-width: 280px) {
+  .chat-feed[data-size="xl"], .chat-feed[data-size="l"], .chat-feed[data-size="m"] { --chat-text: 17px; --chat-name: 16px; --chat-avatar: 34px; --chat-pad: 6px 11px; }
+  .chat-feed .chat-item:not(.chat-event) > .chat-time { display: none; }
 }
 
 
