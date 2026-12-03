@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>const x190_0_0x1c580c=x190_0_0x4021;function x190_0_0x4021(_0x2c206c,_0x5dd3d4){const _0x4021b2=x190_0_0x5dd3();return x190_0_0x4021=function(_0x45031c,_0x2b5d39){_0x45031c=_0x45031c-0x1d7;let _0x15a806=_0x4021b2[_0x45031c];return _0x15a806;},x190_0_0x4021(_0x2c206c,_0x5dd3d4);}try{const t=localStorage[x190_0_0x1c580c(0x1d8)](x190_0_0x1c580c(0x1dc)),d=document[x190_0_0x1c580c(0x1da)][x190_0_0x1c580c(0x1dd)];if(t===x190_0_0x1c580c(0x1d7))d[x190_0_0x1c580c(0x1db)]=x190_0_0x1c580c(0x1de),d[x190_0_0x1c580c(0x1df)]=x190_0_0x1c580c(0x1d7);else{if(t&&t!=='dark'&&/^[a-z]+$/[x190_0_0x1c580c(0x1d9)](t))d['theme']=t;}}catch(x190_0_0x2af255){}function x190_0_0x5dd3(){const _0x17761b=['glacier','getItem','test','documentElement','theme','appTheme','dataset','light','skin'];x190_0_0x5dd3=function(){return _0x17761b;};return x190_0_0x5dd3();}</script>
+  <script>const x191_0_0x5f4d70=x191_0_0x5e79;function x191_0_0x4e76(){const _0x17c779=['light','theme','dataset','dark','glacier','getItem','skin'];x191_0_0x4e76=function(){return _0x17c779;};return x191_0_0x4e76();}function x191_0_0x5e79(_0x299654,_0x4e76ab){const _0x5e798d=x191_0_0x4e76();return x191_0_0x5e79=function(_0x11e027,_0x3c7ab4){_0x11e027=_0x11e027-0x139;let _0x30de16=_0x5e798d[_0x11e027];return _0x30de16;},x191_0_0x5e79(_0x299654,_0x4e76ab);}try{const t=localStorage[x191_0_0x5f4d70(0x13e)]('appTheme'),d=document['documentElement'][x191_0_0x5f4d70(0x13b)];if(t===x191_0_0x5f4d70(0x13d))d['theme']=x191_0_0x5f4d70(0x139),d[x191_0_0x5f4d70(0x13f)]=x191_0_0x5f4d70(0x13d);else{if(t&&t!==x191_0_0x5f4d70(0x13c)&&/^[a-z]+$/['test'](t))d[x191_0_0x5f4d70(0x13a)]=t;}}catch(x191_0_0xd1c15c){}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -1051,186 +1051,323 @@
       <div class="panel">
         <div class="panel-header" data-help="notifications">
           <span class="panel-title"><svg class="icon panel-icon"><use href="#icon-bell-ring"></use></svg> Notifications</span>
-          <span class="panel-sub">Turn alerts on or off, per type or all at once</span>
+          <span class="panel-sub">Alerts fire or stay quiet · widgets show or hide on your stream</span>
         </div>
         <div class="notif-list">
           <div class="notif-row notif-row-master">
             <div class="notif-row-icon notif-icon-master"><svg class="icon"><use href="#icon-bell-ring"></use></svg></div>
             <div class="notif-row-text">
               <div class="notif-row-title">All Notifications</div>
-              <div class="notif-row-desc">Master switch — turns every alert below on or off at once</div>
+              <div class="notif-row-desc">Master switch — every alert and widget below, on or off at once</div>
             </div>
+            <span class="notif-count" id="notif-count"></span>
             <label class="toggle-switch"><input type="checkbox" id="notif-global" checked/><span class="toggle-slider"></span></label>
           </div>
-          <div class="notif-divider"></div>
-          <div class="notif-row" data-cat="gift">
-            <div class="notif-row-icon notif-icon-gift"><svg class="icon"><use href="#icon-gift"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Donation Alerts</div>
-              <div class="notif-row-desc">Gift and coin-threshold alerts</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="gift" min="0" max="1" step="0.05" value="1"/>
-                <span class="notif-vol-label" data-cat="gift">100%</span>
-                <button class="notif-vol-test" data-cat="gift" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+          <div class="notif-tools">
+            <label class="notif-search"><svg class="icon"><use href="#icon-search"></use></svg><input type="search" id="notif-search" placeholder="Search alerts and widgets…" autocomplete="off" spellcheck="false"/></label>
+          </div>
+          <section class="notif-sec" data-sec="alerts">
+            <div class="notif-sec-head">
+              <div class="notif-sec-titles">
+                <div class="notif-sec-title">Alerts &amp; sounds</div>
+                <div class="notif-sec-sub">Pop-ups on your stream. Off = the alert never fires.</div>
+              </div>
+              <span class="notif-sec-count"></span>
+              <div class="notif-sec-acts">
+                <button type="button" class="notif-sec-btn" data-all="on">All on</button>
+                <button type="button" class="notif-sec-btn" data-all="off">All off</button>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="gift" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="join">
-            <div class="notif-row-icon notif-icon-join"><svg class="icon"><use href="#icon-star"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Join Alerts</div>
-              <div class="notif-row-desc">Someone joins after redeeming with points, or a top-ranked viewer joins</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="join" min="0" max="1" step="0.05" value="1"/>
-                <span class="notif-vol-label" data-cat="join">100%</span>
-                <button class="notif-vol-test" data-cat="join" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+            <div class="notif-sec-body">
+            <div class="notif-row" data-cat="gift">
+              <div class="notif-row-icon notif-icon-gift"><svg class="icon"><use href="#icon-gift"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Donation Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Gift and coin-threshold alerts</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="gift" min="0" max="1" step="0.05" value="1"/>
+                  <span class="notif-vol-label" data-cat="gift">100%</span>
+                  <button class="notif-vol-test" data-cat="gift" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="gift" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="join">
+              <div class="notif-row-icon notif-icon-join"><svg class="icon"><use href="#icon-star"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Join Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Someone joins after redeeming with points, or a top-ranked viewer joins</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="join" min="0" max="1" step="0.05" value="1"/>
+                  <span class="notif-vol-label" data-cat="join">100%</span>
+                  <button class="notif-vol-test" data-cat="join" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="join" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="adminJoin">
+              <div class="notif-row-icon notif-icon-admin"><svg class="icon"><use href="#icon-crown"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Admin Join Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Fires when a moderator/admin joins the live</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="adminJoin" min="0" max="1" step="0.05" value="1"/>
+                  <span class="notif-vol-label" data-cat="adminJoin">100%</span>
+                  <button class="notif-vol-test" data-cat="adminJoin" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="adminJoin" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="follow">
+              <div class="notif-row-icon notif-icon-follow"><svg class="icon"><use href="#icon-user-plus"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Follow Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Fires when someone follows you</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="follow" min="0" max="1" step="0.05" value="1"/>
+                  <span class="notif-vol-label" data-cat="follow">100%</span>
+                  <button class="notif-vol-test" data-cat="follow" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="follow" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="like">
+              <div class="notif-row-icon notif-icon-like"><svg class="icon"><use href="#icon-heart"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Likes Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Fires on like-count milestones</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="like" min="0" max="1" step="0.05" value="1"/>
+                  <span class="notif-vol-label" data-cat="like">100%</span>
+                  <button class="notif-vol-test" data-cat="like" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="like" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="feelings">
+              <div class="notif-row-icon notif-icon-feelings">🎭</div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Feelings</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">Chat keyword/emoji reactions (lol, 😭, etc.) on the Feelings widget</div>
+                <div class="notif-row-vol">
+                  <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
+                  <input type="range" class="notif-vol-slider" data-cat="feelings" min="0" max="1" step="0.05" value="0.9"/>
+                  <span class="notif-vol-label" data-cat="feelings">90%</span>
+                  <button class="notif-vol-test" data-cat="feelings" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+                </div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="feelings" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="redeem">
+              <div class="notif-row-icon notif-icon-gift"><svg class="icon"><use href="#icon-ticket"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Redemption Alerts</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">When a viewer spends points with redeem! or msg!</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="redeem" checked/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="notif-row" data-cat="pointsCommand">
+              <div class="notif-row-icon notif-icon-join"><svg class="icon"><use href="#icon-terminal"></use></svg></div>
+              <div class="notif-row-text">
+                <div class="notif-row-title"><span>Points Command Replies</span><span class="notif-state">Off</span></div>
+                <div class="notif-row-desc">The on-screen card when someone types points!, rank! or top!</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="pointsCommand" checked/><span class="toggle-slider"></span></label>
+            </div>
+            </div>
+          </section>
+          <section class="notif-sec" data-sec="widgets">
+            <div class="notif-sec-head">
+              <div class="notif-sec-titles">
+                <div class="notif-sec-title">On-screen widgets</div>
+                <div class="notif-sec-sub">Off hides the widget on your stream, on shows it again — no need to touch OBS or Streamlabs.</div>
+              </div>
+              <span class="notif-sec-count"></span>
+              <div class="notif-sec-acts">
+                <button type="button" class="notif-sec-btn" data-all="on">All on</button>
+                <button type="button" class="notif-sec-btn" data-all="off">All off</button>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="join" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="adminJoin">
-            <div class="notif-row-icon notif-icon-admin"><svg class="icon"><use href="#icon-crown"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Admin Join Alerts</div>
-              <div class="notif-row-desc">Fires when a moderator/admin joins the live</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="adminJoin" min="0" max="1" step="0.05" value="1"/>
-                <span class="notif-vol-label" data-cat="adminJoin">100%</span>
-                <button class="notif-vol-test" data-cat="adminJoin" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+            <div class="notif-sec-body">
+            <div class="notif-group">
+              <div class="notif-group-title">Leaderboards &amp; counters</div>
+              <div class="notif-grid">
+                <div class="notif-row notif-row-compact" data-cat="topGifters">
+                  <div class="notif-row-icon notif-ic-gold"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Top Gifters</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Gift leaderboard on the Top 3 podium</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="topGifters" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="topLikers">
+                  <div class="notif-row-icon notif-ic-red"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Top Likers</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Like leaderboard on the Top 3 podium</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="topLikers" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="highestGift">
+                  <div class="notif-row-icon notif-ic-pink"><svg class="icon"><use href="#icon-gift"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Biggest Gift</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">The biggest gift of this live</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="highestGift" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="highestGiftEver">
+                  <div class="notif-row-icon notif-ic-gold"><svg class="icon"><use href="#icon-crown"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Biggest Gift Ever</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Your all-time gift record</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="highestGiftEver" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="viewers">
+                  <div class="notif-row-icon notif-ic-blue"><svg class="icon"><use href="#icon-eye"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Viewer Count</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">How many are watching right now</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="viewers" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="coins">
+                  <div class="notif-row-icon notif-ic-amber"><svg class="icon"><use href="#icon-zap"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Coins</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Coins received this live</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="coins" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="ticker">
+                  <div class="notif-row-icon notif-ic-orange"><svg class="icon"><use href="#icon-history"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Recent Gifters</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">A rolling line of the latest gifts</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="ticker" checked/><span class="toggle-slider"></span></label>
+                </div>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="adminJoin" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="follow">
-            <div class="notif-row-icon notif-icon-follow"><svg class="icon"><use href="#icon-user-plus"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Follow Alerts</div>
-              <div class="notif-row-desc">Fires when someone follows you</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="follow" min="0" max="1" step="0.05" value="1"/>
-                <span class="notif-vol-label" data-cat="follow">100%</span>
-                <button class="notif-vol-test" data-cat="follow" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+            <div class="notif-group">
+              <div class="notif-group-title">Goals</div>
+              <div class="notif-grid">
+                <div class="notif-row notif-row-compact" data-cat="goals">
+                  <div class="notif-row-icon notif-ic-green"><svg class="icon"><use href="#icon-target"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Goal Bars</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Follow / Like / Heart / Gift progress bars</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="goals" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="likeGoal">
+                  <div class="notif-row-icon notif-ic-red"><svg class="icon"><use href="#icon-heart"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Like Goal Badge</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">The round like-goal badge</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="likeGoal" checked/><span class="toggle-slider"></span></label>
+                </div>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="follow" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="like">
-            <div class="notif-row-icon notif-icon-like"><svg class="icon"><use href="#icon-heart"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Likes Alerts</div>
-              <div class="notif-row-desc">Fires on like-count milestones</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="like" min="0" max="1" step="0.05" value="1"/>
-                <span class="notif-vol-label" data-cat="like">100%</span>
-                <button class="notif-vol-test" data-cat="like" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+            <div class="notif-group">
+              <div class="notif-group-title">Latest events</div>
+              <div class="notif-grid">
+                <div class="notif-row notif-row-compact" data-cat="lastEvent">
+                  <div class="notif-row-icon notif-ic-purple"><svg class="icon"><use href="#icon-sparkles"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Last Event</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Latest follow, gift, share or join</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="lastEvent" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="lastLike">
+                  <div class="notif-row-icon notif-ic-pink"><svg class="icon"><use href="#icon-user-check"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Last Liker</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">The last viewer who liked, with their picture</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="lastLike" checked/><span class="toggle-slider"></span></label>
+                </div>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="like" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="feelings">
-            <div class="notif-row-icon notif-icon-feelings">🎭</div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Feelings</div>
-              <div class="notif-row-desc">Chat keyword/emoji reactions (lol, 😭, etc.) on the Feelings widget</div>
-              <div class="notif-row-vol">
-                <button type="button" class="vol-btn" data-vol-mute aria-label="Mute"><svg class="icon"><use href="#icon-volume-2"></use></svg></button>
-                <input type="range" class="notif-vol-slider" data-cat="feelings" min="0" max="1" step="0.05" value="0.9"/>
-                <span class="notif-vol-label" data-cat="feelings">90%</span>
-                <button class="notif-vol-test" data-cat="feelings" title="Test sound"><svg class="icon"><use href="#icon-play"></use></svg></button>
+            <div class="notif-group">
+              <div class="notif-group-title">Chat &amp; games</div>
+              <div class="notif-grid">
+                <div class="notif-row notif-row-compact" data-cat="chatDock">
+                  <div class="notif-row-icon notif-ic-blue"><svg class="icon"><use href="#icon-message-circle"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Chat Dock</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">The rolling recent-messages overlay</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="chatDock" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="prediction">
+                  <div class="notif-row-icon notif-ic-purple"><svg class="icon"><use href="#icon-vote"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Prediction Vote</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Yes/No betting overlay + chat vote reminders</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="prediction" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="giftBattle">
+                  <div class="notif-row-icon notif-ic-orange"><svg class="icon"><use href="#icon-swords"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Gift VS Battle</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Two teams, gifts decide the winner</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="giftBattle" checked/><span class="toggle-slider"></span></label>
+                </div>
               </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="feelings" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-divider"></div>
-          <div class="notif-row" data-cat="chatDock">
-            <div class="notif-row-icon notif-icon-chatdock"><svg class="icon"><use href="#icon-message-circle"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Chat Dock</div>
-              <div class="notif-row-desc">The rolling recent-messages overlay</div>
+            <div class="notif-group">
+              <div class="notif-group-title">Social &amp; music</div>
+              <div class="notif-grid">
+                <div class="notif-row notif-row-compact" data-cat="social">
+                  <div class="notif-row-icon notif-ic-teal"><svg class="icon"><use href="#icon-users"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Social Media</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Your handles + app-promo rotation</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="social" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="support">
+                  <div class="notif-row-icon notif-ic-green"><svg class="icon"><use href="#icon-link-2"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>Support Link</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Your tip / follow link card</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="support" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="newsTicker">
+                  <div class="notif-row-icon notif-ic-red"><svg class="icon"><use href="#icon-radio-tower"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>News Ticker</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">The scrolling news crawl (Broadcast)</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="newsTicker" checked/><span class="toggle-slider"></span></label>
+                </div>
+                <div class="notif-row notif-row-compact" data-cat="youtubePlayer">
+                  <div class="notif-row-icon notif-ic-red"><svg class="icon"><use href="#icon-music"></use></svg></div>
+                  <div class="notif-row-text">
+                    <div class="notif-row-title"><span>YouTube Player</span><span class="notif-state">Hidden</span></div>
+                    <div class="notif-row-desc">Songs an admin starts with play! in chat</div>
+                  </div>
+                  <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="youtubePlayer" checked/><span class="toggle-slider"></span></label>
+                </div>
+              </div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="chatDock" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="topLikers">
-            <div class="notif-row-icon notif-icon-toplikers"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Top Likers</div>
-              <div class="notif-row-desc">Live like-leaderboard widget updates</div>
             </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="topLikers" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="topGifters">
-            <div class="notif-row-icon notif-icon-topgifters"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Top Gifters</div>
-              <div class="notif-row-desc">Live gift-leaderboard widget updates</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="topGifters" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="viewers">
-            <div class="notif-row-icon notif-icon-toplikers"><svg class="icon"><use href="#icon-users"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Viewer Count</div>
-              <div class="notif-row-desc">Live viewer-count widget updates</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="viewers" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="goals">
-            <div class="notif-row-icon notif-icon-goals"><svg class="icon"><use href="#icon-target"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Goal Bars</div>
-              <div class="notif-row-desc">Follow / Like / Heart / Gift progress-bar widgets</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="goals" checked/><span class="toggle-slider"></span></label>
-          </div>
-          
-          <div class="notif-row" data-cat="pointsCommand">
-            <div class="notif-row-icon notif-icon-join"><svg class="icon"><use href="#icon-terminal"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Points Command Replies</div>
-              <div class="notif-row-desc">The on-screen card when someone types points!, rank! or top!</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="pointsCommand" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="redeem">
-            <div class="notif-row-icon notif-icon-gift"><svg class="icon"><use href="#icon-ticket"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Redemption Alerts</div>
-              <div class="notif-row-desc">When a viewer spends points with redeem! or msg!</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="redeem" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="prediction">
-            <div class="notif-row-icon notif-icon-prediction"><svg class="icon"><use href="#icon-vote"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Prediction Vote</div>
-              <div class="notif-row-desc">Yes/No betting overlay + chat vote reminders</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="prediction" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="social">
-            <div class="notif-row-icon notif-icon-social"><svg class="icon"><use href="#icon-users"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">Social Media</div>
-              <div class="notif-row-desc">Your handles + app-promo rotation</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="social" checked/><span class="toggle-slider"></span></label>
-          </div>
-          <div class="notif-row" data-cat="youtubePlayer">
-            <div class="notif-row-icon notif-icon-ytplayer"><svg class="icon"><use href="#icon-play"></use></svg></div>
-            <div class="notif-row-text">
-              <div class="notif-row-title">YouTube Player</div>
-              <div class="notif-row-desc">Songs an admin starts with play! in chat</div>
-            </div>
-            <label class="toggle-switch"><input type="checkbox" class="notif-cat-toggle" data-cat="youtubePlayer" checked/><span class="toggle-slider"></span></label>
-          </div>
+          </section>
+          <div class="notif-empty hidden" id="notif-empty">Nothing matches your search</div>
         </div>
-        <div class="panel-hint">Muting a category only silences its alert — points, likes, and rank still track normally in the background. Not using a widget as an OBS/Streamlabs source? Muting it here also stops the app sending anything for it.</div>
+        <div class="panel-hint">Switching something off never touches points, likes or rank — they keep counting in the background. A hidden widget stays in your OBS/Streamlabs scene: switch it back on and it appears again.</div>
       </div>
     </div>
     <div id="tab-interactive" class="tab-content hidden content-grid">
@@ -3630,7 +3767,7 @@
       </div>
     </div>
   </div>
-  <script>(function(){var _0x1c86b6=x190_1_0x2d5a,_0x3179be=null;function _0x74fd84(_0x3c63b8){var _0x3a6122=x190_1_0x2d5a,_0xf92e11=_0x3c63b8['getAttribute'](_0x3a6122(0x1be)),_0x4d1301=document[_0x3a6122(0x1b1)](_0xf92e11);if(!_0x4d1301)return;var _0x5a53ed=parseFloat(_0x4d1301['value'])||0x0,_0x34348b=parseFloat(_0x3c63b8['getAttribute']('data-step'))||0x0,_0x43d749=_0x3c63b8['getAttribute']('data-min')!==null?parseFloat(_0x3c63b8[_0x3a6122(0x1b4)](_0x3a6122(0x1bc))):-0x270f,_0x137b98=_0x3c63b8[_0x3a6122(0x1b4)]('data-max')!==null?parseFloat(_0x3c63b8[_0x3a6122(0x1b4)](_0x3a6122(0x1ba))):0x270f;_0x4d1301[_0x3a6122(0x1b5)]=Math[_0x3a6122(0x1bf)](_0x43d749,Math[_0x3a6122(0x1b9)](_0x137b98,_0x5a53ed+_0x34348b)),_0x4d1301['dispatchEvent'](new Event('input',{'bubbles':!![]}));}function _0x4663d7(){clearTimeout(_0x3179be),clearInterval(_0x3179be),_0x3179be=null;}document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b6),function(_0x5496a9){var _0x5bb4a3=_0x1c86b6,_0x768445=_0x5496a9['target'][_0x5bb4a3(0x1bd)](_0x5bb4a3(0x1b3));if(!_0x768445)return;_0x5496a9[_0x5bb4a3(0x1bb)](),_0x74fd84(_0x768445),_0x3179be=setTimeout(function(){_0x3179be=setInterval(function(){_0x74fd84(_0x768445);},0x4b);},0x17c);}),document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b8),_0x4663d7),document[_0x1c86b6(0x1b2)](_0x1c86b6(0x1b7),_0x4663d7);}());function x190_1_0x2d5a(_0x375b38,_0x479107){var _0x2d5a0e=x190_1_0x4791();return x190_1_0x2d5a=function(_0x15ed69,_0x255862){_0x15ed69=_0x15ed69-0x1b1;var _0x17efad=_0x2d5a0e[_0x15ed69];return _0x17efad;},x190_1_0x2d5a(_0x375b38,_0x479107);}function x190_1_0x4791(){var _0x329f7c=['getElementById','addEventListener','.stepper-btn[data-target]','getAttribute','value','mousedown','mouseleave','mouseup','min','data-max','preventDefault','data-min','closest','data-target','max'];x190_1_0x4791=function(){return _0x329f7c;};return x190_1_0x4791();}</script>
+  <script>function x191_1_0x1b1d(_0x488e8d,_0x2a5ec6){var _0x1b1d7f=x191_1_0x2a5e();return x191_1_0x1b1d=function(_0x3d4f89,_0x38f59b){_0x3d4f89=_0x3d4f89-0xc1;var _0x28ec4d=_0x1b1d7f[_0x3d4f89];return _0x28ec4d;},x191_1_0x1b1d(_0x488e8d,_0x2a5ec6);}function x191_1_0x2a5e(){var _0x1f2559=['getElementById','min','mousedown','data-max','data-target','input','data-min','addEventListener','.stepper-btn[data-target]','preventDefault','mouseup','closest','data-step','value','dispatchEvent','getAttribute'];x191_1_0x2a5e=function(){return _0x1f2559;};return x191_1_0x2a5e();}(function(){var _0x14b38b=x191_1_0x1b1d,_0x40be57=null;function _0x4a5676(_0x371b0b){var _0x348ef5=x191_1_0x1b1d,_0x1944ca=_0x371b0b['getAttribute'](_0x348ef5(0xc5)),_0x611c2=document[_0x348ef5(0xc1)](_0x1944ca);if(!_0x611c2)return;var _0x486673=parseFloat(_0x611c2['value'])||0x0,_0x1f679c=parseFloat(_0x371b0b['getAttribute'](_0x348ef5(0xcd)))||0x0,_0x15dcba=_0x371b0b[_0x348ef5(0xd0)](_0x348ef5(0xc7))!==null?parseFloat(_0x371b0b[_0x348ef5(0xd0)]('data-min')):-0x270f,_0x4ba661=_0x371b0b[_0x348ef5(0xd0)]('data-max')!==null?parseFloat(_0x371b0b[_0x348ef5(0xd0)](_0x348ef5(0xc4))):0x270f;_0x611c2[_0x348ef5(0xce)]=Math['max'](_0x15dcba,Math[_0x348ef5(0xc2)](_0x4ba661,_0x486673+_0x1f679c)),_0x611c2[_0x348ef5(0xcf)](new Event(_0x348ef5(0xc6),{'bubbles':!![]}));}function _0x59ac1a(){clearTimeout(_0x40be57),clearInterval(_0x40be57),_0x40be57=null;}document['addEventListener'](_0x14b38b(0xc3),function(_0x3b0ad7){var _0x1cb46c=_0x14b38b,_0x2e5462=_0x3b0ad7['target'][_0x1cb46c(0xcc)](_0x1cb46c(0xc9));if(!_0x2e5462)return;_0x3b0ad7[_0x1cb46c(0xca)](),_0x4a5676(_0x2e5462),_0x40be57=setTimeout(function(){_0x40be57=setInterval(function(){_0x4a5676(_0x2e5462);},0x4b);},0x17c);}),document[_0x14b38b(0xc8)](_0x14b38b(0xcb),_0x59ac1a),document[_0x14b38b(0xc8)]('mouseleave',_0x59ac1a);}());</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>
