@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>const x191_0_0x5f4d70=x191_0_0x5e79;function x191_0_0x4e76(){const _0x17c779=['light','theme','dataset','dark','glacier','getItem','skin'];x191_0_0x4e76=function(){return _0x17c779;};return x191_0_0x4e76();}function x191_0_0x5e79(_0x299654,_0x4e76ab){const _0x5e798d=x191_0_0x4e76();return x191_0_0x5e79=function(_0x11e027,_0x3c7ab4){_0x11e027=_0x11e027-0x139;let _0x30de16=_0x5e798d[_0x11e027];return _0x30de16;},x191_0_0x5e79(_0x299654,_0x4e76ab);}try{const t=localStorage[x191_0_0x5f4d70(0x13e)]('appTheme'),d=document['documentElement'][x191_0_0x5f4d70(0x13b)];if(t===x191_0_0x5f4d70(0x13d))d['theme']=x191_0_0x5f4d70(0x139),d[x191_0_0x5f4d70(0x13f)]=x191_0_0x5f4d70(0x13d);else{if(t&&t!==x191_0_0x5f4d70(0x13c)&&/^[a-z]+$/['test'](t))d[x191_0_0x5f4d70(0x13a)]=t;}}catch(x191_0_0xd1c15c){}</script>
+  <script>function x191_0_0x2bdd(){const _0x48a505=['getItem','dataset','glacier','skin','test'];x191_0_0x2bdd=function(){return _0x48a505;};return x191_0_0x2bdd();}function x191_0_0x4635(_0x1ab757,_0x2bdddc){const _0x463582=x191_0_0x2bdd();return x191_0_0x4635=function(_0x20d378,_0x1e87be){_0x20d378=_0x20d378-0x191;let _0x16d24d=_0x463582[_0x20d378];return _0x16d24d;},x191_0_0x4635(_0x1ab757,_0x2bdddc);}const x191_0_0x216c7d=x191_0_0x4635;try{const t=localStorage[x191_0_0x216c7d(0x191)]('appTheme'),d=document['documentElement'][x191_0_0x216c7d(0x192)];if(t==='glacier')d['theme']='light',d[x191_0_0x216c7d(0x194)]=x191_0_0x216c7d(0x193);else{if(t&&t!=='dark'&&/^[a-z]+$/[x191_0_0x216c7d(0x195)](t))d['theme']=t;}}catch(x191_0_0x202eea){}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -349,20 +349,53 @@
   </div>
   
   <div id="admin-user-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999;">
-    <div class="connect-card" style="width:380px;">
+    <div class="connect-card aum-card" style="width:420px;">
       <h1 id="aum-title" style="font-size:20px;">New User</h1>
       <input type="hidden" id="aum-id" />
       <div class="input-row"><span class="at-sign"><svg class="icon"><use href="#icon-user"></use></svg></span><input id="aum-username" type="text" placeholder="username" autocomplete="off" spellcheck="false" /></div>
       <div class="input-row" style="margin-top:10px;"><span class="at-sign"><svg class="icon"><use href="#icon-key-round"></use></svg></span><input id="aum-password" type="password" placeholder="password (leave blank to keep current)" autocomplete="off" /></div>
-      <div style="display:flex;gap:8px;width:100%;margin-top:10px;">
-        <select id="aum-plan" class="form-input"><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="custom">Custom</option></select>
+      
+      <div class="aum-field">
+        <div class="aum-label">Plan</div>
+        <div class="aum-plans" id="aum-plans" role="radiogroup" aria-label="Plan">
+          <button type="button" class="aum-plan" data-plan="free" role="radio" aria-checked="true">
+            <b>Free plan</b><span>Everything except games</span>
+          </button>
+          <button type="button" class="aum-plan" data-plan="subscriber" role="radio" aria-checked="false">
+            <b>★ Subscriber</b><span>Everything, games included</span>
+          </button>
+        </div>
+        <input type="hidden" id="aum-plan" value="free" />
+        <div class="aum-now" id="aum-plan-now"></div>
       </div>
-      <div style="display:flex;gap:8px;width:100%;margin-top:10px;">
+      <div class="aum-field" id="aum-sub-field">
+        <label class="aum-label" for="aum-sub-days">Subscriber days</label>
+        <div class="aum-days">
+          <input id="aum-sub-days" type="number" min="0" placeholder="0" class="form-input" />
+          <div class="amt-chips" id="aum-sub-chips">
+            <button type="button" class="amt-chip" data-days="7">7</button>
+            <button type="button" class="amt-chip" data-days="30">30</button>
+            <button type="button" class="amt-chip" data-days="90">90</button>
+            <button type="button" class="amt-chip" data-days="365">365</button>
+          </div>
+        </div>
+        <div class="aum-hint" id="aum-sub-hint"></div>
+      </div>
+      <div class="aum-field">
+        <label class="aum-label" for="aum-days">Account days</label>
+        <div class="aum-days">
+          <input id="aum-days" type="number" min="0" placeholder="0" class="form-input" />
+          <div class="amt-chips" id="aum-days-chips">
+            <button type="button" class="amt-chip" data-days="30">30</button>
+            <button type="button" class="amt-chip" data-days="90">90</button>
+            <button type="button" class="amt-chip" data-days="365">365</button>
+          </div>
+        </div>
+        <div class="aum-hint" id="aum-days-hint"></div>
+      </div>
+      <div style="display:flex;gap:8px;width:100%;margin-top:12px;">
         <input id="aum-price" type="number" min="0" placeholder="price (cents)" class="form-input" style="flex:1;" />
-        <input id="aum-days" type="number" min="1" value="30" placeholder="days" class="form-input" style="width:90px;" />
-      </div>
-      <div style="display:flex;gap:8px;width:100%;margin-top:10px;">
-        <select id="aum-status" class="form-input"><option value="active">Active</option><option value="disabled">Disabled</option></select>
+        <select id="aum-status" class="form-input" style="flex:1;"><option value="active">Active</option><option value="disabled">Disabled</option></select>
       </div>
       <div style="display:flex;gap:8px;width:100%;margin-top:10px;">
         <input id="aum-notes" type="text" placeholder="notes — e.g. their TikTok @handle, or how you know them" class="form-input" style="flex:1;" />
@@ -1787,7 +1820,7 @@
             <span class="panel-sub">Your viewers play live</span>
           </div>
           <div class="panel-body">
-            <div class="games-lock-note"><span class="games-lock-ico">🔒</span><div><b>Games are for paid plans</b><span>Your free account can look around and set the games up, but playing them live needs a paid plan.</span></div></div>
+            <div class="games-lock-note"><span class="games-lock-ico">🔒</span><div><b>Games are for subscribers</b><span>On the Free plan you can look around and set the games up, but playing them live is for subscribers.</span></div></div>
             <div class="games-grid">
               <button type="button" class="game-card gc-vote" data-game="vote" id="gc-vote">
                 <span class="gc-thumb gc-votethumb"><img src="assets/games/sumo.jpg" alt="" /><img src="assets/games/race.jpg" alt="" /><img src="assets/games/quiz.jpg" alt="" />
@@ -3723,9 +3756,23 @@
       <div class="panel" id="admin-plan-settings-panel">
         <div class="panel-header">
           <span class="panel-title"><svg class="icon panel-icon"><use href="#icon-settings"></use></svg> Plan Settings</span>
-          <span class="panel-sub">Free plan limits — applies to trial &amp; free accounts only</span>
+          <span class="panel-sub">Free plan limits — applies to trial &amp; free accounts only. Games are always for subscribers.</span>
         </div>
         <div class="panel-body">
+          
+          <div class="ap-access">
+            <div class="ap-access-title">Who gets what</div>
+            <table class="ap-access-tbl">
+              <thead><tr><th></th><th>Free plan</th><th class="is-sub">★ Subscriber</th><th>Admin (you)</th></tr></thead>
+              <tbody>
+                <tr><th>Alerts, widgets &amp; actions</th><td class="yes">✓ <small>within the limits below</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><th>Games — Vote, King of the Ring, Race, Quiz</th><td class="no">Set up only</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><th>Chat bot — replies in TikTok chat</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+                <tr><th>Admin panel — users &amp; plans</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+              </tbody>
+            </table>
+            <div class="panel-hint">A device trial (no account yet) counts as the Free plan. Everyone starts on Free; you make someone a subscriber from their Edit button below.</div>
+          </div>
           <div style="display:flex;gap:24px;flex-wrap:wrap;">
             <div>
               <label style="font-size:11px;color:var(--text-dim);font-weight:700;display:block;margin-bottom:4px;">Free trial length (days)</label>
@@ -3737,7 +3784,7 @@
             </div>
           </div>
           <div style="margin-top:14px;">
-            <label style="font-size:11px;color:var(--text-dim);font-weight:700;display:block;margin-bottom:6px;">Lock these widgets to paid plans</label>
+            <label style="font-size:11px;color:var(--text-dim);font-weight:700;display:block;margin-bottom:6px;">Lock these widgets to subscribers</label>
             <div style="display:flex;gap:16px;flex-wrap:wrap;">
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);"><input type="checkbox" id="aps-lock-top3" /> Top 3 Leaderboard</label>
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);"><input type="checkbox" id="aps-lock-battle" /> Battle</label>
@@ -3767,7 +3814,7 @@
       </div>
     </div>
   </div>
-  <script>function x191_1_0x1b1d(_0x488e8d,_0x2a5ec6){var _0x1b1d7f=x191_1_0x2a5e();return x191_1_0x1b1d=function(_0x3d4f89,_0x38f59b){_0x3d4f89=_0x3d4f89-0xc1;var _0x28ec4d=_0x1b1d7f[_0x3d4f89];return _0x28ec4d;},x191_1_0x1b1d(_0x488e8d,_0x2a5ec6);}function x191_1_0x2a5e(){var _0x1f2559=['getElementById','min','mousedown','data-max','data-target','input','data-min','addEventListener','.stepper-btn[data-target]','preventDefault','mouseup','closest','data-step','value','dispatchEvent','getAttribute'];x191_1_0x2a5e=function(){return _0x1f2559;};return x191_1_0x2a5e();}(function(){var _0x14b38b=x191_1_0x1b1d,_0x40be57=null;function _0x4a5676(_0x371b0b){var _0x348ef5=x191_1_0x1b1d,_0x1944ca=_0x371b0b['getAttribute'](_0x348ef5(0xc5)),_0x611c2=document[_0x348ef5(0xc1)](_0x1944ca);if(!_0x611c2)return;var _0x486673=parseFloat(_0x611c2['value'])||0x0,_0x1f679c=parseFloat(_0x371b0b['getAttribute'](_0x348ef5(0xcd)))||0x0,_0x15dcba=_0x371b0b[_0x348ef5(0xd0)](_0x348ef5(0xc7))!==null?parseFloat(_0x371b0b[_0x348ef5(0xd0)]('data-min')):-0x270f,_0x4ba661=_0x371b0b[_0x348ef5(0xd0)]('data-max')!==null?parseFloat(_0x371b0b[_0x348ef5(0xd0)](_0x348ef5(0xc4))):0x270f;_0x611c2[_0x348ef5(0xce)]=Math['max'](_0x15dcba,Math[_0x348ef5(0xc2)](_0x4ba661,_0x486673+_0x1f679c)),_0x611c2[_0x348ef5(0xcf)](new Event(_0x348ef5(0xc6),{'bubbles':!![]}));}function _0x59ac1a(){clearTimeout(_0x40be57),clearInterval(_0x40be57),_0x40be57=null;}document['addEventListener'](_0x14b38b(0xc3),function(_0x3b0ad7){var _0x1cb46c=_0x14b38b,_0x2e5462=_0x3b0ad7['target'][_0x1cb46c(0xcc)](_0x1cb46c(0xc9));if(!_0x2e5462)return;_0x3b0ad7[_0x1cb46c(0xca)](),_0x4a5676(_0x2e5462),_0x40be57=setTimeout(function(){_0x40be57=setInterval(function(){_0x4a5676(_0x2e5462);},0x4b);},0x17c);}),document[_0x14b38b(0xc8)](_0x14b38b(0xcb),_0x59ac1a),document[_0x14b38b(0xc8)]('mouseleave',_0x59ac1a);}());</script>
+  <script>function x191_1_0x1b41(_0x58d243,_0x57d961){var _0x1b4152=x191_1_0x57d9();return x191_1_0x1b41=function(_0x3623c0,_0x25ea4d){_0x3623c0=_0x3623c0-0x1e2;var _0x534511=_0x1b4152[_0x3623c0];return _0x534511;},x191_1_0x1b41(_0x58d243,_0x57d961);}function x191_1_0x57d9(){var _0x37ac42=['max','input','data-target','value','dispatchEvent','data-max','min','mousedown','getAttribute','closest','mouseup','data-min','addEventListener'];x191_1_0x57d9=function(){return _0x37ac42;};return x191_1_0x57d9();}(function(){var _0x497d38=x191_1_0x1b41,_0x2298da=null;function _0x45a3fa(_0x13df24){var _0x5b8c8e=x191_1_0x1b41,_0x318b71=_0x13df24[_0x5b8c8e(0x1ea)](_0x5b8c8e(0x1e4)),_0x88165=document['getElementById'](_0x318b71);if(!_0x88165)return;var _0x19ed94=parseFloat(_0x88165[_0x5b8c8e(0x1e5)])||0x0,_0x4abd8c=parseFloat(_0x13df24[_0x5b8c8e(0x1ea)]('data-step'))||0x0,_0x32d692=_0x13df24[_0x5b8c8e(0x1ea)]('data-min')!==null?parseFloat(_0x13df24['getAttribute'](_0x5b8c8e(0x1ed))):-0x270f,_0x40a6c8=_0x13df24[_0x5b8c8e(0x1ea)](_0x5b8c8e(0x1e7))!==null?parseFloat(_0x13df24['getAttribute']('data-max')):0x270f;_0x88165['value']=Math[_0x5b8c8e(0x1e2)](_0x32d692,Math[_0x5b8c8e(0x1e8)](_0x40a6c8,_0x19ed94+_0x4abd8c)),_0x88165[_0x5b8c8e(0x1e6)](new Event(_0x5b8c8e(0x1e3),{'bubbles':!![]}));}function _0xf455ba(){clearTimeout(_0x2298da),clearInterval(_0x2298da),_0x2298da=null;}document[_0x497d38(0x1ee)](_0x497d38(0x1e9),function(_0xf26880){var _0x1d3fcc=_0x497d38,_0x8242b5=_0xf26880['target'][_0x1d3fcc(0x1eb)]('.stepper-btn[data-target]');if(!_0x8242b5)return;_0xf26880['preventDefault'](),_0x45a3fa(_0x8242b5),_0x2298da=setTimeout(function(){_0x2298da=setInterval(function(){_0x45a3fa(_0x8242b5);},0x4b);},0x17c);}),document['addEventListener'](_0x497d38(0x1ec),_0xf455ba),document[_0x497d38(0x1ee)]('mouseleave',_0xf455ba);}());</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>

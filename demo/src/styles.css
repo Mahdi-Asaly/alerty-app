@@ -8135,3 +8135,50 @@ html[dir="rtl"] .side-toggle .icon { transform: scaleX(-1); }
 .chat-away .ca-t { font-size: 17px; font-weight: 800; color: var(--text); }
 .chat-away .ca-s { max-width: 360px; font-size: 13px; line-height: 1.5; color: var(--text-dim); }
 .chat-away .ca-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+
+
+.connect-card.aum-card { padding: 26px 26px 22px; max-height: calc(100vh - 40px); overflow-y: auto; align-items: stretch; }
+.aum-field { width: 100%; margin-top: 14px; text-align: start; }
+.aum-field[hidden] { display: none; }
+.aum-label { display: block; font-size: 11px; font-weight: 800; color: var(--text-dim); margin-bottom: 6px; }
+.aum-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aum-plan {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  min-height: 56px; padding: 10px 12px; border-radius: 12px; text-align: start;
+  background: var(--surface2); border: 1px solid var(--border2, var(--border));
+  color: var(--text-dim); font: inherit; cursor: pointer;
+  transition: border-color .14s, background .14s;
+}
+.aum-plan b { font-size: 13.5px; font-weight: 800; color: var(--text); }
+.aum-plan span { font-size: 11px; line-height: 1.35; }
+.aum-plan:hover { border-color: var(--teal); }
+.aum-plan:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.aum-plan[aria-checked="true"] { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 10%, var(--surface2)); }
+.aum-plan[data-plan="subscriber"][aria-checked="true"] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 11%, var(--surface2)); }
+.aum-plan[data-plan="subscriber"] b { color: var(--gold); }
+.aum-now { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+.aum-now:empty { display: none; }
+.aum-days { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aum-days .form-input { width: 86px; flex: none; }
+.aum-days .amt-chips { margin-top: 0; }
+.aum-hint { font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.45; }
+.aum-hint:empty { display: none; }
+.aum-hint b { color: var(--text); font-weight: 800; }
+
+
+.au-plan { font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 8px; margin-inline-start: 2px; }
+.au-plan.is-free { background: color-mix(in srgb, var(--text-dim) 14%, transparent); color: var(--text-dim); }
+.au-plan.is-sub { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); }
+
+
+.ap-access { margin-bottom: 18px; }
+.ap-access-title { font-size: 11px; font-weight: 800; color: var(--text-dim); margin-bottom: 6px; }
+.ap-access-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.ap-access-tbl th, .ap-access-tbl td { padding: 7px 10px; text-align: center; border-bottom: 1px solid var(--border); }
+.ap-access-tbl tbody tr:last-child th, .ap-access-tbl tbody tr:last-child td { border-bottom: 0; }
+.ap-access-tbl thead th { background: var(--surface2); font-size: 11px; font-weight: 800; color: var(--text); }
+.ap-access-tbl thead th.is-sub { color: var(--gold); }
+.ap-access-tbl tbody th { text-align: start; font-weight: 700; color: var(--text); }
+.ap-access-tbl td.yes { color: var(--teal); font-weight: 800; }
+.ap-access-tbl td.yes small { display: block; font-size: 10px; font-weight: 600; color: var(--text-dim); }
+.ap-access-tbl td.no { color: var(--text-dim); }
