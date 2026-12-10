@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>function x191_0_0x2bdd(){const _0x48a505=['getItem','dataset','glacier','skin','test'];x191_0_0x2bdd=function(){return _0x48a505;};return x191_0_0x2bdd();}function x191_0_0x4635(_0x1ab757,_0x2bdddc){const _0x463582=x191_0_0x2bdd();return x191_0_0x4635=function(_0x20d378,_0x1e87be){_0x20d378=_0x20d378-0x191;let _0x16d24d=_0x463582[_0x20d378];return _0x16d24d;},x191_0_0x4635(_0x1ab757,_0x2bdddc);}const x191_0_0x216c7d=x191_0_0x4635;try{const t=localStorage[x191_0_0x216c7d(0x191)]('appTheme'),d=document['documentElement'][x191_0_0x216c7d(0x192)];if(t==='glacier')d['theme']='light',d[x191_0_0x216c7d(0x194)]=x191_0_0x216c7d(0x193);else{if(t&&t!=='dark'&&/^[a-z]+$/[x191_0_0x216c7d(0x195)](t))d['theme']=t;}}catch(x191_0_0x202eea){}</script>
+  <script>const x195_0_0x3fd4a6=x195_0_0x97c1;function x195_0_0x97c1(_0x5cd101,_0x4cee18){const _0x97c14c=x195_0_0x4cee();return x195_0_0x97c1=function(_0x126fbc,_0x4bb34c){_0x126fbc=_0x126fbc-0x10b;let _0x181c24=_0x97c14c[_0x126fbc];return _0x181c24;},x195_0_0x97c1(_0x5cd101,_0x4cee18);}try{const t=localStorage[x195_0_0x3fd4a6(0x110)](x195_0_0x3fd4a6(0x10f)),d=document[x195_0_0x3fd4a6(0x10d)][x195_0_0x3fd4a6(0x10c)];if(t==='glacier')d[x195_0_0x3fd4a6(0x111)]=x195_0_0x3fd4a6(0x10b),d['skin']='glacier';else{if(t&&t!=='dark'&&/^[a-z]+$/[x195_0_0x3fd4a6(0x10e)](t))d[x195_0_0x3fd4a6(0x111)]=t;}}catch(x195_0_0x47bbdf){}function x195_0_0x4cee(){const _0x556738=['light','dataset','documentElement','test','appTheme','getItem','theme'];x195_0_0x4cee=function(){return _0x556738;};return x195_0_0x4cee();}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -2152,7 +2152,7 @@
             <button id="replay-last-btn" class="btn-add" disabled title="Play the most recent alert again, with the same donor, picture, video and sound">↻ Replay last</button>
           </div>
           <div id="recent-alerts-list" class="recent-alerts-list"></div>
-          <div id="recent-alerts-empty" class="empty-state">Alerts that play will appear here, so you can replay one if it didn't show.</div>
+          <div id="recent-alerts-empty" class="empty-state">Gift alerts that play will appear here, so you can replay one if it didn't show. Likes, follows and joins are left out.</div>
         </div>
         <div class="panel" style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
           <div class="panel-header" data-help="actions-events">
@@ -2552,17 +2552,14 @@
               <span style="font-size:11px;color:var(--text-dim);margin-right:6px;">px</span>
               <span style="font-size:11px;color:var(--text-dim);">Style:</span>
               <select id="top3-style-select" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;">
-                <option value="glass">Glass</option>
-                <option value="aura">Aura (Spinning Rings)</option>
+                <option value="simple">Simple</option>
                 <option value="pill">Pill</option>
                 <option value="pro">Pro</option>
-                <option value="champions">Champions (Classic)</option>
                 <option value="taif">Taif (Gold Frame)</option>
                 <option value="farashat">Farashat (Butterfly)</option>
                   <option value="titles">Titles (Neon)</option>
                 <option value="podium">Podium Glow</option>
                 <option value="blade">Blade</option>
-                <option value="simple">Simple</option>
               </select>
               <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Ranks:</span>
               <select id="top3-metric-select" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;" title="Which leaderboard this widget shows — Both alternates between them in the same browser source">
@@ -2607,6 +2604,33 @@
                 <button id="top3-count-4" class="style-pick-btn active" title="Show top 4">4</button>
                 <button id="top3-count-5" class="style-pick-btn" title="Show top 5">5</button>
                 <button id="top3-count-6" class="style-pick-btn" title="Show top 6">6</button>
+              </span>
+              
+              <span style="flex-basis:100%;height:0;"></span>
+              <span class="t3-size t3-swap-only" title="Both mode — how long each board stays on screen before it changes to the other">
+                <span style="font-size:11px;color:var(--text-dim);">Switch every:</span>
+                <input type="range" id="top3-swap-seconds" min="5" max="60" step="1" value="10"/>
+                <output id="top3-swap-seconds-out">10s</output>
+              </span>
+              <span class="t3-swap-only" style="display:inline-flex;align-items:center;gap:6px;" title="Both mode — how one board changes to the other">
+                <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Switch effect:</span>
+                <select id="top3-swap-fx" class="form-input" style="width:118px;font-size:12px;padding:5px 8px;">
+                  <option value="flip">Flip</option>
+                  <option value="cascade">Cascade</option>
+                  <option value="turn">Card turn</option>
+                  <option value="slide">Slide</option>
+                  <option value="fade">Fade</option>
+                  <option value="none">No effect</option>
+                </select>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;" title="How the heart (or coin) moves when someone's score goes up">
+                <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Heart:</span>
+                <select id="top3-heart-fx" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;">
+                  <option value="live">Beats with the likes</option>
+                  <option value="pulse">Always beating</option>
+                  <option value="pop">One pop</option>
+                  <option value="still">Still</option>
+                </select>
               </span>
             </div>
             
@@ -3033,6 +3057,27 @@
                 </select>
               </div>
               <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Transparent background</span>
+                <label class="toggle-switch" title="Removes only the bar behind the lines — the text, badge and logos stay"><input type="checkbox" id="nt-transparent" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Viewers add lines with news! [text]</span>
+                <label class="toggle-switch"><input type="checkbox" id="nt-chat" /><span class="toggle-slider"></span></label>
+                <span class="nt-chat-only" style="display:inline-flex;align-items:center;gap:6px;">
+                  <span style="font-size:11px;color:var(--text-dim);">Who:</span>
+                  <select id="nt-chat-who" class="form-input" style="width:150px;font-size:11px;padding:4px 8px;">
+                    <option value="everyone">Everyone</option>
+                    <option value="mods">Moderators only</option>
+                  </select>
+                </span>
+              </div>
+              <div class="source-config-row nt-chat-row nt-chat-only" id="nt-chat-row">
+                <span style="font-size:11px;color:var(--text-dim);">From chat:</span>
+                <div class="nt-chat-list" id="nt-chat-list"></div>
+                <span class="nt-chat-empty" id="nt-chat-empty" style="font-size:11px;color:var(--text-dim);">None yet — the last 5 stay, one per viewer every 30 s</span>
+                <button class="btn-ghost-sm" id="nt-chat-clear" type="button">Clear</button>
+              </div>
+              <div class="source-config-row">
                 <span style="font-size:11px;color:var(--text-dim);">Show on stream</span>
                 <label class="toggle-switch"><input type="checkbox" id="nt-enabled" checked /><span class="toggle-slider"></span></label>
               </div>
@@ -3303,13 +3348,45 @@
                     <div>
                       <div class="vset-label">Arabic voice</div>
                       <select id="tts-az-ar" class="form-input">
-                        <option value="ar-SY-AmanyNeural">🇸🇾 Amany — Syrian / Levantine (recommended)</option>
-                        <option value="ar-JO-SanaNeural">🇵🇸 Sana — Palestinian / Jordanian</option>
-                        <option value="google:ar">Arabic — classic voice</option>
+                        <optgroup label="Levantine — شامي">
+                          <option value="ar-SY-AmanyNeural">🇸🇾 Amany — Syrian female (best)</option>
+                          <option value="ar-SY-LaithNeural">🇸🇾 Laith — Syrian male</option>
+                          <option value="ar-JO-SanaNeural">🇵🇸 Sana — Palestinian / Jordanian female</option>
+                          <option value="ar-JO-TaimNeural">🇯🇴 Taim — Jordanian male</option>
+                          <option value="ar-LB-LaylaNeural">🇱🇧 Layla — Lebanese female</option>
+                          <option value="ar-LB-RamiNeural">🇱🇧 Rami — Lebanese male</option>
+                        </optgroup>
+                        <optgroup label="Gulf — خليجي">
+                          <option value="ar-SA-ZariyahNeural">🇸🇦 Zariyah — Saudi female</option>
+                          <option value="ar-SA-HamedNeural">🇸🇦 Hamed — Saudi male</option>
+                          <option value="ar-AE-FatimaNeural">🇦🇪 Fatima — Emirati female</option>
+                          <option value="ar-AE-HamdanNeural">🇦🇪 Hamdan — Emirati male</option>
+                          <option value="ar-KW-NouraNeural">🇰🇼 Noura — Kuwaiti female</option>
+                          <option value="ar-KW-FahedNeural">🇰🇼 Fahed — Kuwaiti male</option>
+                        </optgroup>
+                        <optgroup label="Egypt & Iraq — مصري وعراقي">
+                          <option value="ar-EG-SalmaNeural">🇪🇬 Salma — Egyptian female</option>
+                          <option value="ar-EG-ShakirNeural">🇪🇬 Shakir — Egyptian male</option>
+                          <option value="ar-IQ-RanaNeural">🇮🇶 Rana — Iraqi female</option>
+                          <option value="ar-IQ-BasselNeural">🇮🇶 Bassel — Iraqi male</option>
+                        </optgroup>
+                        <optgroup label="Maghreb — مغاربي">
+                          <option value="ar-MA-MounaNeural">🇲🇦 Mouna — Moroccan female</option>
+                          <option value="ar-MA-JamalNeural">🇲🇦 Jamal — Moroccan male</option>
+                          <option value="ar-TN-ReemNeural">🇹🇳 Reem — Tunisian female</option>
+                          <option value="ar-DZ-AminaNeural">🇩🇿 Amina — Algerian female</option>
+                        </optgroup>
+                        <optgroup label="Arabic + English in one voice — عربي وإنجليزي بصوت واحد">
+                          <option value="en-US-AvaMultilingualNeural">Ava — reads Arabic and English (female)</option>
+                          <option value="en-US-AndrewMultilingualNeural">Andrew — reads Arabic and English (male)</option>
+                        </optgroup>
+                        <optgroup label="Other — أخرى">
+                          <option value="google:ar">Arabic — classic voice</option>
+                        </optgroup>
                       </select>
                     </div>
                   </div>
-                  <div class="panel-hint">Free neural voices with real dialects. Arabic and English are detected per message. Needs an internet connection.</div>
+                  <div class="panel-hint">Free neural voices with real dialects. Arabic and English are detected per message — a message with both is read by both voices. Emojis, stretched letters and laughs are cleaned up before reading. Needs an internet connection.</div>
                 </div>
               </div>
               <div class="vset-row is-stacked">
@@ -3814,7 +3891,7 @@
       </div>
     </div>
   </div>
-  <script>function x191_1_0x1b41(_0x58d243,_0x57d961){var _0x1b4152=x191_1_0x57d9();return x191_1_0x1b41=function(_0x3623c0,_0x25ea4d){_0x3623c0=_0x3623c0-0x1e2;var _0x534511=_0x1b4152[_0x3623c0];return _0x534511;},x191_1_0x1b41(_0x58d243,_0x57d961);}function x191_1_0x57d9(){var _0x37ac42=['max','input','data-target','value','dispatchEvent','data-max','min','mousedown','getAttribute','closest','mouseup','data-min','addEventListener'];x191_1_0x57d9=function(){return _0x37ac42;};return x191_1_0x57d9();}(function(){var _0x497d38=x191_1_0x1b41,_0x2298da=null;function _0x45a3fa(_0x13df24){var _0x5b8c8e=x191_1_0x1b41,_0x318b71=_0x13df24[_0x5b8c8e(0x1ea)](_0x5b8c8e(0x1e4)),_0x88165=document['getElementById'](_0x318b71);if(!_0x88165)return;var _0x19ed94=parseFloat(_0x88165[_0x5b8c8e(0x1e5)])||0x0,_0x4abd8c=parseFloat(_0x13df24[_0x5b8c8e(0x1ea)]('data-step'))||0x0,_0x32d692=_0x13df24[_0x5b8c8e(0x1ea)]('data-min')!==null?parseFloat(_0x13df24['getAttribute'](_0x5b8c8e(0x1ed))):-0x270f,_0x40a6c8=_0x13df24[_0x5b8c8e(0x1ea)](_0x5b8c8e(0x1e7))!==null?parseFloat(_0x13df24['getAttribute']('data-max')):0x270f;_0x88165['value']=Math[_0x5b8c8e(0x1e2)](_0x32d692,Math[_0x5b8c8e(0x1e8)](_0x40a6c8,_0x19ed94+_0x4abd8c)),_0x88165[_0x5b8c8e(0x1e6)](new Event(_0x5b8c8e(0x1e3),{'bubbles':!![]}));}function _0xf455ba(){clearTimeout(_0x2298da),clearInterval(_0x2298da),_0x2298da=null;}document[_0x497d38(0x1ee)](_0x497d38(0x1e9),function(_0xf26880){var _0x1d3fcc=_0x497d38,_0x8242b5=_0xf26880['target'][_0x1d3fcc(0x1eb)]('.stepper-btn[data-target]');if(!_0x8242b5)return;_0xf26880['preventDefault'](),_0x45a3fa(_0x8242b5),_0x2298da=setTimeout(function(){_0x2298da=setInterval(function(){_0x45a3fa(_0x8242b5);},0x4b);},0x17c);}),document['addEventListener'](_0x497d38(0x1ec),_0xf455ba),document[_0x497d38(0x1ee)]('mouseleave',_0xf455ba);}());</script>
+  <script>function x195_1_0x3dfc(){var _0x5abc86=['addEventListener','closest','getAttribute','input','.stepper-btn[data-target]','getElementById','mouseup','min','value','data-max','mouseleave','data-step'];x195_1_0x3dfc=function(){return _0x5abc86;};return x195_1_0x3dfc();}function x195_1_0x1529(_0x1e841e,_0x3dfc8b){var _0x15297a=x195_1_0x3dfc();return x195_1_0x1529=function(_0x555fa5,_0x57517){_0x555fa5=_0x555fa5-0x68;var _0x2d0bd5=_0x15297a[_0x555fa5];return _0x2d0bd5;},x195_1_0x1529(_0x1e841e,_0x3dfc8b);}(function(){var _0xee89c6=x195_1_0x1529,_0xc808b5=null;function _0x5d0bdd(_0x1ad7a8){var _0x5bc87e=x195_1_0x1529,_0x12f1d8=_0x1ad7a8[_0x5bc87e(0x6a)]('data-target'),_0x28a868=document[_0x5bc87e(0x6d)](_0x12f1d8);if(!_0x28a868)return;var _0x2bdf79=parseFloat(_0x28a868['value'])||0x0,_0x57ea65=parseFloat(_0x1ad7a8[_0x5bc87e(0x6a)](_0x5bc87e(0x73)))||0x0,_0x317947=_0x1ad7a8[_0x5bc87e(0x6a)]('data-min')!==null?parseFloat(_0x1ad7a8[_0x5bc87e(0x6a)]('data-min')):-0x270f,_0x53e0ab=_0x1ad7a8['getAttribute'](_0x5bc87e(0x71))!==null?parseFloat(_0x1ad7a8['getAttribute']('data-max')):0x270f;_0x28a868[_0x5bc87e(0x70)]=Math['max'](_0x317947,Math[_0x5bc87e(0x6f)](_0x53e0ab,_0x2bdf79+_0x57ea65)),_0x28a868['dispatchEvent'](new Event(_0x5bc87e(0x6b),{'bubbles':!![]}));}function _0x5d3227(){clearTimeout(_0xc808b5),clearInterval(_0xc808b5),_0xc808b5=null;}document['addEventListener']('mousedown',function(_0x3e51f2){var _0x179331=x195_1_0x1529,_0x52dfa5=_0x3e51f2['target'][_0x179331(0x69)](_0x179331(0x6c));if(!_0x52dfa5)return;_0x3e51f2['preventDefault'](),_0x5d0bdd(_0x52dfa5),_0xc808b5=setTimeout(function(){_0xc808b5=setInterval(function(){_0x5d0bdd(_0x52dfa5);},0x4b);},0x17c);}),document['addEventListener'](_0xee89c6(0x6e),_0x5d3227),document[_0xee89c6(0x68)](_0xee89c6(0x72),_0x5d3227);}());</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>
