@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>const x195_0_0x275c49=x195_0_0x3b82;function x195_0_0x3b82(_0x211523,_0x5d2e82){const _0x3b826e=x195_0_0x5d2e();return x195_0_0x3b82=function(_0x9b8206,_0xa36e63){_0x9b8206=_0x9b8206-0x1cf;let _0x5a329e=_0x3b826e[_0x9b8206];return _0x5a329e;},x195_0_0x3b82(_0x211523,_0x5d2e82);}function x195_0_0x5d2e(){const _0x5e5365=['getItem','dark','documentElement','glacier','theme','skin','appTheme','test'];x195_0_0x5d2e=function(){return _0x5e5365;};return x195_0_0x5d2e();}try{const t=localStorage[x195_0_0x275c49(0x1cf)](x195_0_0x275c49(0x1d5)),d=document[x195_0_0x275c49(0x1d1)]['dataset'];if(t===x195_0_0x275c49(0x1d2))d[x195_0_0x275c49(0x1d3)]='light',d[x195_0_0x275c49(0x1d4)]=x195_0_0x275c49(0x1d2);else{if(t&&t!==x195_0_0x275c49(0x1d0)&&/^[a-z]+$/[x195_0_0x275c49(0x1d6)](t))d['theme']=t;}}catch(x195_0_0x1fe5ae){}</script>
+  <script>const x344_0_0x39145c=x344_0_0x2be1;try{const t=localStorage['getItem']('appTheme'),d=document[x344_0_0x39145c(0x1ba)]['dataset'];if(t===x344_0_0x39145c(0x1b7))d['theme']=x344_0_0x39145c(0x1b9),d['skin']=x344_0_0x39145c(0x1b7);else{if(t&&t!=='dark'&&/^[a-z]+$/['test'](t))d[x344_0_0x39145c(0x1b8)]=t;}}catch(x344_0_0x3f7d13){}function x344_0_0x2be1(_0x39b816,_0x347a28){const _0x2be1db=x344_0_0x347a();return x344_0_0x2be1=function(_0x449100,_0x29c1f9){_0x449100=_0x449100-0x1b7;let _0x5dca91=_0x2be1db[_0x449100];return _0x5dca91;},x344_0_0x2be1(_0x39b816,_0x347a28);}function x344_0_0x347a(){const _0x150287=['glacier','theme','light','documentElement'];x344_0_0x347a=function(){return _0x150287;};return x344_0_0x347a();}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -2564,12 +2564,14 @@
               <select id="top3-style-select" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;">
                 <option value="simple">Simple</option>
                 <option value="pill">Pill</option>
-                <option value="pro">Pro</option>
                 <option value="taif">Taif (Gold Frame)</option>
                 <option value="farashat">Farashat (Butterfly)</option>
-                  <option value="titles">Titles (Neon)</option>
                 <option value="podium">Podium Glow</option>
-                <option value="blade">Blade</option>
+                <option value="roses">Roses (Pink Hearts)</option>
+                <option value="battle">Battle (Ice · Joker · Dragon · Cyber)</option>
+                <option value="ramadan">Ramadan (Lanterns)</option>
+                <option value="girls">Girls (Queen · Princess · Angel · Fairy)</option>
+                <option value="akm">AKM (Glacier · Seven Seas · Tyrant · Hellfire)</option>
               </select>
               <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Ranks:</span>
               <select id="top3-metric-select" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;" title="Which leaderboard this widget shows — Both alternates between them in the same browser source">
@@ -2610,8 +2612,8 @@
               
               <span style="display:flex;align-items:center;gap:6px;">
                 <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Show:</span>
-                <button id="top3-count-3" class="style-pick-btn" title="Show top 3">3</button>
-                <button id="top3-count-4" class="style-pick-btn active" title="Show top 4">4</button>
+                <button id="top3-count-3" class="style-pick-btn active" title="Show top 3">3</button>
+                <button id="top3-count-4" class="style-pick-btn" title="Show top 4">4</button>
                 <button id="top3-count-5" class="style-pick-btn" title="Show top 5">5</button>
                 <button id="top3-count-6" class="style-pick-btn" title="Show top 6">6</button>
               </span>
@@ -2658,6 +2660,13 @@
               <button class="btn-copy" onclick="copyUrl('top-gift', this)">Copy</button>
             </div>
             <div class="panel-hint" style="margin:0 2px 10px;">The biggest single gift this live — the gift floating, who sent it and what it was worth. Starts over every live.</div>
+            <div class="source-config-row">
+              <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+              <select id="top-gift-style" class="form-input" data-top-gift-style="live" style="width:220px;font-size:11px;padding:4px 8px;">
+                <option value="classic">Classic</option>
+                <option value="royal">Royal Gold (crown &amp; laurel)</option>
+              </select>
+            </div>
             <div class="mini-prev" data-widget="highest-gift.html" data-w="420" data-h="360"><iframe frameborder="0" scrolling="no" allowtransparency="true"></iframe></div>
             </div>
             <div class="source-card">
@@ -2672,6 +2681,13 @@
             <div class="source-config-row">
               <span style="font-size:12px;color:var(--text-dim);">The biggest single gift ever, kept between lives. Building Mode never changes it.</span>
               <button type="button" class="btn-ghost-sm" id="reset-top-donation-btn"><svg class="icon"><use href="#icon-rotate-ccw"></use></svg> Reset record</button>
+            </div>
+            <div class="source-config-row">
+              <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+              <select id="top-gift-ever-style" class="form-input" data-top-gift-style="ever" style="width:220px;font-size:11px;padding:4px 8px;">
+                <option value="classic">Classic</option>
+                <option value="royal">Royal Gold (crown &amp; laurel)</option>
+              </select>
             </div>
             <div class="mini-prev" data-widget="highest-gift.html?board=ever" data-w="420" data-h="360"><iframe frameborder="0" scrolling="no" allowtransparency="true"></iframe></div>
             </div>
@@ -2748,15 +2764,15 @@
               <span style="font-size:11px;color:var(--text-dim);">Style:</span>
               <select id="alert-style-select-follow" class="form-input" style="width:150px;font-size:11px;padding:4px 8px;">
                 <option value="classic" data-swatch="linear-gradient(135deg,#2a0a46,#7c3aed)" data-desc="Dark card with a glow">Classic</option>
+                <option value="frame-royal" data-swatch="linear-gradient(135deg,#0d0c0a 0 52%,#e6c46a 52% 64%,#0d0c0a 64%)" data-desc="Black and gold picture frame — your avatar on the right">Royal Gold</option>
+                <option value="frame-cyber" data-swatch="linear-gradient(120deg,#1a1430 0 30%,#c56bff 30% 46%,#1a1430 46% 58%,#46e6ff 58% 72%,#1a1430 72%)" data-desc="Neon circuit frame — glitch-in name, spinning ring">Cyber Neon</option>
+                <option value="frame-pearl" data-swatch="radial-gradient(circle at 72% 50%,#fff 0 12%,transparent 13%), linear-gradient(135deg,#f7dad3,#e4aba3)" data-desc="Pink pearl frame — floating hearts">Pearl Rose</option>
+                <option value="frame-crimson" data-swatch="linear-gradient(135deg,#4a0707 0 50%,#e3b54f 50% 62%,#9c1414 62%)" data-desc="Red and gold frame — rising embers, turning compass">Crimson</option>
                 <option value="minimal" data-swatch="linear-gradient(135deg,#101018 70%,#b44fff 70%)" data-desc="Solid card, thin accent edge">Minimal</option>
                 <option value="holo" data-swatch="linear-gradient(120deg,#ff9a9e,#fecfef,#a1c4fd,#c2e9fb)" data-desc="Frosted glass, rainbow edge">Holo</option>
                 <option value="burst" data-swatch="repeating-conic-gradient(#ff4fc8 0 10deg,#2a0a46 10deg 30deg)" data-desc="Rays and confetti, no card">Burst</option>
-                <option value="clean" data-swatch="linear-gradient(135deg,transparent 45%,#ffffff 45% 55%,transparent 55%), #23232e" data-desc="No background — picture and big text">Clean</option>
                 <option value="outline" data-swatch="radial-gradient(circle,#fff 30%,#b44fff 31% 55%,#23232e 56%)" data-desc="No background — outlined sticker text">Outline</option>
                 <option value="stack" data-swatch="radial-gradient(circle at 50% 35%,#fff 18%,transparent 19%), linear-gradient(#23232e 60%,#fff 60% 70%,#23232e 70%)" data-desc="No background — picture on top, name below">Stack</option>
-                              <option value="pill" data-swatch="radial-gradient(circle at 25% 50%,#fff 18%,transparent 19%), linear-gradient(#1a1a24,#0c0c12)" data-desc="Slim frosted capsule">Pill</option>
-                <option value="neon" data-swatch="linear-gradient(#0e0e16 62%,#b44fff 62% 70%,#0e0e16 70%)" data-desc="No background — glowing name, underlined">Neon</option>
-                <option value="ribbon" data-swatch="linear-gradient(100deg,#b44fff,#2a1240)" data-desc="Bold banner in the accent colour">Ribbon</option>
               </select>
               <button type="button" class="wgear" data-look="follow" title="Colours and size" aria-label="Colours and size" aria-expanded="false"><svg class="icon"><use href="#icon-settings"></use></svg></button>
             </div>
@@ -2796,14 +2812,12 @@
               <span style="font-size:11px;color:var(--text-dim);">Style:</span>
               <select id="alert-style-select-admin" class="form-input" style="width:150px;font-size:11px;padding:4px 8px;">
                 <option value="classic" data-swatch="linear-gradient(135deg,#241800,#ffb300)" data-desc="Dark card with a gold glow">Classic</option>
+                <option value="frame-royal" data-swatch="linear-gradient(135deg,#0d0c0a 0 52%,#e6c46a 52% 64%,#0d0c0a 64%)" data-desc="Black and gold picture frame — the crown drops in">Royal Gold</option>
+                <option value="frame-crimson" data-swatch="linear-gradient(135deg,#4a0707 0 50%,#e3b54f 50% 62%,#9c1414 62%)" data-desc="Red and gold frame — crown, stamp and embers">Crimson</option>
                 <option value="minimal" data-swatch="linear-gradient(135deg,#101018 70%,#ffd700 70%)" data-desc="Solid card, thin gold edge">Minimal</option>
-                <option value="holo" data-swatch="linear-gradient(120deg,#ff9a9e,#fecfef,#a1c4fd,#c2e9fb)" data-desc="Frosted glass, rainbow edge">Holo</option>
                 <option value="clean" data-swatch="linear-gradient(135deg,transparent 45%,#ffffff 45% 55%,transparent 55%), #23232e" data-desc="No background — picture and big text">Clean</option>
                 <option value="outline" data-swatch="radial-gradient(circle,#fff 30%,#ffc83d 31% 55%,#23232e 56%)" data-desc="No background — outlined sticker text">Outline</option>
                 <option value="stack" data-swatch="radial-gradient(circle at 50% 35%,#fff 18%,transparent 19%), linear-gradient(#23232e 60%,#fff 60% 70%,#23232e 70%)" data-desc="No background — picture on top, name below">Stack</option>
-                              <option value="pill" data-swatch="radial-gradient(circle at 25% 50%,#fff 18%,transparent 19%), linear-gradient(#1a1a24,#0c0c12)" data-desc="Slim frosted capsule">Pill</option>
-                <option value="neon" data-swatch="linear-gradient(#0e0e16 62%,#ffc83d 62% 70%,#0e0e16 70%)" data-desc="No background — glowing name, underlined">Neon</option>
-                <option value="ribbon" data-swatch="linear-gradient(100deg,#ffc83d,#2a1240)" data-desc="Bold banner in the accent colour">Ribbon</option>
               </select>
               <button type="button" class="wgear" data-look="admin" title="Colours and size" aria-label="Colours and size" aria-expanded="false"><svg class="icon"><use href="#icon-settings"></use></svg></button>
             </div>
@@ -2870,6 +2884,7 @@
                 <option value="candy">Candy</option>
                 <option value="aurora">Aurora</option>
                 <option value="lava">Lava</option>
+                <option value="potion">Potion (heart bottle)</option>
               </select>
             </div>
             <div class="mini-prev" data-widget="like-goal.html" data-w="260" data-h="340" style="margin:2px 12px 10px;"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
@@ -2891,6 +2906,14 @@
                 <input type="text" id="goal-follow-title" class="form-input" data-goal-title="follow" maxlength="60" dir="auto" style="flex:1;min-width:150px;font-size:12px;padding:4px 8px;" />
                 <button class="btn-add" data-goal-title-set="follow">Set</button>
               </div>
+              <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+                <select id="goal-follow-style" class="form-input" data-goal-style="follow" style="width:220px;font-size:11px;padding:4px 8px;">
+                  <option value="classic">Classic</option>
+                  <option value="glow">Glow (striped neon)</option>
+                  <option value="royal">Royal Wings</option>
+                </select>
+              </div>
               <div class="mini-prev" data-widget="goal-bar.html?type=follow&amp;demo=1" data-w="460" data-h="88" style="margin:2px 12px 10px;"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
             </div>
             <div class="source-card" data-goal="like">
@@ -2909,6 +2932,14 @@
                 <span style="font-size:11px;color:var(--text-dim);">Title:</span>
                 <input type="text" id="goal-like-title" class="form-input" data-goal-title="like" maxlength="60" dir="auto" style="flex:1;min-width:150px;font-size:12px;padding:4px 8px;" />
                 <button class="btn-add" data-goal-title-set="like">Set</button>
+              </div>
+              <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+                <select id="goal-like-style" class="form-input" data-goal-style="like" style="width:220px;font-size:11px;padding:4px 8px;">
+                  <option value="classic">Classic</option>
+                  <option value="glow">Glow (striped neon)</option>
+                  <option value="royal">Royal Wings</option>
+                </select>
               </div>
               <div class="mini-prev" data-widget="goal-bar.html?type=like&amp;demo=1" data-w="460" data-h="88" style="margin:2px 12px 10px;"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
             </div>
@@ -2929,6 +2960,14 @@
                 <input type="text" id="goal-heart-title" class="form-input" data-goal-title="heart" maxlength="60" dir="auto" style="flex:1;min-width:150px;font-size:12px;padding:4px 8px;" />
                 <button class="btn-add" data-goal-title-set="heart">Set</button>
               </div>
+              <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+                <select id="goal-heart-style" class="form-input" data-goal-style="heart" style="width:220px;font-size:11px;padding:4px 8px;">
+                  <option value="classic">Classic</option>
+                  <option value="glow">Glow (striped neon)</option>
+                  <option value="royal">Royal Wings</option>
+                </select>
+              </div>
               <div style="font-size:10px;color:var(--text-dim);margin:0 12px 4px;">Counts sends of the gift named in your Special Gift setting (default “Heart Me”).</div>
               <div class="mini-prev" data-widget="goal-bar.html?type=heart&amp;demo=1" data-w="460" data-h="88" style="margin:2px 12px 10px;"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
             </div>
@@ -2948,6 +2987,14 @@
                 <span style="font-size:11px;color:var(--text-dim);">Title:</span>
                 <input type="text" id="goal-gift-title" class="form-input" data-goal-title="gift" maxlength="60" dir="auto" style="flex:1;min-width:150px;font-size:12px;padding:4px 8px;" />
                 <button class="btn-add" data-goal-title-set="gift">Set</button>
+              </div>
+              <div class="source-config-row">
+                <span style="font-size:11px;color:var(--text-dim);">Style:</span>
+                <select id="goal-gift-style" class="form-input" data-goal-style="gift" style="width:220px;font-size:11px;padding:4px 8px;">
+                  <option value="classic">Classic</option>
+                  <option value="glow">Glow (striped neon)</option>
+                  <option value="royal">Royal Wings</option>
+                </select>
               </div>
               <div class="mini-prev" data-widget="goal-bar.html?type=gift&amp;demo=1" data-w="460" data-h="88" style="margin:2px 12px 10px;"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
             </div>
@@ -3648,12 +3695,31 @@
       <div class="panel">
         <div class="panel-header"><span class="panel-title"><svg class="icon panel-icon"><use href="#icon-heart"></use></svg> Support Link</span><span class="panel-sub">Your tip / follow link on screen</span></div>
         <div class="panel-body" style="gap:10px;">
-          <div class="panel-hint">A "support link in the bio" reminder that floats on your stream as a wobbling liquid blob. Set the text and colour; the preview updates as you type.</div>
-          <div class="mini-prev" data-widget="support-link.html" data-w="640" data-h="300" style="margin:0 0 4px;background:#0b0b0f;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--border);"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
+          <div class="panel-hint">A "support link in the bio" reminder for your stream, see-through by default. Pick a look: the festive card (crown, crystal heart, treasure chest, ribbon), or just the words with motion — a spinning orbit ring, swirling paint drops, or glowing neon with liquid drops. The preview updates as you type.</div>
+          <div class="mini-prev" data-widget="support-link.html" data-w="592" data-h="472" style="margin:0 0 4px;background:#0b0b0f;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--border);"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe></div>
           <label class="sl-tog" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;"><span style="font-size:13px;font-weight:700;">Show this widget</span><span class="toggle-switch"><input type="checkbox" id="sl-enabled" checked/><span class="toggle-slider"></span></span></label>
+          <label class="sl-tog sl-card-only" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;"><span style="font-size:13px;font-weight:700;">Card behind it <small style="font-weight:500;color:var(--text-dim);">— off: fully see-through on your stream</small></span><span class="toggle-switch"><input type="checkbox" id="sl-bg"/><span class="toggle-slider"></span></span></label>
           <div class="sl-grid">
-            <label class="sl-f"><span>Text</span><input type="text" id="sl-text" class="form-input" placeholder="رابط الدعم بالبايو" maxlength="80"/></label>
-            <label class="sl-f sl-f-sm"><span>Colour</span><input type="color" id="sl-color" class="form-input" value="#ff2b2b" style="height:38px;padding:3px;"/></label>
+            <label class="sl-f sl-full"><span>Style</span><select id="sl-style" class="form-input">
+              <option value="card">Festive card — crown, heart, chest, ribbon</option>
+              <option value="orbit">Orbit ring — words + a spinning coloured ring</option>
+              <option value="splash">Paint splash — two lines + swirling paint drops</option>
+              <option value="neon">Neon — glowing words + liquid drops</option>
+            </select></label>
+            <label class="sl-f sl-full"><span>Text</span><input type="text" id="sl-text" class="form-input" placeholder="رابط الدعم بالبايو" maxlength="80"/></label>
+            <label class="sl-f sl-full sl-splash-only"><span>Second line (big, in colour)</span><input type="text" id="sl-line2" class="form-input" placeholder="في البايو" maxlength="40"/></label>
+            <div class="sl-f sl-full sl-fx-only"><span>Colour</span><div class="sl-swatches" id="sl-swatches">
+              <button type="button" class="sl-sw" data-c="#ff4fd8" style="--sw:#ff4fd8" title="Pink" aria-label="Pink"></button>
+              <button type="button" class="sl-sw" data-c="#ffffff" style="--sw:#ffffff" title="White" aria-label="White"></button>
+              <button type="button" class="sl-sw" data-c="#2a6bff" style="--sw:#2a6bff" title="Blue" aria-label="Blue"></button>
+              <button type="button" class="sl-sw" data-c="#9b6bff" style="--sw:#9b6bff" title="Purple" aria-label="Purple"></button>
+              <button type="button" class="sl-sw" data-c="#ff2338" style="--sw:#ff2338" title="Red" aria-label="Red"></button>
+              <button type="button" class="sl-sw" data-c="#ffc400" style="--sw:#ffc400" title="Yellow" aria-label="Yellow"></button>
+              <input type="color" id="sl-accent" class="form-input" value="#ff4fd8" title="Any colour" aria-label="Any colour"/>
+            </div></div>
+            <label class="sl-f sl-full sl-card-only"><span>Ribbon text</span><input type="text" id="sl-ribbon" class="form-input" placeholder="DONATION LINK IN BIO" maxlength="40"/></label>
+            <label class="sl-f sl-full sl-card-only"><span>Small line</span><input type="text" id="sl-sub" class="form-input" placeholder="SUPPORT THE STREAM • أدعم البث" maxlength="60"/></label>
+            <label class="sl-f sl-f-sm sl-card-only"><span>Ribbon colour</span><input type="color" id="sl-color" class="form-input" value="#d6455b" style="height:38px;padding:3px;"/></label>
             <label class="sl-f"><span>Position</span><select id="sl-position" class="form-input">
               <option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option>
               <option value="top-right">Top right</option><option value="top-left">Top left</option>
@@ -3675,6 +3741,27 @@
     <div id="tab-player" class="tab-content hidden content-grid player-tab">
       
       <div class="left-column">
+
+        
+        <div class="panel yt-search-panel">
+          <div class="panel-body">
+            <div class="yt-search-bar">
+              <svg class="icon yt-search-ico"><use href="#icon-search"></use></svg>
+              <input id="yt-search-input" type="text" class="form-input" placeholder="Search a song, or paste a YouTube link…" autocomplete="off" spellcheck="false" />
+              <button class="yt-search-go" id="yt-search-btn" title="Search" aria-label="Search"><svg class="icon"><use href="#icon-search"></use></svg></button>
+              
+              <div class="yt-suggest" id="yt-suggest" role="listbox" hidden></div>
+            </div>
+            <div id="yt-search-status" class="yt-search-status"></div>
+            <div id="yt-search-keys" class="yt-keys" hidden>
+              <span><kbd>↑</kbd><kbd>↓</kbd>choose</span>
+              <span><kbd>Enter</kbd>play</span>
+              <span><kbd>⇧ Enter</kbd>add to playlist</span>
+              <span><kbd>Alt 1–9</kbd>play that number</span>
+            </div>
+            <div id="yt-search-grid" class="yt-search-grid"></div>
+          </div>
+        </div>
 
         
         <div class="panel np-panel">
@@ -3715,27 +3802,6 @@
             <span class="np-time" id="np-time-dur">0:00</span>
           </div>
           <div id="player-test-status" class="np-status"></div>
-        </div>
-
-        
-        <div class="panel yt-search-panel">
-          <div class="panel-body">
-            <div class="yt-search-bar">
-              <svg class="icon yt-search-ico"><use href="#icon-search"></use></svg>
-              <input id="yt-search-input" type="text" class="form-input" placeholder="Search a song, or paste a YouTube link…" autocomplete="off" spellcheck="false" />
-              <button class="yt-search-go" id="yt-search-btn" title="Search" aria-label="Search"><svg class="icon"><use href="#icon-search"></use></svg></button>
-              
-              <div class="yt-suggest" id="yt-suggest" role="listbox" hidden></div>
-            </div>
-            <div id="yt-search-status" class="yt-search-status"></div>
-            <div id="yt-search-keys" class="yt-keys" hidden>
-              <span><kbd>↑</kbd><kbd>↓</kbd>choose</span>
-              <span><kbd>Enter</kbd>play</span>
-              <span><kbd>⇧ Enter</kbd>add to playlist</span>
-              <span><kbd>Alt 1–9</kbd>play that number</span>
-            </div>
-            <div id="yt-search-grid" class="yt-search-grid"></div>
-          </div>
         </div>
 
         
@@ -3901,7 +3967,7 @@
       </div>
     </div>
   </div>
-  <script>function x195_1_0x1f0d(_0x449653,_0x2b6892){var _0x1f0d45=x195_1_0x2b68();return x195_1_0x1f0d=function(_0x37b863,_0x154ed9){_0x37b863=_0x37b863-0xa6;var _0x5defce=_0x1f0d45[_0x37b863];return _0x5defce;},x195_1_0x1f0d(_0x449653,_0x2b6892);}(function(){var _0x480a1f=x195_1_0x1f0d,_0x1fb405=null;function _0x2709a3(_0x13b044){var _0x2d921=x195_1_0x1f0d,_0x4e92fa=_0x13b044[_0x2d921(0xb3)](_0x2d921(0xae)),_0x26e248=document['getElementById'](_0x4e92fa);if(!_0x26e248)return;var _0x498564=parseFloat(_0x26e248['value'])||0x0,_0x3bfe17=parseFloat(_0x13b044[_0x2d921(0xb3)](_0x2d921(0xb0)))||0x0,_0x15d482=_0x13b044[_0x2d921(0xb3)]('data-min')!==null?parseFloat(_0x13b044[_0x2d921(0xb3)]('data-min')):-0x270f,_0x54c55b=_0x13b044['getAttribute'](_0x2d921(0xa6))!==null?parseFloat(_0x13b044[_0x2d921(0xb3)](_0x2d921(0xa6))):0x270f;_0x26e248[_0x2d921(0xad)]=Math[_0x2d921(0xb1)](_0x15d482,Math[_0x2d921(0xab)](_0x54c55b,_0x498564+_0x3bfe17)),_0x26e248[_0x2d921(0xa7)](new Event(_0x2d921(0xaa),{'bubbles':!![]}));}function _0xfe2ed5(){clearTimeout(_0x1fb405),clearInterval(_0x1fb405),_0x1fb405=null;}document[_0x480a1f(0xb2)](_0x480a1f(0xac),function(_0x2aee95){var _0x3479e3=_0x480a1f,_0x4061c4=_0x2aee95['target'][_0x3479e3(0xa8)]('.stepper-btn[data-target]');if(!_0x4061c4)return;_0x2aee95[_0x3479e3(0xa9)](),_0x2709a3(_0x4061c4),_0x1fb405=setTimeout(function(){_0x1fb405=setInterval(function(){_0x2709a3(_0x4061c4);},0x4b);},0x17c);}),document[_0x480a1f(0xb2)]('mouseup',_0xfe2ed5),document[_0x480a1f(0xb2)](_0x480a1f(0xaf),_0xfe2ed5);}());function x195_1_0x2b68(){var _0xb8afce=['data-max','dispatchEvent','closest','preventDefault','input','min','mousedown','value','data-target','mouseleave','data-step','max','addEventListener','getAttribute'];x195_1_0x2b68=function(){return _0xb8afce;};return x195_1_0x2b68();}</script>
+  <script>(function(){var _0x52f0c0=x344_1_0x4b3f,_0x1dd39f=null;function _0x28c737(_0x19537e){var _0x198462=x344_1_0x4b3f,_0x4e5d52=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1bb)),_0x3fb1c7=document[_0x198462(0x1b1)](_0x4e5d52);if(!_0x3fb1c7)return;var _0x16667b=parseFloat(_0x3fb1c7[_0x198462(0x1af)])||0x0,_0x22819e=parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b9)))||0x0,_0x4ae7ec=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b6))!==null?parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b6))):-0x270f,_0x5d6947=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1be))!==null?parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1be))):0x270f;_0x3fb1c7[_0x198462(0x1af)]=Math[_0x198462(0x1ba)](_0x4ae7ec,Math[_0x198462(0x1bc)](_0x5d6947,_0x16667b+_0x22819e)),_0x3fb1c7[_0x198462(0x1bd)](new Event(_0x198462(0x1b3),{'bubbles':!![]}));}function _0x192be7(){clearTimeout(_0x1dd39f),clearInterval(_0x1dd39f),_0x1dd39f=null;}document[_0x52f0c0(0x1b8)](_0x52f0c0(0x1b5),function(_0x584328){var _0x157b2b=_0x52f0c0,_0x5b9108=_0x584328[_0x157b2b(0x1b7)]['closest'](_0x157b2b(0x1b0));if(!_0x5b9108)return;_0x584328[_0x157b2b(0x1ae)](),_0x28c737(_0x5b9108),_0x1dd39f=setTimeout(function(){_0x1dd39f=setInterval(function(){_0x28c737(_0x5b9108);},0x4b);},0x17c);}),document[_0x52f0c0(0x1b8)](_0x52f0c0(0x1b2),_0x192be7),document[_0x52f0c0(0x1b8)]('mouseleave',_0x192be7);}());function x344_1_0x4b3f(_0x39c977,_0x251e47){var _0x4b3f33=x344_1_0x251e();return x344_1_0x4b3f=function(_0xae73c1,_0x1d5a9d){_0xae73c1=_0xae73c1-0x1ae;var _0x54f895=_0x4b3f33[_0xae73c1];return _0x54f895;},x344_1_0x4b3f(_0x39c977,_0x251e47);}function x344_1_0x251e(){var _0x4c3f8a=['preventDefault','value','.stepper-btn[data-target]','getElementById','mouseup','input','getAttribute','mousedown','data-min','target','addEventListener','data-step','max','data-target','min','dispatchEvent','data-max'];x344_1_0x251e=function(){return _0x4c3f8a;};return x344_1_0x251e();}</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>
