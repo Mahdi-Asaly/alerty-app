@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>const x344_0_0x39145c=x344_0_0x2be1;try{const t=localStorage['getItem']('appTheme'),d=document[x344_0_0x39145c(0x1ba)]['dataset'];if(t===x344_0_0x39145c(0x1b7))d['theme']=x344_0_0x39145c(0x1b9),d['skin']=x344_0_0x39145c(0x1b7);else{if(t&&t!=='dark'&&/^[a-z]+$/['test'](t))d[x344_0_0x39145c(0x1b8)]=t;}}catch(x344_0_0x3f7d13){}function x344_0_0x2be1(_0x39b816,_0x347a28){const _0x2be1db=x344_0_0x347a();return x344_0_0x2be1=function(_0x449100,_0x29c1f9){_0x449100=_0x449100-0x1b7;let _0x5dca91=_0x2be1db[_0x449100];return _0x5dca91;},x344_0_0x2be1(_0x39b816,_0x347a28);}function x344_0_0x347a(){const _0x150287=['glacier','theme','light','documentElement'];x344_0_0x347a=function(){return _0x150287;};return x344_0_0x347a();}</script>
+  <script>const x363_0_0x5e1474=x363_0_0x5a1b;function x363_0_0x382f(){const _0x39601b=['dark','glacier','theme','dataset','appTheme','light','skin','documentElement'];x363_0_0x382f=function(){return _0x39601b;};return x363_0_0x382f();}function x363_0_0x5a1b(_0x1e1ca2,_0x382fc7){const _0x5a1bce=x363_0_0x382f();return x363_0_0x5a1b=function(_0x438a5b,_0x48629c){_0x438a5b=_0x438a5b-0xd4;let _0x4c03d8=_0x5a1bce[_0x438a5b];return _0x4c03d8;},x363_0_0x5a1b(_0x1e1ca2,_0x382fc7);}try{const t=localStorage['getItem'](x363_0_0x5e1474(0xd8)),d=document[x363_0_0x5e1474(0xdb)][x363_0_0x5e1474(0xd7)];if(t===x363_0_0x5e1474(0xd5))d[x363_0_0x5e1474(0xd6)]=x363_0_0x5e1474(0xd9),d[x363_0_0x5e1474(0xda)]='glacier';else{if(t&&t!==x363_0_0x5e1474(0xd4)&&/^[a-z]+$/['test'](t))d[x363_0_0x5e1474(0xd6)]=t;}}catch(x363_0_0xdab4e7){}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -2163,7 +2163,12 @@
           
           <div class="act-filters" id="act-filters" role="tablist" aria-label="Show actions for"></div>
           <div id="triggers-list" class="triggers-list"></div>
-          <div id="triggers-empty" class="empty-state">No actions yet — click <strong>+ Add Action</strong></div>
+          <div id="triggers-empty" class="empty-state act-empty">
+            <div class="act-empty-ico"><svg class="icon"><use href="#icon-zap"></use></svg></div>
+            <div class="act-empty-t">No actions yet</div>
+            <div class="act-empty-s">An action plays an alert, a sound or a video when a gift, likes, a follow or a join comes in.</div>
+            <button type="button" class="act-add" id="triggers-empty-add"><svg class="icon"><use href="#icon-plus"></use></svg> Add your first action</button>
+          </div>
         </div>
       </div>
       <div class="actions-right">
@@ -2572,6 +2577,7 @@
                 <option value="ramadan">Ramadan (Lanterns)</option>
                 <option value="girls">Girls (Queen · Princess · Angel · Fairy)</option>
                 <option value="akm">AKM (Glacier · Seven Seas · Tyrant · Hellfire)</option>
+                <option value="fantasy">Fantasy (Celestial · Steampunk · Sylvan · Cyber)</option>
               </select>
               <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">Ranks:</span>
               <select id="top3-metric-select" class="form-input" style="width:150px;font-size:12px;padding:5px 8px;" title="Which leaderboard this widget shows — Both alternates between them in the same browser source">
@@ -3673,8 +3679,12 @@
           
           <div class="mini-prev" data-widget="social-media.html" data-w="640" data-h="240" style="margin:0 0 4px;background:#0b0b0f;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--border);"><iframe frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay"></iframe>
             <div class="prev-off-note hidden" id="social-off-note"><span>Social Media is off in Notifications, so nothing shows on your stream.</span><button type="button" class="btn-primary" id="social-off-on">Turn on</button></div></div>
-          <div id="social-inputs" style="display:flex;flex-direction:column;gap:8px;"></div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px;">
+          <div class="sm-ctl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--text-dim);" for="social-style">Style:</label>
+            <select id="social-style" class="form-input" style="font-size:12px;padding:4px 8px;width:150px;">
+              <option value="neon">Neon card</option>
+              <option value="eye">Classic eye</option>
+            </select>
             <label style="font-size:12px;color:var(--text-dim);">Show:</label>
             <select id="social-mode" class="form-input" style="font-size:12px;padding:4px 8px;width:150px;">
               <option value="rotate">One at a time (rotate)</option>
@@ -3684,6 +3694,7 @@
             <input type="number" id="social-interval" class="form-input" value="5" min="2" max="60" style="width:56px;font-size:12px;"/>
             <span style="font-size:12px;color:var(--text-dim);">sec</span>
           </div>
+          <div id="social-inputs" style="display:flex;flex-direction:column;gap:8px;"></div>
           <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer;padding:8px 10px;background:var(--surface2);border-radius:10px;">
             <input type="checkbox" id="social-promo-app"/> 🚀 Promote Alerty in the rotation — adds a "Get this app free" card with our logo alongside your handles
           </label>
@@ -3967,7 +3978,7 @@
       </div>
     </div>
   </div>
-  <script>(function(){var _0x52f0c0=x344_1_0x4b3f,_0x1dd39f=null;function _0x28c737(_0x19537e){var _0x198462=x344_1_0x4b3f,_0x4e5d52=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1bb)),_0x3fb1c7=document[_0x198462(0x1b1)](_0x4e5d52);if(!_0x3fb1c7)return;var _0x16667b=parseFloat(_0x3fb1c7[_0x198462(0x1af)])||0x0,_0x22819e=parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b9)))||0x0,_0x4ae7ec=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b6))!==null?parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1b6))):-0x270f,_0x5d6947=_0x19537e[_0x198462(0x1b4)](_0x198462(0x1be))!==null?parseFloat(_0x19537e[_0x198462(0x1b4)](_0x198462(0x1be))):0x270f;_0x3fb1c7[_0x198462(0x1af)]=Math[_0x198462(0x1ba)](_0x4ae7ec,Math[_0x198462(0x1bc)](_0x5d6947,_0x16667b+_0x22819e)),_0x3fb1c7[_0x198462(0x1bd)](new Event(_0x198462(0x1b3),{'bubbles':!![]}));}function _0x192be7(){clearTimeout(_0x1dd39f),clearInterval(_0x1dd39f),_0x1dd39f=null;}document[_0x52f0c0(0x1b8)](_0x52f0c0(0x1b5),function(_0x584328){var _0x157b2b=_0x52f0c0,_0x5b9108=_0x584328[_0x157b2b(0x1b7)]['closest'](_0x157b2b(0x1b0));if(!_0x5b9108)return;_0x584328[_0x157b2b(0x1ae)](),_0x28c737(_0x5b9108),_0x1dd39f=setTimeout(function(){_0x1dd39f=setInterval(function(){_0x28c737(_0x5b9108);},0x4b);},0x17c);}),document[_0x52f0c0(0x1b8)](_0x52f0c0(0x1b2),_0x192be7),document[_0x52f0c0(0x1b8)]('mouseleave',_0x192be7);}());function x344_1_0x4b3f(_0x39c977,_0x251e47){var _0x4b3f33=x344_1_0x251e();return x344_1_0x4b3f=function(_0xae73c1,_0x1d5a9d){_0xae73c1=_0xae73c1-0x1ae;var _0x54f895=_0x4b3f33[_0xae73c1];return _0x54f895;},x344_1_0x4b3f(_0x39c977,_0x251e47);}function x344_1_0x251e(){var _0x4c3f8a=['preventDefault','value','.stepper-btn[data-target]','getElementById','mouseup','input','getAttribute','mousedown','data-min','target','addEventListener','data-step','max','data-target','min','dispatchEvent','data-max'];x344_1_0x251e=function(){return _0x4c3f8a;};return x344_1_0x251e();}</script>
+  <script>(function(){var _0x11e84f=x363_1_0x2714,_0x4fec0d=null;function _0xaee876(_0x2fd9c9){var _0x43a1f9=x363_1_0x2714,_0x3e2740=_0x2fd9c9[_0x43a1f9(0xcf)](_0x43a1f9(0xc6)),_0x29cf87=document['getElementById'](_0x3e2740);if(!_0x29cf87)return;var _0x198fc9=parseFloat(_0x29cf87[_0x43a1f9(0xc7)])||0x0,_0x25cf5d=parseFloat(_0x2fd9c9['getAttribute'](_0x43a1f9(0xcb)))||0x0,_0x546731=_0x2fd9c9[_0x43a1f9(0xcf)]('data-min')!==null?parseFloat(_0x2fd9c9['getAttribute']('data-min')):-0x270f,_0x1cd27a=_0x2fd9c9['getAttribute'](_0x43a1f9(0xca))!==null?parseFloat(_0x2fd9c9[_0x43a1f9(0xcf)]('data-max')):0x270f;_0x29cf87[_0x43a1f9(0xc7)]=Math['max'](_0x546731,Math['min'](_0x1cd27a,_0x198fc9+_0x25cf5d)),_0x29cf87[_0x43a1f9(0xcc)](new Event(_0x43a1f9(0xc9),{'bubbles':!![]}));}function _0x3c0bb2(){clearTimeout(_0x4fec0d),clearInterval(_0x4fec0d),_0x4fec0d=null;}document['addEventListener'](_0x11e84f(0xd0),function(_0x36b4da){var _0x10f0de=_0x11e84f,_0x46140e=_0x36b4da[_0x10f0de(0xce)]['closest'](_0x10f0de(0xc5));if(!_0x46140e)return;_0x36b4da[_0x10f0de(0xc8)](),_0xaee876(_0x46140e),_0x4fec0d=setTimeout(function(){_0x4fec0d=setInterval(function(){_0xaee876(_0x46140e);},0x4b);},0x17c);}),document[_0x11e84f(0xc4)]('mouseup',_0x3c0bb2),document[_0x11e84f(0xc4)](_0x11e84f(0xcd),_0x3c0bb2);}());function x363_1_0x2714(_0x3cfaf7,_0x495281){var _0x27144d=x363_1_0x4952();return x363_1_0x2714=function(_0x2c1195,_0x104afc){_0x2c1195=_0x2c1195-0xc4;var _0x1a756a=_0x27144d[_0x2c1195];return _0x1a756a;},x363_1_0x2714(_0x3cfaf7,_0x495281);}function x363_1_0x4952(){var _0x2f2ad2=['addEventListener','.stepper-btn[data-target]','data-target','value','preventDefault','input','data-max','data-step','dispatchEvent','mouseleave','target','getAttribute','mousedown'];x363_1_0x4952=function(){return _0x2f2ad2;};return x363_1_0x4952();}</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>
