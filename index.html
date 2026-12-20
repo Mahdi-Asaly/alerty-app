@@ -781,6 +781,7 @@ document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('clic
 (function () {
   const REPO = 'Mahdi-Asaly/alerty-app';
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
+  const API_LIST = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
 
   const els = {
     versionNote: document.getElementById('version-note'),
@@ -820,9 +821,9 @@ document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('clic
       }
       return;
     }
-    const { release, dmg, winExe, checksumRows } = lastRelease;
-    setLinks(els.btnMac, dmg && dmg.browser_download_url, dmg ? t('dl_mac')(release.tag_name) : t('dl_mac_soon'));
-    setLinks(els.btnWin, winExe && winExe.browser_download_url, winExe ? t('dl_win')(release.tag_name) : t('dl_win_soon'));
+    const { release, dmg, winExe, macTag, winTag, checksumRows } = lastRelease;
+    setLinks(els.btnMac, dmg && dmg.browser_download_url, dmg ? t('dl_mac')(macTag || release.tag_name) : t('dl_mac_soon'));
+    setLinks(els.btnWin, winExe && winExe.browser_download_url, winExe ? t('dl_win')(winTag || release.tag_name) : t('dl_win_soon'));
     els.versionNote.innerHTML = t('version_note')(release.tag_name, REPO);
     els.downloadSub.textContent = t('download_sub')(release.tag_name, new Date(release.published_at).toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US'));
     els.checksumBox.innerHTML = checksumRows.length
@@ -842,15 +843,32 @@ document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('clic
       els.versionNote.innerHTML = t('version_note')('v1.0.22', REPO);
       return;
     }
-    const assets = release.assets || [];
-    const dmg = assets.find(a => a.name.endsWith('.dmg'));
-    const winExe = assets.find(a => /setup/i.test(a.name) && a.name.endsWith('.exe')) || assets.find(a => a.name.endsWith('.exe') && !/portable/i.test(a.name)) || assets.find(a => a.name.endsWith('.exe'));
-    const macYml = assets.find(a => a.name === 'latest-mac.yml');
-    const winYml = assets.find(a => a.name === 'latest.yml');
+    const findDmg = (assets) => assets.find(a => a.name.endsWith('.dmg'));
+    const findExe = (assets) => assets.find(a => /setup/i.test(a.name) && a.name.endsWith('.exe')) || assets.find(a => a.name.endsWith('.exe') && !/portable/i.test(a.name)) || assets.find(a => a.name.endsWith('.exe'));
+    let macRel = release, winRel = release;
+    let dmg = findDmg(release.assets || []);
+    let winExe = findExe(release.assets || []);
+    // The newest release can be missing one platform for a while (a build
+    // still running or failed). Offer the newest release that has it instead
+    // of "coming soon": the app's update box sends customers here.
+    if (!dmg || !winExe) {
+      try {
+        const res = await fetch(API_LIST, { headers: { Accept: 'application/vnd.github+json' } });
+        const list = res.ok ? await res.json() : [];
+        for (const r of list) {
+          if (r.draft || r.prerelease) continue;
+          if (!dmg) { const a = findDmg(r.assets || []); if (a) { dmg = a; macRel = r; } }
+          if (!winExe) { const a = findExe(r.assets || []); if (a) { winExe = a; winRel = r; } }
+          if (dmg && winExe) break;
+        }
+      } catch (_) { /* the "coming soon" label stays */ }
+    }
+    const macYml = (macRel.assets || []).find(a => a.name === 'latest-mac.yml');
+    const winYml = (winRel.assets || []).find(a => a.name === 'latest.yml');
     const checksumRows = [];
     if (dmg && macYml) checksumRows.push({ plat: 'macOS', name: dmg.name, sha: await fetchYamlSha512(macYml.browser_download_url, dmg.name) });
     if (winExe && winYml) checksumRows.push({ plat: 'Windows', name: winExe.name, sha: await fetchYamlSha512(winYml.browser_download_url, winExe.name) });
-    lastRelease = { release, dmg, winExe, checksumRows };
+    lastRelease = { release, dmg, winExe, macTag: macRel.tag_name, winTag: winRel.tag_name, checksumRows };
     renderReleaseDependentText();
   }
   init();
