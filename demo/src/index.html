@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alerty — TikTok Live</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>function x461_0_0x1970(_0x15078e,_0x3de8ee){const _0x197069=x461_0_0x3de8();return x461_0_0x1970=function(_0x26a3cb,_0x26a663){_0x26a3cb=_0x26a3cb-0x7e;let _0xcf1494=_0x197069[_0x26a3cb];return _0xcf1494;},x461_0_0x1970(_0x15078e,_0x3de8ee);}const x461_0_0x1ec1e8=x461_0_0x1970;function x461_0_0x3de8(){const _0x41a644=['light','glacier','skin','documentElement','appTheme','dark','theme','test'];x461_0_0x3de8=function(){return _0x41a644;};return x461_0_0x3de8();}try{const t=localStorage['getItem'](x461_0_0x1ec1e8(0x82)),d=document[x461_0_0x1ec1e8(0x81)]['dataset'];if(t===x461_0_0x1ec1e8(0x7f))d[x461_0_0x1ec1e8(0x84)]=x461_0_0x1ec1e8(0x7e),d[x461_0_0x1ec1e8(0x80)]=x461_0_0x1ec1e8(0x7f);else{if(t&&t!==x461_0_0x1ec1e8(0x83)&&/^[a-z]+$/[x461_0_0x1ec1e8(0x85)](t))d[x461_0_0x1ec1e8(0x84)]=t;}}catch(x461_0_0x48a10d){}</script>
+  <script>const x463_0_0x4fb17b=x463_0_0x1aea;function x463_0_0x1aea(_0x237936,_0x1f4f06){const _0x1aea65=x463_0_0x1f4f();return x463_0_0x1aea=function(_0x171a8e,_0x276e36){_0x171a8e=_0x171a8e-0x69;let _0x205f98=_0x1aea65[_0x171a8e];return _0x205f98;},x463_0_0x1aea(_0x237936,_0x1f4f06);}try{const t=localStorage[x463_0_0x4fb17b(0x69)](x463_0_0x4fb17b(0x6c)),d=document['documentElement']['dataset'];if(t===x463_0_0x4fb17b(0x6d))d['theme']='light',d['skin']=x463_0_0x4fb17b(0x6d);else{if(t&&t!=='dark'&&/^[a-z]+$/[x463_0_0x4fb17b(0x6a)](t))d[x463_0_0x4fb17b(0x6b)]=t;}}catch(x463_0_0x588801){}function x463_0_0x1f4f(){const _0x2666be=['getItem','test','theme','appTheme','glacier'];x463_0_0x1f4f=function(){return _0x2666be;};return x463_0_0x1f4f();}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -1862,7 +1862,7 @@
         
         <div class="panel" id="feelings-panel">
           <div class="panel-header" data-help="feelings">
-            <span class="panel-title">🎭 Feelings</span>
+            <span class="panel-title"><svg class="icon panel-icon"><use href="#icon-smile"></use></svg> Feelings</span>
             <label class="toggle-switch" style="margin-left:auto;"><input type="checkbox" id="feelings-enabled" checked/><span class="toggle-slider"></span></label>
           </div>
           <div class="panel-body" style="gap:8px;">
@@ -2157,6 +2157,7 @@
         <div class="panel" style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
           <div class="panel-header" data-help="actions-events">
             <span class="panel-title"><svg class="icon panel-icon"><use href="#icon-zap"></use></svg> Actions &amp; Events</span>
+            <span id="act-waiting" class="act-waiting" role="status" hidden></span>
             <button id="stop-alerts-btn" class="act-stop" title="Immediately stop any alert currently playing"><svg class="icon"><use href="#icon-square"></use></svg> Stop alert</button>
             <button id="add-trigger-btn" class="act-add"><svg class="icon"><use href="#icon-plus"></use></svg> Add action</button>
           </div>
@@ -2184,7 +2185,7 @@
               <div class="scr-text">
                 <div class="scr-top">
                   <span class="scr-name">Screen 1</span>
-                  <span class="scr-state"><span class="screen-status-dot" id="screen-status-1" title="Waiting for connection"></span><span id="screen-state-1">Not in OBS yet</span></span>
+                  <span class="scr-state"><span class="screen-status-dot" id="screen-status-1" title="Waiting for connection"></span><span id="screen-state-1">Not open yet</span></span>
                 </div>
                 <div class="source-url scr-url" id="url-screen-1">http://localhost:3000/video-alert.html</div>
               </div>
@@ -2195,13 +2196,13 @@
               <div class="scr-text">
                 <div class="scr-top">
                   <span class="scr-name">Screen 2</span>
-                  <span class="scr-state"><span class="screen-status-dot" id="screen-status-2" title="Waiting for connection"></span><span id="screen-state-2">Not in OBS yet</span></span>
+                  <span class="scr-state"><span class="screen-status-dot" id="screen-status-2" title="Waiting for connection"></span><span id="screen-state-2">Not open yet</span></span>
                 </div>
                 <div class="source-url scr-url" id="url-screen-2">http://localhost:3000/video-alert2.html</div>
               </div>
               <button class="yt-tool" id="copy-screen-2-btn" title="Copy the OBS browser-source link" aria-label="Copy link"><svg class="icon"><use href="#icon-copy"></use></svg></button>
             </div>
-            <div class="sources-hint" style="padding:0;">Set Browser Source size to match your stream (e.g. 1920×1080).</div>
+            <div class="sources-hint" style="padding:0;">The two links differ by one character: copy the one your action uses.</div>
           </div>
         </div>
         
@@ -3232,7 +3233,7 @@
             <span class="panel-sub">Applies across your widgets</span>
           </div>
           <div class="panel-body" style="gap:8px;">
-            <select id="wfont-select" class="form-input" style="width:100%;"></select>
+            <select id="wfont-select" aria-label="Widget font" class="form-input" style="width:100%;"></select>
             <div class="panel-hint" style="display:flex;align-items:center;gap:6px;">
               Changes apply instantly — no save needed.
               <span id="wfont-applied-badge" class="applied-badge">✓ Applied</span>
@@ -3401,7 +3402,7 @@
                   <div class="vset-pair">
                     <div>
                       <div class="vset-label">English voice</div>
-                      <select id="tts-az-en" class="form-input">
+                      <select id="tts-az-en" aria-label="English voice" class="form-input">
                         <option value="en-US-JennyNeural">Jenny — US female (warm)</option>
                         <option value="en-US-AriaNeural">Aria — US female</option>
                         <option value="en-GB-SoniaNeural">Sonia — UK female</option>
@@ -3410,7 +3411,7 @@
                     </div>
                     <div>
                       <div class="vset-label">Arabic voice</div>
-                      <select id="tts-az-ar" class="form-input">
+                      <select id="tts-az-ar" aria-label="Arabic voice" class="form-input">
                         <optgroup label="Levantine — شامي">
                           <option value="ar-SY-AmanyNeural">🇸🇾 Amany — Syrian female (best)</option>
                           <option value="ar-SY-LaithNeural">🇸🇾 Laith — Syrian male</option>
@@ -3978,7 +3979,7 @@
       </div>
     </div>
   </div>
-  <script>function x461_1_0x2633(_0x2dae6e,_0x1b0fb3){var _0x2633ea=x461_1_0x1b0f();return x461_1_0x2633=function(_0x527301,_0x55698f){_0x527301=_0x527301-0x1af;var _0x4b455c=_0x2633ea[_0x527301];return _0x4b455c;},x461_1_0x2633(_0x2dae6e,_0x1b0fb3);}function x461_1_0x1b0f(){var _0x29066b=['max','mouseleave','addEventListener','input','min','data-min','dispatchEvent','getElementById','value','data-target','getAttribute','data-max'];x461_1_0x1b0f=function(){return _0x29066b;};return x461_1_0x1b0f();}(function(){var _0x26d27a=x461_1_0x2633,_0x2a35d5=null;function _0x4df43b(_0x21115e){var _0x5100fe=x461_1_0x2633,_0x20a78c=_0x21115e['getAttribute'](_0x5100fe(0x1b8)),_0x2bb027=document[_0x5100fe(0x1b6)](_0x20a78c);if(!_0x2bb027)return;var _0xa5c4a5=parseFloat(_0x2bb027['value'])||0x0,_0x32940b=parseFloat(_0x21115e['getAttribute']('data-step'))||0x0,_0x2c39c1=_0x21115e[_0x5100fe(0x1b9)](_0x5100fe(0x1b4))!==null?parseFloat(_0x21115e[_0x5100fe(0x1b9)]('data-min')):-0x270f,_0x3478bb=_0x21115e[_0x5100fe(0x1b9)](_0x5100fe(0x1ba))!==null?parseFloat(_0x21115e[_0x5100fe(0x1b9)](_0x5100fe(0x1ba))):0x270f;_0x2bb027[_0x5100fe(0x1b7)]=Math[_0x5100fe(0x1af)](_0x2c39c1,Math[_0x5100fe(0x1b3)](_0x3478bb,_0xa5c4a5+_0x32940b)),_0x2bb027[_0x5100fe(0x1b5)](new Event(_0x5100fe(0x1b2),{'bubbles':!![]}));}function _0x3e32d1(){clearTimeout(_0x2a35d5),clearInterval(_0x2a35d5),_0x2a35d5=null;}document[_0x26d27a(0x1b1)]('mousedown',function(_0x4adb48){var _0x195cba=_0x4adb48['target']['closest']('.stepper-btn[data-target]');if(!_0x195cba)return;_0x4adb48['preventDefault'](),_0x4df43b(_0x195cba),_0x2a35d5=setTimeout(function(){_0x2a35d5=setInterval(function(){_0x4df43b(_0x195cba);},0x4b);},0x17c);}),document['addEventListener']('mouseup',_0x3e32d1),document[_0x26d27a(0x1b1)](_0x26d27a(0x1b0),_0x3e32d1);}());</script>
+  <script>function x463_1_0x57fc(_0x35c085,_0x57a24d){var _0x57fc5b=x463_1_0x57a2();return x463_1_0x57fc=function(_0x2ae16e,_0x16dbfc){_0x2ae16e=_0x2ae16e-0xce;var _0x1cd01a=_0x57fc5b[_0x2ae16e];return _0x1cd01a;},x463_1_0x57fc(_0x35c085,_0x57a24d);}function x463_1_0x57a2(){var _0x408b98=['value','addEventListener','max','input','dispatchEvent','closest','mousedown','getElementById','.stepper-btn[data-target]','data-max','min','mouseup','data-step','preventDefault','getAttribute'];x463_1_0x57a2=function(){return _0x408b98;};return x463_1_0x57a2();}(function(){var _0x4788d5=x463_1_0x57fc,_0x4ce87b=null;function _0x304869(_0x5c11b2){var _0x330574=x463_1_0x57fc,_0x4fd987=_0x5c11b2[_0x330574(0xdc)]('data-target'),_0x12335b=document[_0x330574(0xd5)](_0x4fd987);if(!_0x12335b)return;var _0x447835=parseFloat(_0x12335b[_0x330574(0xce)])||0x0,_0x18c29c=parseFloat(_0x5c11b2[_0x330574(0xdc)](_0x330574(0xda)))||0x0,_0x59247f=_0x5c11b2[_0x330574(0xdc)]('data-min')!==null?parseFloat(_0x5c11b2['getAttribute']('data-min')):-0x270f,_0x2345c5=_0x5c11b2['getAttribute'](_0x330574(0xd7))!==null?parseFloat(_0x5c11b2['getAttribute'](_0x330574(0xd7))):0x270f;_0x12335b[_0x330574(0xce)]=Math[_0x330574(0xd0)](_0x59247f,Math[_0x330574(0xd8)](_0x2345c5,_0x447835+_0x18c29c)),_0x12335b[_0x330574(0xd2)](new Event(_0x330574(0xd1),{'bubbles':!![]}));}function _0x1cbf18(){clearTimeout(_0x4ce87b),clearInterval(_0x4ce87b),_0x4ce87b=null;}document[_0x4788d5(0xcf)](_0x4788d5(0xd4),function(_0x11eb54){var _0x299fbc=_0x4788d5,_0x451b7b=_0x11eb54['target'][_0x299fbc(0xd3)](_0x299fbc(0xd6));if(!_0x451b7b)return;_0x11eb54[_0x299fbc(0xdb)](),_0x304869(_0x451b7b),_0x4ce87b=setTimeout(function(){_0x4ce87b=setInterval(function(){_0x304869(_0x451b7b);},0x4b);},0x17c);}),document[_0x4788d5(0xcf)](_0x4788d5(0xd9),_0x1cbf18),document[_0x4788d5(0xcf)]('mouseleave',_0x1cbf18);}());</script>
   <script src="prefs.js"></script>
   <script src="i18n.js"></script>
   <script src="license-gate.js"></script>

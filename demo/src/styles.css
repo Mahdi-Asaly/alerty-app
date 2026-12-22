@@ -3200,7 +3200,7 @@ input[type="radio"]:focus-visible {
 .notif-row-compact .notif-row-icon { width: 30px; height: 30px; border-radius: 9px; }
 .notif-row-compact .notif-row-icon .icon { width: 15px; height: 15px; }
 .notif-row-compact .notif-row-title { font-size: 13px; }
-.notif-row-compact .notif-row-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-row-compact .notif-row-desc { overflow-wrap: anywhere; }
 .notif-row-title { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .notif-row-title > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .notif-state {
@@ -8457,3 +8457,27 @@ html[data-theme="light"] .lang-btn.active { background: #2563eb; box-shadow: 0 1
 html[data-theme="light"] #tab-social .sm-ico::before { background: color-mix(in srgb, var(--b) 72%, #000); }
 #tab-social .sm-ctl { padding: 8px 10px; border-radius: 10px; background: var(--surface2); }
 #tab-social .sm-ctl option:disabled { color: var(--text-dim); }
+
+
+
+#tab-actions .scr-url { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.35; }
+.act-waiting {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 750; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--text);
+  background: color-mix(in srgb, #f59e0b 20%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 50%, transparent);
+}
+.act-waiting[hidden] { display: none; }
+.act-waiting:not([hidden]) + .act-stop { margin-inline-start: 0; }
+
+.panel-header > .panel-title + .help-icon:has(+ .panel-sub) { margin-inline-end: 0; }
+
+.right-column .panel-header > .panel-title:has(+ .panel-sub) { margin-inline-end: auto; }
+.right-column .panel-header > .panel-title + .help-icon:has(+ .panel-sub) { margin-inline-end: auto; }
+.right-column .panel-header > .panel-title:has(+ .help-icon) { margin-inline-end: 0; }
+
+.stat-lbl, .sources-hint, .form-section-divider, .notif-state, .cmd-badge, .docs-pro, .gc-badge,
+#tab-widgets.wx .wx-glabel, #tab-widgets.wx .wx-gcount, #tab-widgets.wx .wx-off,
+#tab-player .yt-pl-dd-sub, #tab-player .yt-pl-opt-sub, #tab-player .yt-obs-lbl, #tab-player .yt-row-sub { font-size: 11px; }
+
+.lang-btn, .style-pick-btn, #top3-name-auto, #top3-score-auto, [id^="top3-count-"] { min-height: 26px; }
+#tab-widgets.wx .wx-bg { width: 26px; height: 26px; }
